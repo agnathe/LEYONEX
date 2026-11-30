@@ -1,5 +1,6 @@
 import { getAllServices, getAllBlogPosts } from '@/lib/data';
 import { coreBenefits, serviceGroups, servicesFaq } from '@/data/services';
+import { solutions } from '@/data/solutions';
 
 // llms.txt: hizmet verisinden üretilir; hizmetler değiştiğinde kendiliğinden güncel kalır.
 export const dynamic = 'force-static';
@@ -27,6 +28,10 @@ export function GET() {
       lines.push(`- [${s.title.tr}](${BASE}/hizmetler/${s.slug}): ${s.shortDescription.tr}${free}`);
     }
     lines.push('');
+  }
+  lines.push('## Uçtan uca çözümler', '');
+  for (const sol of solutions) {
+    lines.push(`### [${sol.h1}](${BASE}/hizmetler/${sol.slug})`, '', `**${sol.answer.question}** ${sol.answer.text}`, '');
   }
   // Görev paylaşımı: hangi işin LEYONEX'te, hangisinin katılımcı firmada kaldığı.
   const scoped = services.filter((s) => s.scope);

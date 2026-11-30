@@ -373,10 +373,16 @@ export default async function ServiceDetailPage({
                     );
                   })}
                 </ol>
-                <Link href="/hizmetler" className={`${buttonClass.ghost} mt-6`}>
-                  Tüm süreci inceleyin
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
+                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                  <Link href="/hizmetler/uctan-uca-fuar-yonetimi" className={buttonClass.ghost}>
+                    Uçtan uca fuar yönetimi
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                  <Link href="/hizmetler" className={buttonClass.ghost}>
+                    Tüm hizmetler
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
 

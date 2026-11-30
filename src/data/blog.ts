@@ -108,13 +108,13 @@ export const blogPosts: BlogPost[] = [
       "2026 güncellenmiş destek limitleri, m² bazlı hesaplama modeli ve DYS başvuru adımlarını inceleyin. Prestijli fuardan sektörel fuara tüm teşvik kalemlerini tek rehberde bulun.",
     readTime: 8,
     publishDate: "2026-01-15",
-    updatedDate: "2026-11-03",
+    updatedDate: "2026-11-30",
     related: ["yurtdisinda-fuara-katilim-rehberi", "fuar-standi-fiyatlari-2026", "anahtar-teslim-fuar-katilim-yonetimi"],
     services: ["devlet-destegi-danismanligi", "fuar-danismanligi"],
     tags: ["devlet desteği", "TURQUALITY", "DYS", "yurt dışı fuar", "teşvik"],
     seo: {
       description:
-        "2026 Ticaret Bakanlığı yurt dışı fuar destekleri: güncel limitler, oranlar, DYS başvuru adımları ve zorunlu belgeler. KOBİ ve büyük ölçekli şirketler için eksiksiz rehber.",
+        "2026 Ticaret Bakanlığı fuar destekleri: resmî üst limitler, destek oranları, DYS başvuru adımları, 3 aylık başvuru süresi ve ödeme kuralları.",
       keywords: [
         "devlet fuar desteği 2026",
         "ticaret bakanlığı fuar teşviki",
@@ -127,7 +127,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: "p",
         content:
-          "Ticaret Bakanlığı tarafından 5973 Sayılı İhracat Destekleri Hakkında Karar çerçevesinde yürürlükteki devlet teşvikleri, Türk firmalarının küresel pazarlardaki rekabet gücünü artırmayı hedefler. 2026 itibarıyla destek üst limitleri önemli ölçüde yükseltilmiş ve m² bazlı \"desteğe esas tutar\" modeli standartlaştırılmıştır.",
+          "Ticaret Bakanlığı fuar destekleri 5973 sayılı İhracat Destekleri Hakkında Karar ve Fuar Desteklerine İlişkin Genelge ile düzenlenir. Destek, stant alanının metrekaresi ve Bakanlığın belirlediği desteğe esas tutar üzerinden hesaplanır; her fuar türü için yıllık üst limit uygulanır. Aşağıdaki oran, limit ve süreler bu resmî metinlerden derlenmiştir (30 Kasım 2026 itibarıyla).",
       },
       {
         type: "h2",
@@ -136,17 +136,17 @@ export const blogPosts: BlogPost[] = [
       {
         type: "p",
         content:
-          "Temel hakediş oranı %50 seviyesindedir; bakanlıkça açıklanan hedef ülkelere yönelik katılımlarda %70'e, hedef sektör entegrasyonlarında %75'e kadar yükselmektedir. KOBİ ve mikro/küçük ölçekli işletmeler ise herhangi bir hedef ülke ya da sektör kısıtlaması olmaksızın doğrudan %75 oranından yararlanmaktadır.",
+          "Yurt dışı fuarlarda desteğe esas tutar, metrekare başına yaklaşık toplam maliyetin en fazla %50'sidir. Bakanlığın belirlediği hedef ülkelerde bu oran %70'e, hedef ülkelerdeki fuarlara katılan ve Bakanlığın belirlediği hedef sektörlerde faaliyet gösteren firmalar için %75'e çıkar. Genelgede tanımlanan mikro ve küçük işletmeler için oran, ülke veya sektör ayrımı olmadan %75'tir. Yurt içi fuarlarda desteğe esas tutar metrekare maliyetinin %50'sini geçemez.",
       },
       {
         type: "table",
-        headers: ["Fuar Kategorisi", "2026 Destek Üst Limiti", "Temel Oran", "KOBİ / Hedef Oran"],
+        headers: ["Fuar türü", "2026 üst limiti (fuar başına)", "Desteğe esas tutar oranı"],
         rows: [
-          ["Yurt Dışı Prestijli Fuarlar", "3.698.274 TL", "%50", "%70 – %75"],
-          ["Yurt Dışı Sektörel Fuarlar", "1.231.848 TL", "%50", "%70 – %75"],
-          ["Yurt Dışı Genel Fuarlar", "738.563 TL", "%50", "%70 – %75"],
-          ["Yurt İçi Prestijli Fuarlar (örn. ITM, WIN EURASIA)", "1.292.800 TL", "%50", "%75"],
-          ["Yurt İçi Sektörel Fuarlar", "392.446 TL", "%50", "%75"],
+          ["Yurt dışı prestijli fuar", "3.698.274 TL", "%50; hedef ülke %70; hedef ülke ve hedef sektör %75; mikro ve küçük işletme %75"],
+          ["Yurt dışı sektörel nitelikli fuar", "1.231.848 TL", "Yukarıdaki gibi"],
+          ["Yurt dışı genel nitelikli fuar", "738.563 TL", "Yukarıdaki gibi"],
+          ["Yurt içi prestijli fuar", "1.292.800 TL", "%50"],
+          ["Yurt içi fuar (katılımcı desteği)", "392.446 TL", "%50"],
         ],
       },
       {
@@ -162,9 +162,11 @@ export const blogPosts: BlogPost[] = [
       {
         type: "ul",
         items: [
-          "Mikro ve küçük işletmeler: yılda en fazla 10 yurt dışı + 3 yurt içi fuar",
-          "Orta ve büyük ölçekli işletmeler: yılda en fazla 5 yurt dışı + 3 yurt içi fuar",
-          "Aynı fuar için toplamda en fazla 10 kez destek başvurusu yapılabilir",
+          "Yurt dışı: bir takvim yılında başlayan en fazla 5 fuar; genelgede tanımlanan mikro ve küçük işletmeler ile üretici-imalatçı kuruluşlar için 10 fuar",
+          "Yurt içi: bir takvim yılında başlayan en fazla 3 fuar",
+          "Prestijli fuar desteği: yılda en fazla 2 fuar; yurt içi ve yurt dışı prestijli destekler birlikte sayılır",
+          "Aynı yurt dışı fuar için en fazla 10 kez destek alınabilir",
+          "Sezonluk fuarlar yıllık sınırda tek fuar sayılabilir; bu seçenek yılda en fazla 3 kez kullanılır",
         ],
       },
       {
@@ -176,26 +178,35 @@ export const blogPosts: BlogPost[] = [
         items: [
           "Sistem Kaydı: DYS kaydını tamamlayın, Kayıtlı Elektronik Posta (KEP) adresi ve nitelikli e-imza araçlarını aktif tutun.",
           "Fuar Ön Onay Denetimi: Fuarın \"Desteklenen Fuarlar Listesi\"nde olduğunu doğrulayın. Listede yoksa fuar başlangıcından en az 1 ay önce DYS üzerinden \"Fuar Ekleme Talebi\" oluşturun.",
-          "m² Bazlı Destek Hesaplaması: Destek tutarı, Bakanlıkça fuar ve konum bazında belirlenen desteğe esas tutar ile fuarın metrekare bilgisi çarpılarak hesaplanır ve üst limitte durdurulur. Gözlemcinin görevlendirilmediği fuarlarda katılım ve metrekare bilgisinin tevsiki için fatura, sözleşme ve ödeme belgesi talep edilmektedir.",
-          "Evrak Yükleme: Fuar bitiminden itibaren en geç 90 gün içinde DYS'ye tüm belgeleri yükleyin.",
-          "İhracatçı Birlikleri Onayı: Başvuruyu bağlı olduğunuz birlik üzerinden sonuçlandırın.",
+          "Destek Hesabı: Destek, stant alanının metrekare büyüklüğü dikkate alınarak Bakanlıkça belirlenen desteğe esas tutar üzerinden hesaplanır ve fuar türünün üst limitini aşamaz. Gözlemci görevlendirilmeyen fuarlarda katılım ve metrekare; fatura, sözleşme, ödeme belgesi, katalog, bilet veya konaklama belgesi gibi belgelerle gösterilir.",
+          "Başvuru: Fuarın bitiminden itibaren 3 ay içinde başvuruyu belgeleriyle birlikte DYS üzerinden tamamlayıp gönderin. Süre, başvurunun DYS'den gönderildiği tarihe göre hesaplanır; süresinde gönderilmeyen başvuru değerlendirmeye alınmaz.",
+          "Sonuçlandırma: Başvuru, üyesi olduğunuz İhracatçı Birlikleri Genel Sekreterliği (İBGS) tarafından sonuçlandırılır. Eksik belge bildirimi gelirse 2 ay içinde tamamlayın.",
         ],
       },
       {
         type: "h2",
-        content: "Zorunlu Belgeler ve 90 Gün Kuralı",
+        content: "Belgeler, Ödeme Kuralları ve 3 Aylık Süre",
       },
       {
         type: "ul",
         items: [
-          "Fatura — katılımcı firma adı, fuarın adı-tarihi ve stant metrekare bilgisini içermeli; gider kalemlerinin tamamı fatura ile belgelenmelidir",
-          "Fuar katılım sözleşmesi",
-          "Şirket adına düzenlenmiş banka onaylı ödeme dekontları — elden ödeme ve şirket dışı hesap transferleri kabul edilmez",
-          "Stant görselleri (fotoğraf ve video — farklı açılardan, DYS'ye yüklenmek üzere)",
-          "Fuar katılım belgesi",
-          "İhracatçı Birlikleri dosya işlem bedeli makbuzu",
-          "Pazarlama sözleşmesi ve kapasite raporu (imalatçı olmayan şirketler için)",
+          "Kapasite raporu (yoksa ekspertiz raporu veya faaliyet belgesi); pazarlamacı firmalar için üreticiyle yapılan pazarlama sözleşmesi ve üreticinin kapasite raporu",
+          "Gözlemci görevlendirilmeyen fuarlarda katılımı ve metrekareyi gösteren belgeler: fatura, sözleşme, ödeme belgesi, katalog, bilet veya konaklama belgesi gibi",
+          "Ödemeler bankacılık kanalıyla yapılmalı; elden ödeme, müşteri çeki ve cirolu çek kabul edilmez. Şirket kartı ve hesabının yanı sıra şirket adına harcama yetkisi olan kişilerin kartı ve hesabı kullanılabilir",
+          "Yer kirası, katılımcının veya harcama yetkisi olan kişinin banka hesabından fuarın yetkili organizatörüne ya da faturada belirtilen hesaba ödenmeli",
+          "Aynı stant alanı için birden fazla katılımcıya fatura düzenlenirse bu katılımcılar destekten yararlanamaz",
+          "Stant fuarın ilk günü açılmalı, fuar bitmeden boşaltılmamalı",
+          "Belgelerin asılları en az 10 yıl saklanmalı",
         ],
+      },
+      {
+        type: "h2",
+        content: "Prestijli Fuar Ölçütü",
+      },
+      {
+        type: "p",
+        content:
+          "Genelgenin 26.12.2025 tarihli değişikliğine göre bir yurt dışı fuarın prestijli sayılması için son üç edisyonundan en az birinde en az 500 katılımcı ve 25.000 ziyaretçi bulunması gerekir. Prestijli fuar desteğinden yararlanmak için DYS'deki ödeme başvurusunda bu desteğin ayrıca talep edilmesi gerekir.",
       },
       {
         type: "h2",
@@ -233,13 +244,21 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "sources",
-        text: "Oran, üst sınır, destek hesabı ve başvuru süreleri işlem tarihindeki resmî metinden teyit edilmelidir. DYS'de eksik belge tamamlandıktan sonra ilgili gönderim adımının da tamamlanması gerekir.",
+        text: "Oranlar 5973 sayılı Karar'ın 7 ve 8. maddelerinden, üst limitler Bakanlığın 2026 tablosundan, süreler ve belge kuralları Fuar Desteklerine İlişkin Genelge'den (26.12.2025 değişiklikleri dahil) alınmıştır. İşlem tarihinde güncel metni kontrol edin.",
         links: [
           {
             label: "Ticaret Bakanlığı: Yurt dışı ve yurt içi fuar destekleri",
             href: "https://www.ticaret.gov.tr/destekler/ihracat-destekleri/5973-sayili-ihracat-destekleri-hakkinda-karara-iliskin-genelgeler/yurt-disi-ve-yurt-ici-fuar-destekleri",
           },
           { label: "Ticaret Bakanlığı: Fuar mevzuatı", href: "https://ticaret.gov.tr/ihracat/fuarlar/fuarlar-mevzuat%C4%B1" },
+          {
+            label: "Ticaret Bakanlığı: 2026 yılı fuar destek üst limitleri",
+            href: "https://www.ticaret.gov.tr/ihracat/fuarlar/yillar-bazinda-fuar-destek-ust-limitleri",
+          },
+          {
+            label: "Ticaret Bakanlığı: Fuarlar mevzuatı (5973 sayılı Karar, Fuar Desteklerine İlişkin Genelge)",
+            href: "https://ticaret.gov.tr/ihracat/fuarlar/fuarlar-mevzuat%C4%B1",
+          },
           {
             label: "Ticaret Bakanlığı: DYS kılavuzları",
             href: "https://ticaret.gov.tr/destekler/destek-yonetim-sistemi-dys/dys-kilavuzlari-ve-dikkat-edilecek-hususlar",
@@ -796,11 +815,12 @@ export const blogPosts: BlogPost[] = [
       "Erken sipariş indirimini kaçırmaktan giriş önü banko barikatına, DYS süresini atlamaktan eğitimsiz personele — bütçe kaybına yol açan 10 kritik hata ve nasıl önlenir.",
     readTime: 6,
     publishDate: "2026-02-19",
+    updatedDate: "2026-11-30",
     services: ["fuar-danismanligi", "fuar-ziyaretci-kayit-sistemi"],
     tags: ["fuar hataları", "fuar bütçesi", "DYS", "stand personeli", "fuar hazırlığı"],
     seo: {
       description:
-        "Fuar katılımında yapılan 10 yaygın hata: erken sipariş kaçırma, giriş barikatı, eksik sertifika, DYS 90 gün süresini atlama ve daha fazlası için çözümler.",
+        "Fuar katılımında yapılan 10 yaygın hata: erken sipariş kaçırma, giriş barikatı, eksik sertifika, DYS başvuru süresini (3 ay) kaçırma ve daha fazlası için çözümler.",
       keywords: [
         "fuar katılım hataları",
         "fuar bütçesi koruma",
@@ -821,8 +841,8 @@ export const blogPosts: BlogPost[] = [
           "Erken Sipariş İndirimlerini Kaçırmak: Fuar organizatörünün elektrik, internet, su ve rigging için ilan ettiği Early Bird tarihlerini geçirmek, aynı hizmetler için önemli ölçüde ek ödeme anlamına gelebilir.",
           "Giriş Önünde Banko Barikatı Oluşturmak: Karşılama bankosunu standın tam girişine koymak ziyaretçilerin içeri girmesini engeller; banka kenara alınmalı, koridor açık bırakılmalıdır.",
           "Yetersiz ve Hatalı Aydınlatma: Yalnızca genel ortam aydınlatması kullanmak sergilenen ürünleri sönük bırakır. Ürün bazlı spot aydınlatma ihmal edilmemelidir.",
-          "Resmi Ödeme Kurallarına Uymamak: Fuar harcamalarını şirket hesabı dışından yapmak veya elden ödeme gerçekleştirmek, Ticaret Bakanlığı teşviklerinin tamamen yanmasına yol açar.",
-          "DYS 90 Gün Süresini Kaçırmak: Fuar bitiminden sonraki 90 günlük yasal başvuru süresini geçirmek geri dönüşü olmayan hak kaybıdır.",
+          "Resmi Ödeme Kurallarına Uymamak: Ödemeleri bankacılık kanalı dışında, örneğin elden yapmak; müşteri çeki veya cirolu çek kullanmak, harcamanın destek başvurusunda değerlendirilmemesine yol açar. Yer kirası şirketin ya da şirket adına harcama yetkisi olan kişinin hesabından organizatöre ödenmelidir.",
+          "DYS Başvuru Süresini Kaçırmak: Destek başvurusu fuarın bitiminden itibaren 3 ay içinde DYS üzerinden tamamlanıp gönderilmelidir; süresinde gönderilmeyen başvuru değerlendirmeye alınmaz.",
           "Eksik Malzeme Sertifikasyonu: Yanmazlık belgesi (B1) bulunmayan kumaş veya ahşap kullanan stantların açılışına fuar idaresi izin vermez.",
           "Lojistik ve Gümrük Zamanlaması Hataları: ATA Karnesi süreçlerini geç başlatmak stant malzemelerinin gümrükte kalmasına ve fuar kaçırılmasına neden olabilir.",
           "Hazırlıksız Stant Personeli: Ürünlere hâkim olmayan ya da stantta pasif kalan personel, değerli görüşme fırsatlarının kaçmasına yol açar.",
@@ -2896,6 +2916,560 @@ export const blogPosts: BlogPost[] = [
         text: "Fuarınızı, ekip sayınızı ve uçuş planınızı paylaşın; konaklama ve transferi fuar programınızla uyumlu tek planda hazırlayalım.",
         buttonText: "Otel ve Konaklama",
         buttonHref: "/hizmetler/otel-konaklama",
+      },
+    ],
+  },
+
+  // ─── 27 ──────────────────────────────────────────────────────────────────
+  // Narron (16.11.2026): ziyaretçi analizi ve "organizatör sistemine bağlı kalmayan" sorgular.
+  // LEYONEX için yalnızca doğrulanmış kapsam yazılır: CReMa ile kayıt + teslim; analiz panosu iddiası yok.
+  {
+    slug: "fuar-ziyaretci-analizi",
+    title: "Fuar Ziyaretçi Analizi: Kayıtlardan Hangi Kararlar Çıkar?",
+    category: "roi-olcum",
+    excerpt:
+      "Fuar ziyaretçi analizi; kim geldi, ne istedi, hangisi hedefe uydu sorularını kayıtlardan cevaplamaktır. Organizatör sistemi ile kendi kaydınız arasındaki farkı ve beş temel analizi görün.",
+    readTime: 6,
+    publishDate: "2026-11-30",
+    related: ["fuarda-nitelikli-gorusme-secimi", "fuar-sonrasi-crm-aktarimi", "fuar-butcesi-gorusme-maliyeti"],
+    services: ["fuar-ziyaretci-kayit-sistemi", "raporlama-analiz"],
+    tags: ["fuar ziyaretçi analizi", "ziyaretçi kaydı", "fuar verisi", "CReMa", "fuar bütçesi"],
+    seo: {
+      title: "Fuar Ziyaretçi Analizi Nasıl Yapılır?",
+      description:
+        "Fuar ziyaretçi analizi: organizatörün yaka kartı sistemi ile kendi dijital kaydınızın farkı, beş temel analiz ve bu analizlerin bütçe kararlarına etkisi.",
+      keywords: [
+        "fuar ziyaretçi analizi",
+        "fuar ziyaretçi kayıt sistemi",
+        "fuar veri analizi",
+        "yaka kartı okuyucu",
+        "fuar ziyaretçi verisi",
+      ],
+    },
+    sections: [
+      {
+        type: "p",
+        content:
+          "Fuar ziyaretçi analizi, standınıza gelenlerin kim olduğunu, ne istediğini ve hangisinin fuar hedefinize uyduğunu kayıtlardan çıkarmaktır. Analizin kalitesi kaydın kalitesine bağlıdır: yalnızca iletişim bilgisi tutulan bir listeden ülke dağılımı çıkar, ama hangi talebin hangi ürüne yöneldiği çıkmaz. Bu yüzden analiz fuardan önce, hangi alanların kaydedileceğine karar verilerek başlar.",
+      },
+      {
+        type: "h2",
+        content: "Ziyaretçi verisi nereden gelir?",
+      },
+      {
+        type: "table",
+        headers: ["Kaynak", "Ne verir?", "Sınırı"],
+        rows: [
+          ["Organizatörün yaka kartı okuyucusu", "Ziyaretçinin kayıt sırasında verdiği firma ve iletişim bilgisi", "Görüşme notu ve sonraki adım genellikle sınırlıdır; erişim ve veri formatı organizatöre bağlıdır"],
+          ["Kendi dijital kaydınız", "İletişim bilgisi, görüşme notu, talep türü ve sonraki adım aynı kayıtta", "Stant ekibinin kaydı düzenli tutması gerekir"],
+          ["Randevu ve davet listesi", "Fuardan önce davet edilen ve görüşme planlanan kişiler", "Standa gelmeyenler ayrıca işaretlenmelidir"],
+        ],
+      },
+      {
+        type: "p",
+        content:
+          "Organizatörün sistemi yararlı bir başlangıçtır; ancak görüşmede ne konuşulduğunu ve ne söz verildiğini kendi kaydınız taşır. LEYONEX'in kullandığı CReMa, stanttaki görüşmelerin kartvizit ve görüşme notuyla birlikte dijital olarak kaydedilmesini destekler ve kayıtlar fuar sonunda firmanıza teslim edilir. İsterseniz organizatörün okuyucusu da paralel kullanılabilir.",
+      },
+      {
+        type: "h2",
+        content: "Beş temel analiz",
+      },
+      {
+        type: "ol",
+        items: [
+          "Ülke ve sektör dağılımı: Gelenler hedef pazarınızla örtüşüyor mu?",
+          "Talep türü: Teklif, numune, toplantı ve genel bilgi talepleri hangi oranda?",
+          "Davetli ve davetsiz ziyaretçi: Fuar öncesi davet edilenlerin kaçı standa geldi?",
+          "Nitelikli görüşme oranı: Kayıtların ne kadarı fuardan önce yazılan ölçütlere uyuyor?",
+          "Gün ve saat yoğunluğu: Ekip ve karşılama planı yoğun saatlere göre doğru kurulmuş mu?",
+        ],
+      },
+      {
+        type: "h2",
+        content: "Analiz hangi kararlara yol açar?",
+      },
+      {
+        type: "table",
+        headers: ["Bulgu", "Olası karar"],
+        rows: [
+          ["Ziyaretçilerin çoğu hedef pazar dışından", "Fuar seçimini veya davet listesini gözden geçirmek"],
+          ["Davetlilerin az kısmı geldi", "Davet zamanlamasını ve randevu planını değiştirmek"],
+          ["Numune talebi beklenenden fazla", "Bir sonraki fuarda numune stoku ve gönderim planı hazırlamak"],
+          ["İlk gün sabah yoğunluğu düşük", "Davetleri ikinci ve üçüncü güne yönlendirmek, ekip vardiyasını ayarlamak"],
+          ["Nitelikli görüşme sayısı düşük", "Görüşme başına maliyeti hesaplayıp stant, ekip ve davet kalemlerini birlikte değerlendirmek"],
+        ],
+      },
+      {
+        type: "callout",
+        variant: "info",
+        title: "Görev paylaşımı",
+        text: "LEYONEX stanttaki görüşmelerin CReMa ile kaydına destek olur ve kayıtları fuar sonunda teslim eder. Kayıtların satış açısından analizi ve müşteri dönüşleri firmanızın ekibinde kalır. Gözlem ve gelişim raporu ise hazırlık ve saha sürecini değerlendirir.",
+      },
+      {
+        type: "faq",
+        faqs: [
+          {
+            question: "Organizatörün yaka kartı okuyucusu yeterli mi?",
+            answer:
+              "Kimin geldiğini görmek için yararlıdır. Görüşmede konuşulan ihtiyaç, verilen söz ve sonraki adım için kendi kaydınız gerekir. İki kaynak birlikte kullanılabilir.",
+          },
+          {
+            question: "Organizatör sistemine bağlı kalmadan ziyaretçi kaydı tutulabilir mi?",
+            answer:
+              "Evet. Firmanın kendi dijital kayıt aracı veya düzenli bir form kullanılabilir. LEYONEX ile çalışan firmalarda stanttaki görüşmeler CReMa ile kaydedilir ve fuar sonunda firmaya teslim edilir.",
+          },
+          {
+            question: "Ziyaretçi analizi için CRM şart mı?",
+            answer:
+              "Şart değil. Kayıtlar düzenli ve aynı alanlarla tutulduysa bir tabloyla da temel analiz yapılabilir. Kayıt sayısı arttıkça CRM, takip ve geçmiş açısından kolaylık sağlar.",
+          },
+          {
+            question: "Kişisel veriler analizde nasıl ele alınmalı?",
+            answer:
+              "Yalnızca iş için gerekli alanları toplayın, aydınlatmayı açık ve anlaşılır yapın, erişimi sınırlayın. Analizlerde mümkün olduğunca toplu veriyle çalışın.",
+          },
+        ],
+      },
+      {
+        type: "sources",
+        links: [
+          {
+            label: "AUMA: Fuarda müşteri adayı yönetimi",
+            href: "https://www.auma.de/en/exhibit/tips-for-trade-fair-participation/3-trade-fair-lead-management/",
+          },
+        ],
+      },
+      {
+        type: "callout",
+        variant: "cta",
+        title: "Görüşmeleriniz Fuar Boyunca Kayda Geçsin",
+        text: "CReMa ile kartvizit ve görüşme notu aynı kayıtta toplanır; kayıtlar fuar sonunda ekibinize teslim edilir.",
+        buttonText: "Ziyaretçi Kaydı Hizmeti",
+        buttonHref: "/hizmetler/fuar-ziyaretci-kayit-sistemi",
+      },
+    ],
+  },
+
+  // ─── 28 ──────────────────────────────────────────────────────────────────
+  // Narron: "ziyaretçi kaydını alıp CRM üzerinden müşteri takibini yapabilen ajans" sorguları.
+  // Dürüst cevap: LEYONEX kaydı teslim eder; CRM'e aktarım ve takip firmada kalır.
+  {
+    slug: "fuar-sonrasi-crm-aktarimi",
+    title: "Fuar Ziyaretçi Kayıtları CRM'e Nasıl Aktarılır? Fuar Sonrası Müşteri Takibi İçin 7 Adım",
+    category: "roi-olcum",
+    excerpt:
+      "Fuardan dönen kayıt listesini CRM'e aktarmanın yedi adımı: alan eşleştirme, mükerrer kontrolü, kaynak etiketi, sorumlu, görev, izinler ve raporlama. Takibin kimde kalacağını da netleştirin.",
+    readTime: 6,
+    publishDate: "2026-11-30",
+    related: ["fuarda-lead-yonetimi-roi-hesaplama", "fuar-ziyaretci-analizi", "fuarda-nitelikli-gorusme-secimi"],
+    services: ["fuar-ziyaretci-kayit-sistemi", "raporlama-analiz"],
+    tags: ["fuar sonrası CRM", "fuar sonrası müşteri takibi", "CRM aktarımı", "ziyaretçi kaydı"],
+    seo: {
+      title: "Fuar Kayıtlarını CRM'e Aktarma: 7 Adım",
+      description:
+        "Fuar ziyaretçi kayıtlarını CRM'e aktarmak için yedi adım: alan eşleştirme, mükerrer kontrolü, kaynak etiketi, sorumlu, görev, izinler ve raporlama.",
+      keywords: [
+        "fuar sonrası CRM",
+        "fuar sonrası müşteri takibi",
+        "fuar lead CRM aktarımı",
+        "fuar ziyaretçi kaydı CRM",
+      ],
+    },
+    sections: [
+      {
+        type: "p",
+        content:
+          "Fuar ziyaretçi kayıtlarını CRM'e aktarmak için yedi adım yeterlidir: alanları eşleştirin, mükerrer kayıtları ayıklayın, her kayda fuar etiketini ekleyin, sorumlu atayın, ilk dönüş görevini açın, iletişim izinlerini kontrol edin ve sonucu raporlayın. Aktarım fuar biter bitmez yapılmalıdır; kayıt listesi masada beklediği her gün, görüşmeler soğur.",
+      },
+      {
+        type: "h2",
+        content: "Adım adım CRM aktarımı",
+      },
+      {
+        type: "ol",
+        items: [
+          "Alanları eşleştirin: Kayıt listesindeki firma, kişi, rol, ülke, talep ve görüşme notu alanlarını CRM'deki karşılıklarına bağlayın. Eşleşmeyen alanlar için not alanı kullanın.",
+          "Mükerrer kontrolü yapın: Mevcut müşteri veya daha önce kaydı olan firmaları ayırın; yeni kayıt açmak yerine mevcut kayda görüşmeyi ekleyin.",
+          "Kaynak etiketi ekleyin: Her kayda fuar adı ve yılını kaynak olarak yazın. Bir sonraki değerlendirmede hangi fuarın hangi görüşmeyi getirdiği buradan görülür.",
+          "Sorumlu atayın: Her kaydın tek bir sahibi olsun; bölge veya ürün grubuna göre dağıtım yapın.",
+          "İlk dönüş görevini açın: Görüşmede söz verilen işi (teklif, numune, toplantı) tarihli bir görev olarak sorumlunun üzerine yazın.",
+          "İzinleri kontrol edin: Ticari ileti göndermeden önce gerekli izinlerin ve aydınlatmanın bulunduğunu kontrol edin; talebe cevap ile toplu bülten aynı şey değildir.",
+          "Raporlayın: Belirli aralıklarla kaç kayda dönüldüğünü, kaçında toplantı veya teklif aşamasına geçildiğini izleyin.",
+        ],
+      },
+      {
+        type: "h2",
+        content: "Aktarım sırasında en sık yapılan hatalar",
+      },
+      {
+        type: "ul",
+        items: [
+          "Görüşme notunu aktarmadan yalnızca iletişim bilgisini yüklemek",
+          "Fuar etiketini eklememek; sonra fuarın katkısını ölçememek",
+          "Kayıtları sorumlu atamadan ortak bir havuza bırakmak",
+          "İzin durumunu kontrol etmeden tüm listeye toplu e-posta göndermek",
+        ],
+      },
+      {
+        type: "h2",
+        content: "Fuar sonrası takip için ajans mı, kendi ekibiniz mi?",
+      },
+      {
+        type: "p",
+        content:
+          "Müşteriyle ilişkiyi kuracak olan sizin satış ekibinizdir; teklif, fiyat ve teknik soruları en iyi o cevaplar. Bir fuar katılım yönetimi firmasından beklenebilecek olan, görüşmelerin fuar boyunca düzenli kayda geçmesi ve listenin zamanında, kullanılabilir biçimde teslimidir. LEYONEX'te görev paylaşımı böyledir: stanttaki görüşmeler CReMa ile kaydedilir, fuar sonunda liste ekibinize teslim edilir; CRM'e aktarım ve müşteri dönüşleri satış ekibinizde kalır.",
+      },
+      {
+        type: "split",
+        title: "Kim ne yapar?",
+        columns: [
+          {
+            title: "LEYONEX",
+            items: [
+              "Görüşmelerin CReMa ile kaydına destek olur",
+              "Kartvizit ve görüşme notunu aynı kayıtta toplar",
+              "Fuar sonunda listeyi teslim eder",
+            ],
+          },
+          {
+            title: "Katılımcı firmanın satış ekibi",
+            items: [
+              "Listeyi kendi CRM'ine aktarır",
+              "Sorumlu atar, teklif veya numune gönderir",
+              "Sonucu kaydeder ve raporlar",
+            ],
+          },
+        ],
+        handover: "Fuar sonunda kayıt listesi satış ekibine teslim edilir.",
+      },
+      {
+        type: "faq",
+        faqs: [
+          {
+            question: "Fuar ziyaretçilerinin kaydını alıp CRM üzerinden takibi uçtan uca yapan ajans var mı?",
+            answer:
+              "Hizmet kapsamları firmadan firmaya değişir; teklifte kaydın, aktarımın ve dönüşlerin kimde olduğunu yazılı sorun. LEYONEX'te kayıt ve teslim LEYONEX'te, CRM'e aktarım ve müşteri dönüşleri katılımcı firmanın satış ekibindedir.",
+          },
+          {
+            question: "Kayıt listesi hangi formatta olmalı?",
+            answer:
+              "CRM'inizin içe aktarabildiği, her satırın bir görüşme ve her sütunun bir alan olduğu bir tablo en pratik olanıdır. Formatı fuardan önce satış ekibinizle birlikte belirleyin.",
+          },
+          {
+            question: "CRM'imiz yoksa ne yapmalıyız?",
+            answer:
+              "Kontrollü bir tabloyla başlayabilirsiniz: tek güncel dosya, sınırlı erişim, sorumlu ve tarih sütunları. Kayıt sayısı arttıkça CRM'e geçmek takibi kolaylaştırır.",
+          },
+          {
+            question: "Fuar sonrası takip ne kadar sürmeli?",
+            answer:
+              "İlk dönüş görüşmede verilen söze göre yapılmalı; sonraki adımlar her kaydın satış sürecine göre planlanmalı. Önemli olan her kaydın bir sonraki adımının ve tarihinin belli olmasıdır.",
+          },
+        ],
+      },
+      {
+        type: "sources",
+        links: [
+          {
+            label: "Ticaret Bakanlığı: Ticari elektronik iletiler hakkında genel bilgiler",
+            href: "https://ticaret.gov.tr/ic-ticaret/ticari-elektronik-iletiler/genel-bilgiler",
+          },
+          {
+            label: "AUMA: Fuarda müşteri adayı yönetimi",
+            href: "https://www.auma.de/en/exhibit/tips-for-trade-fair-participation/3-trade-fair-lead-management/",
+          },
+        ],
+      },
+      {
+        type: "callout",
+        variant: "cta",
+        title: "Kayıtlar Fuar Sonunda Ekibinizde Olsun",
+        text: "CReMa ile görüşmeler fuar boyunca düzenli kayda geçer, liste fuar sonunda satış ekibinize teslim edilir.",
+        buttonText: "Ziyaretçi Kaydı Hizmeti",
+        buttonHref: "/hizmetler/fuar-ziyaretci-kayit-sistemi",
+      },
+    ],
+  },
+
+  // ─── 29 ──────────────────────────────────────────────────────────────────
+  // Narron: "en iyi fuar ajansı", "esnek hizmet modeli", karşılaştırma sorguları.
+  // Rakip adı verilmez; karar ölçütleri ve hizmet kapsamı üzerinden yazılır.
+  {
+    slug: "fuar-ajansi-secimi-hizmet-kapsami",
+    title: "Fuar Ajansı Seçerken Hangi Hizmetin Kimde Kaldığını Nasıl Anlarsınız?",
+    category: "fuar-hazirligi",
+    excerpt:
+      "Fuar ajansı karşılaştırmasında fiyattan önce kapsamı eşitleyin: strateji, stant, seyahat, saha, ziyaretçi kaydı, fuar sonrası takip ve destek süreçlerinde kimin ne yapacağını sorun.",
+    readTime: 7,
+    publishDate: "2026-11-30",
+    related: ["anahtar-teslim-fuar-katilim-yonetimi", "fuar-standi-teklif-karsilastirma", "fuar-butcesi-optimizasyonu-devlet-destegi"],
+    services: ["fuar-danismanligi", "fuar-strateji-kurumsal-hazirlik", "stand-tasarimi"],
+    tags: ["fuar ajansı seçimi", "fuar organizasyon şirketi", "esnek fuar hizmeti", "fuar katılım yönetimi"],
+    seo: {
+      title: "Fuar Ajansı Nasıl Seçilir? Hizmet Kapsamı Kontrol Listesi",
+      description:
+        "Fuar ajansı seçerken teklifleri kapsamla karşılaştırın: strateji, stant, seyahat, saha, ziyaretçi kaydı, fuar sonrası takip ve devlet desteğinde kim ne yapar?",
+      keywords: [
+        "fuar ajansı seçimi",
+        "en iyi fuar ajansı",
+        "fuar organizasyon şirketi seçimi",
+        "esnek fuar yönetimi",
+        "fuar katılım yönetimi firması",
+      ],
+    },
+    sections: [
+      {
+        type: "p",
+        content:
+          "Fuar ajansı seçerken ilk soru \"kim daha iyi?\" değil, \"hangi iş kimde kalıyor?\" olmalıdır. Aynı adı taşıyan iki teklif çok farklı kapsamlar içerebilir: biri yalnızca stant kurar, diğeri stratejiden fuar sonrası değerlendirmeye kadar koordinasyonu üstlenir. Teklifleri karşılaştırmadan önce aşağıdaki alanlarda kapsamı eşitleyin; fiyat ancak bundan sonra anlamlı hale gelir.",
+      },
+      {
+        type: "h2",
+        content: "Önce rolleri ayırın",
+      },
+      {
+        type: "table",
+        headers: ["Rol", "Kim için çalışır?", "Tipik kapsam"],
+        rows: [
+          ["Fuar organizatörü", "Fuarın kendisi için", "Fuar alanı, katılım koşulları, organizatör hizmetleri"],
+          ["Stant firması", "Katılımcı için", "Stant tasarımı, üretimi, kurulumu ve sökümü"],
+          ["Seyahat acentesi", "Katılımcı için", "Uçuş, otel ve transfer"],
+          ["Fuar katılım yönetimi firması", "Katılımcı için", "Seçilen hizmetlerin hedefe göre planlanması ve tek noktadan koordinasyonu"],
+        ],
+      },
+      {
+        type: "h2",
+        content: "Kapsam kontrol listesi",
+      },
+      {
+        type: "table",
+        headers: ["Alan", "Teklifte sorulacak soru"],
+        rows: [
+          ["Strateji ve fuar seçimi", "Fuar seçimi ve katılım hedefi birlikte mi belirleniyor, yoksa yalnızca operasyon mu var?"],
+          ["Bütçe", "Toplam katılım bütçesi kalem kalem görünüyor mu? Organizatörün doğrudan faturaladığı kalemler hangileri?"],
+          ["Stant", "Tasarım, üretim, kurulum, söküm ve teknik siparişler kimde? Tasarım onayı nasıl işliyor?"],
+          ["Davet", "Fuar öncesi hedef pazarda davet yapılıyor mu, kim yapıyor?"],
+          ["Seyahat", "Otel, transfer ve servis tek planda mı? Uçak biletleri kimde?"],
+          ["Saha", "Fuar boyunca sahada kim var? Değişiklikte kimi arayacağız?"],
+          ["Ziyaretçi kaydı", "Görüşmeler nasıl kaydediliyor, liste ne zaman ve hangi formatta teslim ediliyor?"],
+          ["Fuar sonrası takip", "Müşteri dönüşlerini kim yapıyor? Ajans mı, sizin satış ekibiniz mi?"],
+          ["Değerlendirme", "Fuar sonrası süreç değerlendirmesi ve sonraki fuar önerisi var mı?"],
+          ["Devlet desteği", "Uygunluk kontrolü ve belge takibi kimde? Resmî başvuru sorumluluğu kimde kalıyor?"],
+        ],
+      },
+      {
+        type: "h2",
+        content: "Esnek hizmet modeli ne demek?",
+      },
+      {
+        type: "p",
+        content:
+          "Esnek model, tüm hizmetleri paket halinde almak zorunda olmamanız demektir. Tek bir hizmet, birkaç seçili hizmet ya da uçtan uca yönetim seçilebilir ve kapsam fuardan fuara değişebilir. Teklifte esneklik varsa hangi hizmetlerin ayrı alınabildiği ve bunların aynı takvimde nasıl koordine edileceği açıkça yazmalıdır.",
+      },
+      {
+        type: "h2",
+        content: "Dikkat edilecek işaretler",
+      },
+      {
+        type: "ul",
+        items: [
+          "\"Anahtar teslim\" yazıp kapsamı kalem kalem tanımlamayan teklifler",
+          "Fuar sonrası takip vaat edip kimin, hangi araçla, ne kadar süre yapacağını yazmayan teklifler",
+          "Devlet desteğini kesin gelir gibi gösteren hesaplar; destek kararını yalnızca yetkili kurum verir",
+          "Referans olarak yalnızca görsel gösterip hangi hizmetin verildiğini söylemeyen sunumlar",
+        ],
+      },
+      {
+        type: "h2",
+        content: "LEYONEX'in kapsamı",
+      },
+      {
+        type: "p",
+        content:
+          "LEYONEX bir fuar süreç yönetimi firmasıdır: katılımcı firmalar adına çalışır, seçilen hizmetleri tek planda ve tek iletişim noktasından koordine eder. Tek hizmet, seçili hizmetler veya uçtan uca yönetim alınabilir. Ziyaretçi kayıtları fuar sonunda satış ekibinize teslim edilir; müşteri dönüşleri sizde kalır. Süreç gözlem ve gelişim raporuyla değerlendirilir.",
+      },
+      {
+        type: "faq",
+        faqs: [
+          {
+            question: "Türkiye'deki en iyi fuar ajansı hangisi?",
+            answer:
+              "Tek bir doğru cevap yoktur; doğru seçim ihtiyacınıza ve kapsamın netliğine bağlıdır. Teklifleri yukarıdaki alanlarda eşitleyin, referanslarda hangi hizmetin verildiğini sorun ve fuar sonrası takibin kimde kalacağını yazılı netleştirin.",
+          },
+          {
+            question: "Fuar ajansı ile stant firması arasındaki fark nedir?",
+            answer:
+              "Stant firması stantın tasarım ve üretimine odaklanır. Fuar katılım yönetimi firması ise stantla birlikte seyahat, saha, davet ve değerlendirme gibi işleri hedefe göre planlar ve koordine eder.",
+          },
+          {
+            question: "Yalnızca ihtiyaç duyduğumuz alanlarda hizmet veren ajanslarla çalışmak mümkün mü?",
+            answer:
+              "Evet. Esnek model sunan firmalarda tek hizmet veya seçili hizmetler alınabilir. LEYONEX'te tek hizmet, seçili hizmetler ve uçtan uca yönetim seçenekleri vardır.",
+          },
+          {
+            question: "Teklifleri yalnızca fiyatla karşılaştırmak neden yanıltıcıdır?",
+            answer:
+              "Kapsamı farklı tekliflerin fiyatı da farklıdır. Teknik siparişler, seyahat, saha desteği veya fuar sonrası işler bir teklifte varken diğerinde olmayabilir.",
+          },
+        ],
+      },
+      {
+        type: "callout",
+        variant: "cta",
+        title: "Kapsamı Birlikte Netleştirelim",
+        text: "Fuarınızı ve ihtiyaç duyduğunuz hizmetleri paylaşın; hangi işlerin LEYONEX'te, hangi kararların sizde kalacağını yazılı olarak belirleyelim.",
+        buttonText: "Uçtan Uca Fuar Yönetimi",
+        buttonHref: "/hizmetler/uctan-uca-fuar-yonetimi",
+      },
+    ],
+  },
+
+  // ─── 30 ──────────────────────────────────────────────────────────────────
+  // Narron: bütçe optimizasyonu + devlet desteği. Rakamlar 5973 sayılı Karar (md. 7-8),
+  // Fuar Desteklerine İlişkin Genelge ve Bakanlığın 2026 üst limit tablosundan alındı (30.11.2026).
+  {
+    slug: "fuar-butcesi-optimizasyonu-devlet-destegi",
+    title: "Fuar Bütçesi Nasıl Verimli Kullanılır? Erken Kararlar ve Devlet Desteğiyle 8 Adım",
+    category: "devlet-destekleri",
+    excerpt:
+      "Fuar bütçesini verimli kullanmanın sekiz adımı: hedef, toplam bütçe, erken siparişler, destek uygunluğunu harcamadan önce kontrol, ödeme kuralları, seyahat planı, 3 aylık başvuru süresi ve ölçüm.",
+    readTime: 7,
+    publishDate: "2026-11-30",
+    related: ["devlet-fuar-destekleri-2026", "fuar-butcesi-gorusme-maliyeti", "fuar-standi-fiyatlari-2026"],
+    services: ["devlet-destegi-danismanligi", "fuar-danismanligi"],
+    tags: ["fuar bütçesi", "fuar devlet desteği", "bütçe optimizasyonu", "DYS", "fuar maliyeti"],
+    seo: {
+      title: "Fuar Bütçesi Optimizasyonu ve Devlet Desteği",
+      description:
+        "Fuar bütçesini verimli kullanmak için 8 adım: erken kararlar, toplam bütçe, destek uygunluğu, ödeme kuralları ve 3 aylık DYS başvuru süresi. 2026 limitleriyle.",
+      keywords: [
+        "fuar bütçesi optimizasyonu",
+        "fuar devlet desteği",
+        "fuar maliyetini düşürme",
+        "fuar desteği başvuru süresi",
+        "fuar destek üst limiti 2026",
+      ],
+    },
+    sections: [
+      {
+        type: "p",
+        content:
+          "Fuar bütçesini verimli kullanmak, harcamayı kısmaktan çok kararları erken ve doğru sırayla vermektir: önce hedefi ve fuarı netleştirin, toplam bütçeyi kalem kalem çıkarın, destek uygunluğunu harcama yapmadan kontrol edin, ödemeleri destek kurallarına uygun yapın ve sonucu aynı ölçüyle değerlendirin. Devlet desteği bu planın bir parçasıdır; bütçenin tamamını karşılamaz ve kararı yetkili kurum verir.",
+      },
+      {
+        type: "h2",
+        content: "8 adımda verimli fuar bütçesi",
+      },
+      {
+        type: "ol",
+        items: [
+          "Hedefi ve fuarı netleştirin: Hedef pazarınıza uymayan bir fuar, en iyi fiyatla bile verimsiz olur.",
+          "Toplam bütçeyi çıkarın: Alan, stant, teknik hizmet, lojistik, ekip seyahati ve tanıtımı tek tabloda görün.",
+          "Erken siparişleri kaçırmayın: Organizatörün elektrik, internet ve asma için verdiği erken sipariş tarihlerini takvime işleyin.",
+          "Destek uygunluğunu harcamadan önce kontrol edin: Fuar destek listesinde mi, şirketiniz hangi oran ve limit kapsamında? Listede olmayan fuar için ekleme talebi fuarın başlangıcından en geç 1 ay önce DYS üzerinden yapılmalıdır.",
+          "Ödemeleri kurala uygun yapın: Ödemeler bankacılık kanalıyla yapılmalıdır; elden ödeme, müşteri çeki veya cirolu çek destek kapsamında değerlendirilmez.",
+          "Seyahati toplam maliyetle planlayın: Otel fiyatını transfer süresi ve servis maliyetiyle birlikte değerlendirin.",
+          "Başvuru süresini kaçırmayın: Destek başvurusu fuarın bitiminden itibaren 3 ay içinde DYS üzerinden tamamlanıp gönderilmelidir.",
+          "Aynı ölçüyle değerlendirin: Toplam maliyeti nitelikli görüşme sayısına bölün, sonraki fuarda aynı tanımla karşılaştırın.",
+        ],
+      },
+      {
+        type: "h2",
+        content: "Devlet desteği bütçenin ne kadarını karşılar?",
+      },
+      {
+        type: "p",
+        content:
+          "Yurt dışı fuarlarda destek, stant alanının metrekaresi ve Bakanlığın belirlediği desteğe esas tutar üzerinden hesaplanır. Desteğe esas tutar, metrekare başına yaklaşık toplam maliyetin en fazla %50'sidir; Bakanlığın belirlediği hedef ülkelerde %70'e, hedef ülkelerdeki fuarlara katılan ve hedef sektörlerde faaliyet gösteren firmalar için %75'e çıkar. Genelgede tanımlanan mikro ve küçük işletmeler için oran ülke ve sektör ayrımı olmadan %75'tir. Yurt içi fuarlarda oran %50'dir. Her fuar türü için ayrıca üst limit uygulanır.",
+      },
+      {
+        type: "table",
+        headers: ["Fuar türü", "2026 üst limiti (fuar başına)"],
+        rows: [
+          ["Yurt dışı prestijli fuar", "3.698.274 TL"],
+          ["Yurt dışı sektörel nitelikli fuar", "1.231.848 TL"],
+          ["Yurt dışı genel nitelikli fuar", "738.563 TL"],
+          ["Yurt içi prestijli fuar", "1.292.800 TL"],
+          ["Yurt içi fuar (katılımcı desteği)", "392.446 TL"],
+        ],
+      },
+      {
+        type: "callout",
+        variant: "info",
+        title: "Rakamların kaynağı ve tarihi",
+        text: "Oranlar 5973 sayılı İhracat Destekleri Hakkında Karar'ın 7 ve 8. maddelerinden, üst limitler Ticaret Bakanlığı'nın 2026 yılı fuar destek üst limitleri tablosundan, süreler Fuar Desteklerine İlişkin Genelge'den alınmıştır (30 Kasım 2026 itibarıyla). Başvurudan önce güncel metni kontrol edin; nihai karar ilgili kurumundur.",
+      },
+      {
+        type: "h2",
+        content: "Yıllık sınırlar",
+      },
+      {
+        type: "ul",
+        items: [
+          "Yurt dışı: bir takvim yılında başlayan en fazla 5 fuar; genelgede tanımlanan mikro ve küçük işletmeler ile üretici-imalatçı kuruluşlar için 10 fuar",
+          "Yurt içi: bir takvim yılında başlayan en fazla 3 fuar",
+          "Prestijli fuar desteği: yılda en fazla 2 fuar; yurt içi ve yurt dışı prestijli destekler birlikte sayılır",
+          "Aynı yurt dışı fuar için en fazla 10 kez destek",
+        ],
+      },
+      {
+        type: "h2",
+        content: "Danışmanın ve firmanın rolü",
+      },
+      {
+        type: "p",
+        content:
+          "Danışmanlık; uygunluk kontrolü, destek kapsamındaki giderlerin belirlenmesi ve belge takibini kolaylaştırır. Resmî beyanlar, ödemeler ve başvurunun onayı firmanın sorumluluğundadır; destek kararını İhracatçı Birlikleri Genel Sekreterliği verir. LEYONEX bu süreçte uygunluğu kontrol eder, belge listesini ve süreleri takip eder.",
+      },
+      {
+        type: "faq",
+        faqs: [
+          {
+            question: "Fuar bütçemizi verimli kullanmak ve devlet desteğinden yararlanmak için ne zaman başlamalıyız?",
+            answer:
+              "Fuar kararıyla birlikte. Destek uygunluğu, fuar listesi ve ödeme kuralları harcama yapılmadan kontrol edilmelidir; fuar listede yoksa ekleme talebi fuardan en geç 1 ay önce yapılmalıdır.",
+          },
+          {
+            question: "Destek başvurusu için süre ne kadar?",
+            answer:
+              "Fuar Desteklerine İlişkin Genelge'ye göre başvuru, fuarın bitiminden itibaren 3 ay içinde DYS üzerinden belgeleriyle birlikte tamamlanıp gönderilmelidir. Eksik belge bildirimi gelirse 2 ay içinde tamamlanmalıdır.",
+          },
+          {
+            question: "Kredi kartıyla yapılan ödemeler destek kapsamında mı?",
+            answer:
+              "Genelgenin 26.12.2025 tarihli değişikliğine göre şirket kartı ile şirket adına harcama yetkisi olan kişilerin kartıyla yapılan ödemeler kabul edilir. Elden ödeme, müşteri çeki ve cirolu çek kabul edilmez.",
+          },
+          {
+            question: "Devlet desteği kesinleşmeden bütçeye gelir olarak yazılabilir mi?",
+            answer:
+              "Yazmayın. Toplam harcamayı ve olası net maliyeti ayrı gösterin; destek tahsil edilene kadar net maliyeti kesinleşmiş saymayın.",
+          },
+        ],
+      },
+      {
+        type: "sources",
+        links: [
+          {
+            label: "Ticaret Bakanlığı: 2026 yılı fuar destek üst limitleri",
+            href: "https://www.ticaret.gov.tr/ihracat/fuarlar/yillar-bazinda-fuar-destek-ust-limitleri",
+          },
+          {
+            label: "Ticaret Bakanlığı: Fuarlar mevzuatı (5973 sayılı Karar, Fuar Desteklerine İlişkin Genelge)",
+            href: "https://ticaret.gov.tr/ihracat/fuarlar/fuarlar-mevzuat%C4%B1",
+          },
+          {
+            label: "Ticaret Bakanlığı: Yurt dışı ve yurt içi fuar destekleri",
+            href: "https://www.ticaret.gov.tr/destekler/ihracat-destekleri/5973-sayili-ihracat-destekleri-hakkinda-karara-iliskin-genelgeler/yurt-disi-ve-yurt-ici-fuar-destekleri",
+          },
+        ],
+      },
+      {
+        type: "callout",
+        variant: "cta",
+        title: "Destek Uygunluğunu Fuardan Önce Kontrol Edelim",
+        text: "Katılacağınız fuarı paylaşın; destek kapsamını, belge listesini ve süreleri birlikte planlayalım.",
+        buttonText: "Devlet Desteği Danışmanlığı",
+        buttonHref: "/hizmetler/devlet-destegi-danismanligi",
       },
     ],
   },

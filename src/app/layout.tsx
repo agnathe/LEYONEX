@@ -84,10 +84,25 @@ const orgSchema = {
   ],
   foundingDate: '2014',
   founder: { '@type': 'Person', name: 'Burkay Kartal' },
+  telephone: '+90-543-960-70-76',
+  email: 'info@leyonex.com',
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'İstanbul',
+    streetAddress: 'Küçükbakkalköy Mah. Bakırcı Sk. Yusuf Bey Plaza No: 8A',
+    addressLocality: 'Ataşehir',
+    addressRegion: 'İstanbul',
     addressCountry: 'TR',
+  },
+  department: {
+    '@type': 'ProfessionalService',
+    name: 'LEYONEX Fuarcılık Ankara Şubesi',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Üniversiteler, 1597. Cd. Bilkent Center AVM No:3/127',
+      addressLocality: 'Çankaya',
+      addressRegion: 'Ankara',
+      addressCountry: 'TR',
+    },
   },
   contactPoint: {
     '@type': 'ContactPoint',

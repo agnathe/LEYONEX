@@ -94,8 +94,8 @@ export const serviceGroups: {
     title: "Seyahat ve saha hizmetleri",
     summary: "Konaklama, transfer, personel, ikram ve organizasyon.",
     guide: {
-      label: "Rehber: Yurt dışı fuarında ekip seyahati nasıl planlanır?",
-      href: "/blog/yurt-disi-fuar-ekip-seyahati-planlama",
+      label: "Seyahat ve saha yönetimi: otel, transfer ve stant ekibi tek planda",
+      href: "/hizmetler/fuar-seyahat-ve-saha-yonetimi",
     },
   },
   {
@@ -272,7 +272,21 @@ export const services: Service[] = [
         },
       },
     ],
+    faqs: [
+      {
+        question: "Fuar danışmanlığı fuar bütçesini nasıl verimli hale getirir?",
+        answer:
+          "Fuar seçimi hedef pazara göre yapılır, stant, ekip, seyahat ve tanıtım kalemleri tek bütçede görünür ve destek programlarına uygunluk harcama yapılmadan kontrol edilir. Böylece bütçe hedefe hizmet eden kalemlere yönelir.",
+      },
+      {
+        question: "Yalnızca danışmanlık alıp operasyonu kendimiz yürütebilir miyiz?",
+        answer:
+          "Evet. Danışmanlığı tek hizmet olarak alabilir, operasyonu kendi ekibinizle yürütebilirsiniz. İsterseniz seçtiğiniz operasyon hizmetlerini de aynı plana ekleriz.",
+      },
+    ],
     guides: [
+      "fuar-ajansi-secimi-hizmet-kapsami",
+      "fuar-butcesi-optimizasyonu-devlet-destegi",
       "ilk-fuar-katilimi-fuar-secimi",
       "fuar-butcesi-gorusme-maliyeti",
       "fuar-hazirlik-kontrol-listesi",
@@ -429,7 +443,7 @@ export const services: Service[] = [
       ],
       note: "Destek oranı, üst limit, başvuru süresi ve belge şartları programa ve döneme göre değişebilir. Güncel koşullar için aşağıdaki resmî kaynakları esas alın; nihai karar ilgili kuruma aittir.",
     },
-    guides: ["devlet-fuar-destekleri-2026", "fuar-butcesi-gorusme-maliyeti"],
+    guides: ["devlet-fuar-destekleri-2026", "fuar-butcesi-optimizasyonu-devlet-destegi", "fuar-butcesi-gorusme-maliyeti"],
     sources: [
       {
         label: "T.C. Ticaret Bakanlığı: Yurt dışı ve yurt içi fuar destekleri",
@@ -438,6 +452,10 @@ export const services: Service[] = [
       {
         label: "T.C. Ticaret Bakanlığı: DYS kılavuzları ve dikkat edilecek hususlar",
         href: "https://ticaret.gov.tr/destekler/destek-yonetim-sistemi-dys/dys-kilavuzlari-ve-dikkat-edilecek-hususlar",
+      },
+      {
+        label: "T.C. Ticaret Bakanlığı: 2026 yılı fuar destek üst limitleri",
+        href: "https://www.ticaret.gov.tr/ihracat/fuarlar/yillar-bazinda-fuar-destek-ust-limitleri",
       },
       {
         label: "KOSGEB: Destek programları",
@@ -519,6 +537,28 @@ export const services: Service[] = [
           tr: "Dijital ekran, baskı ve marka uygulamalarının stantla uyumu",
           en: "Screens, print and branding aligned with the stand",
         },
+      },
+    ],
+    faqs: [
+      {
+        question: "İstanbul'da fuar standı tasarımı ve kurulumu yapıyor musunuz?",
+        answer:
+          "Evet. LEYONEX İstanbul (Ataşehir) merkezlidir ve Ankara'da (Çankaya) şubesi bulunur. İstanbul'daki fuarlarda stant tasarım sürecini yönetir, üretim ve kurulum ekiplerini sizin adınıza koordine ederiz. Aynı süreci yurt dışı fuarlarda da yürütürüz.",
+      },
+      {
+        question: "LEYONEX bir stant üreticisi mi?",
+        answer:
+          "Hayır. LEYONEX bir fuar süreç yönetimi firmasıdır; tek bir üreticiye bağlı değildir. Projeye uygun tasarım ve üretim ekipleriyle çalışır, süreci sizin adınıza koordine eder.",
+      },
+      {
+        question: "Yalnızca stant tasarımı ve kurulum hizmeti alabilir miyim?",
+        answer:
+          "Evet. Stant hizmetini tek başına alabilir ya da otel, transfer veya ziyaretçi kaydı gibi diğer hizmetlerle aynı plan içinde birleştirebilirsiniz.",
+      },
+      {
+        question: "Stant tasarım süreci nasıl ilerler?",
+        answer:
+          "Fuar hedefiniz, alan ölçüleri ve öne çıkacak ürünlerle başlar; tasarım alternatifleri sunulur, onayınızdan sonra üretim, nakliye, kurulum ve söküm takip edilir. Fuarın teknik kuralları ve sipariş tarihleri bu takvime dahil edilir.",
       },
     ],
     guides: [
@@ -723,6 +763,18 @@ export const services: Service[] = [
         },
       },
     ],
+    faqs: [
+      {
+        question: "Fuar dönemlerinde otel neden erken ayarlanmalı?",
+        answer:
+          "Büyük fuarlarda şehirdeki talep artar; uygun seçenek sayısı azalabilir, fiyatlar ve minimum konaklama şartları değişebilir. Erken planlama seçenekleri korur.",
+      },
+      {
+        question: "Otel ile transfer birlikte mi planlanmalı?",
+        answer:
+          "Evet. Gecelik fiyatla birlikte fuar alanına toplam yol süresi ve servis maliyeti değerlendirilmelidir. Konaklama ve transfer planlarımızı birlikte kuruyoruz.",
+      },
+    ],
     guides: ["yurt-disi-fuar-ekip-seyahati-planlama", "yurtdisinda-fuara-katilim-rehberi"],
   },
   {
@@ -782,6 +834,18 @@ export const services: Service[] = [
         },
       },
     ],
+    faqs: [
+      {
+        question: "Uçuş saatleri farklı olan ekip için transfer nasıl planlanır?",
+        answer:
+          "Yakın saatlerde inen kişiler aynı transfer grubuna alınır; her grubun bir iletişim kişisi olur. Bir uçuş değiştiğinde transfer saati aynı gün güncellenir.",
+      },
+      {
+        question: "Otel ile fuar alanı arasındaki servis hangi saatlerde olmalı?",
+        answer:
+          "Sabah servisi fuar açılışından ve stant hazırlığından önce alanda olacak şekilde ayarlanır; akşam dönüşü için birden fazla sefer planlanır.",
+      },
+    ],
     guides: ["yurt-disi-fuar-ekip-seyahati-planlama", "anahtar-teslim-fuar-katilim-yonetimi"],
   },
   {
@@ -822,6 +886,19 @@ export const services: Service[] = [
       "stand-ikramlari",
       "stand-tasarimi",
     ],
+    faqs: [
+      {
+        question: "Fuar hostesi ile tercüman aynı işi yapar mı?",
+        answer:
+          "Görevler farklıdır. Karşılama personeli yönlendirme, kayıt ve ikram desteği verir; tercümanın dil ve teknik terminoloji yeterliliği gerekir. İhtiyaç önceden netleştirilmelidir.",
+      },
+      {
+        question: "Yurt dışı fuarlarda da stant personeli sağlıyor musunuz?",
+        answer:
+          "Evet. Personel seçimi fuarın ülkesine, ziyaretçi profiline ve standdaki dil ihtiyacına göre yapılır.",
+      },
+    ],
+    guides: ["yurt-disi-fuar-ekip-seyahati-planlama", "fuar-katiliminda-10-hata"],
     subServices: [
       {
         name: { tr: "Karşılama ve yönlendirme", en: "Reception & guidance" },
@@ -1069,6 +1146,16 @@ export const services: Service[] = [
           "Hayır. Teklif, numune ve toplantı taleplerine firmanızın satış ekibi dönüş yapar. LEYONEX kaydın düzenli tutulmasını ve listenin teslimini üstlenir.",
       },
       {
+        question: "CReMa organizatörün yaka kartı sistemine bağlı mı?",
+        answer:
+          "Hayır. CReMa, LEYONEX'in kullandığı dijital kayıt sistemidir; stanttaki görüşmeleri organizatörün okuyucusundan bağımsız olarak kartvizit ve görüşme notuyla kaydeder. İsterseniz organizatörün okuyucusu da paralel kullanılabilir.",
+      },
+      {
+        question: "Kayıtları kendi CRM'imize aktarabilir miyiz?",
+        answer:
+          "Kayıtlar fuar sonunda düzenli bir liste olarak teslim edilir; CRM'e aktarım ve müşteri dönüşleri satış ekibinizde kalır. Listenin formatını fuardan önce birlikte belirlemenizi öneririz.",
+      },
+      {
         question: "Ziyaretçi kaydı ile gözlem ve gelişim raporu aynı şey mi?",
         answer:
           "Hayır. Ziyaretçi kaydı, fuardaki görüşmelerin kayda geçmesi ve teslimidir. Gözlem ve gelişim raporu ise hazırlık ve saha sürecini değerlendirir, bir sonraki fuar için öneriler sunar.",
@@ -1076,8 +1163,9 @@ export const services: Service[] = [
     ],
     guides: [
       "fuarda-lead-yonetimi-roi-hesaplama",
+      "fuar-sonrasi-crm-aktarimi",
+      "fuar-ziyaretci-analizi",
       "fuarda-nitelikli-gorusme-secimi",
-      "fuar-butcesi-gorusme-maliyeti",
     ],
   },
   {
@@ -1159,9 +1247,9 @@ export const services: Service[] = [
       note: "Rapor, katılım sürecinin değerlendirmesidir; satış takibinin yerine geçmez. Stanttaki görüşmelerin kaydı ve teslimi Saha ve Sistem Yönetimi hizmetinin konusudur.",
     },
     guides: [
-      "fuarda-lead-yonetimi-roi-hesaplama",
+      "fuar-ziyaretci-analizi",
       "fuar-butcesi-gorusme-maliyeti",
-      "fuar-hazirlik-kontrol-listesi",
+      "fuarda-lead-yonetimi-roi-hesaplama",
     ],
   },
 ];
@@ -1198,6 +1286,7 @@ export const workModels: {
       { label: "Stant tasarımı", href: "/hizmetler/stand-tasarimi" },
       { label: "Otel ve konaklama", href: "/hizmetler/otel-konaklama" },
       { label: "Ulaşım ve shuttle", href: "/hizmetler/ulasim-shuttle" },
+      { label: "Seyahat ve saha yönetimi", href: "/hizmetler/fuar-seyahat-ve-saha-yonetimi" },
     ],
   },
   {
@@ -1208,6 +1297,7 @@ export const workModels: {
     leyonex:
       "Süreci şu sırayla yönetir: hedef ve fuar seçimi, bütçe, hedef pazarda davet, saha yönetimi, ziyaretçi kayıtlarının teslimi ve fuar sonrası gelişim raporu.",
     links: [
+      { label: "Uçtan uca fuar yönetimi", href: "/hizmetler/uctan-uca-fuar-yonetimi" },
       { label: "Strateji ve kurumsal hazırlık", href: "/hizmetler/fuar-strateji-kurumsal-hazirlik" },
       { label: "Fuar danışmanlığı", href: "/hizmetler/fuar-danismanligi" },
       { label: "Gözlem ve gelişim raporu", href: "/hizmetler/raporlama-analiz" },

@@ -74,6 +74,16 @@ export default function Footer() {
                   </li>
                 ))}
               <li>
+                <Link href="/hizmetler/uctan-uca-fuar-yonetimi" className="text-sm text-[#666] hover:text-white transition-colors">
+                  Uçtan Uca Fuar Yönetimi
+                </Link>
+              </li>
+              <li>
+                <Link href="/hizmetler/fuar-seyahat-ve-saha-yonetimi" className="text-sm text-[#666] hover:text-white transition-colors">
+                  Seyahat ve Saha Yönetimi
+                </Link>
+              </li>
+              <li>
                 <Link href="/hizmetler" className="text-sm text-[#999] hover:text-white transition-colors">
                   Tüm hizmetler →
                 </Link>

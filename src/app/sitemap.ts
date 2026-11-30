@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllServices, getUpcomingFairs, getAllBlogPosts } from "@/lib/data";
+import { solutions } from "@/data/solutions";
 
 const BASE = "https://leyonex.com";
 
@@ -66,6 +67,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const solutionPages: MetadataRoute.Sitemap = solutions.map((s) => ({
+    url: `${BASE}/hizmetler/${s.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
   const fairPages: MetadataRoute.Sitemap = fairs.map((f) => ({
     url: `${BASE}/fuarlar/${f.slug}`,
     changeFrequency: "weekly",
@@ -81,5 +88,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...servicePages, ...fairPages, ...blogPages];
+  return [...staticPages, ...solutionPages, ...servicePages, ...fairPages, ...blogPages];
 }
