@@ -3,6 +3,7 @@ import { services, type Service } from "@/data/services";
 import { projects, type Project } from "@/data/projects";
 import { fairs, type Fair } from "@/data/fairs";
 import { blogPosts, type BlogPost, type BlogCategory } from "@/data/blog";
+import { fairGuides } from "@/data/fairGuides";
 
 // SERVICES
 export function getAllServices(): Service[] {
@@ -37,13 +38,33 @@ export function getAllFairs(): Fair[] {
   );
 }
 
+/**
+ * Yaklaşan fuarlar: takvim kayıtları ve takvimde kaydı olmayan fuar rehberlerinin sonraki edisyonu.
+ * Rehberden türetilen kayıt, rehber sayfasına bağlanır (guide alanı).
+ */
 export function getUpcomingFairs(): Fair[] {
   const now = new Date();
-  return fairs
-    .filter((fair) => new Date(fair.startDate) >= now)
-    .sort((a, b) =>
-      new Date(a.startDate).getTime() - new Date(b.startDate).getTime()
-    );
+  const upcoming = fairs.filter((fair) => new Date(fair.endDate) >= now);
+  const covered = new Set(upcoming.map((f) => f.guide).filter(Boolean));
+  const fromGuides: Fair[] = fairGuides
+    .filter((g) => g.next.start && g.next.end && g.next.status !== "aciklanmadi" && !covered.has(g.slug))
+    .filter((g) => new Date(g.next.end!) >= now)
+    .map((g, i) => ({
+      id: 100000 + i,
+      name: { tr: `${g.name} ${g.next.start!.slice(0, 4)}`, en: `${g.name} ${g.next.start!.slice(0, 4)}` },
+      slug: g.slug,
+      guide: g.slug,
+      sector: { tr: g.calendarSector, en: g.calendarSector },
+      startDate: g.next.start!,
+      endDate: g.next.end!,
+      location: { venue: g.next.venue, city: g.next.city, country: g.next.country },
+      website: g.website,
+      description: { tr: g.answer, en: g.answer },
+      featured: false,
+    }));
+  return [...upcoming, ...fromGuides].sort(
+    (a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime()
+  );
 }
 
 export function getFeaturedFairs(): Fair[] {

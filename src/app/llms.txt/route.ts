@@ -1,6 +1,7 @@
 import { getAllServices, getAllBlogPosts } from '@/lib/data';
 import { coreBenefits, serviceGroups, servicesFaq } from '@/data/services';
 import { solutions } from '@/data/solutions';
+import { fairSectors, getGuidesBySector } from '@/data/fairGuides';
 
 // llms.txt: hizmet verisinden üretilir; hizmetler değiştiğinde kendiliğinden güncel kalır.
 export const dynamic = 'force-static';
@@ -33,6 +34,20 @@ export function GET() {
   for (const sol of solutions) {
     lines.push(`### [${sol.h1}](${BASE}/hizmetler/${sol.slug})`, '', `**${sol.answer.question}** ${sol.answer.text}`, '');
   }
+  // Fuar rehberleri: her fuarın sonraki edisyonu ve kısa cevabı (kontrol tarihi 30.11.2026).
+  lines.push(
+    '## Fuar rehberleri',
+    '',
+    'Tarih, yer, Türkiye milli katılımı ve Ticaret Bakanlığı m² başına destek bilgisi. Bilgiler 30 Kasım 2026’da kontrol edildi.',
+    '',
+  );
+  for (const sector of fairSectors) {
+    lines.push(`### [${sector.name} fuarları](${BASE}/fuarlar/${sector.slug})`, '');
+    for (const g of getGuidesBySector(sector.id)) {
+      lines.push(`- [${g.name}](${BASE}/fuarlar/${g.slug}) (${g.next.label}, ${g.next.city}): ${g.answer}`);
+    }
+    lines.push('');
+  }
   // Görev paylaşımı: hangi işin LEYONEX'te, hangisinin katılımcı firmada kaldığı.
   const scoped = services.filter((s) => s.scope);
   if (scoped.length > 0) {
@@ -60,7 +75,7 @@ export function GET() {
     `- Ana sayfa: ${BASE}/`,
     `- Hizmetler ve çalışma modelleri: ${BASE}/hizmetler`,
     `- Projeler: ${BASE}/projeler`,
-    `- Fuar takvimi: ${BASE}/fuarlar`,
+    `- Fuar takvimi ve fuar rehberleri: ${BASE}/fuarlar`,
     `- Fuar rehberi: ${BASE}/blog`,
     `- Hakkımızda: ${BASE}/hakkimizda`,
     `- Teklif al: ${BASE}/teklif-al`,

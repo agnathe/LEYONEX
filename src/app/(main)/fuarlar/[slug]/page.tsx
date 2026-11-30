@@ -11,6 +11,9 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, MapPin, Calendar, Globe, Building2 } from "lucide-react";
 import { format } from "date-fns";
 import { tr } from "date-fns/locale";
+import FairGuidePage from "@/components/fairs/FairGuidePage";
+import FairSectorPage from "@/components/fairs/FairSectorPage";
+import { fairGuides, fairSectors, getFairGuide, getFairSector } from "@/data/fairGuides";
 
 interface FairDetailPageProps {
   params: Promise<{
@@ -20,6 +23,21 @@ interface FairDetailPageProps {
 
 export async function generateMetadata({ params }: FairDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
+
+  // Kalıcı adresli fuar rehberi ve sektör özet sayfaları
+  const guide = getFairGuide(slug);
+  const sector = guide ? undefined : getFairSector(slug);
+  const page = guide ?? sector;
+  if (page) {
+    const url = `https://leyonex.com/fuarlar/${slug}`;
+    return {
+      title: page.title,
+      description: page.description,
+      alternates: { canonical: url },
+      openGraph: { title: `${page.title} | LEYONEX`, description: page.description, url, type: "article" },
+    };
+  }
+
   const fair = getFairBySlug(slug);
   if (!fair) return {};
 
@@ -44,6 +62,11 @@ export async function generateMetadata({ params }: FairDetailPageProps): Promise
 
 export default async function FairDetailPage({ params }: FairDetailPageProps) {
   const { slug } = await params;
+  const guide = getFairGuide(slug);
+  if (guide) return <FairGuidePage guide={guide} />;
+  const sectorPage = getFairSector(slug);
+  if (sectorPage) return <FairSectorPage sector={sectorPage} />;
+
   const fair = getFairBySlug(slug);
 
   if (!fair) {
@@ -300,6 +323,11 @@ export default async function FairDetailPage({ params }: FairDetailPageProps) {
 
 // Generate static params
 export function generateStaticParams() {
-  const slugs = getFairSlugs();
-  return slugs.map((slug) => ({ slug }));
+  // Rehberi olan takvim kayıtları next.config yönlendirmesiyle rehbere gider; ayrı sayfa üretilmez.
+  const legacy = getFairSlugs().filter((slug) => !getFairBySlug(slug)?.guide);
+  return [
+    ...fairGuides.map((g) => ({ slug: g.slug })),
+    ...fairSectors.map((s) => ({ slug: s.slug })),
+    ...legacy.map((slug) => ({ slug })),
+  ];
 }

@@ -7,10 +7,10 @@ import { Badge } from "@/components/ui/badge";
 import { Calendar, MapPin, Building, ExternalLink } from "lucide-react";
 import { format } from "date-fns";
 import { tr } from "date-fns/locale";
-import { getUpcomingFairs } from "@/lib/data";
+import type { Fair } from "@/data/fairs";
 
-export default function FairsTable() {
-  const fairs = getUpcomingFairs();
+/** Takvim tablosu; veriler sunucu bileşeninden gelir (istemci paketine tüm veri dosyaları girmesin). */
+export default function FairsTable({ fairs }: { fairs: Fair[] }) {
   const [selectedCountry, setSelectedCountry] = useState<string>("all");
   const [selectedCity, setSelectedCity] = useState<string>("all");
   const [selectedSector, setSelectedSector] = useState<string>("all");
@@ -153,7 +153,7 @@ export default function FairsTable() {
                         <div className="flex items-start gap-3">
                           <div className="flex-1">
                             <Link
-                              href={`/fuarlar/${fair.slug}`}
+                              href={`/fuarlar/${fair.guide ?? fair.slug}`}
                               className="font-semibold text-[#2d2d2d] hover:text-primary transition-colors"
                             >
                               {fair.name.tr}

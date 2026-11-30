@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllServices, getUpcomingFairs, getAllBlogPosts } from "@/lib/data";
 import { solutions } from "@/data/solutions";
+import { fairGuides, fairSectors, FAIR_GUIDES_UPDATED } from "@/data/fairGuides";
 
 const BASE = "https://leyonex.com";
 
@@ -73,10 +74,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  const fairPages: MetadataRoute.Sitemap = fairs.map((f) => ({
-    url: `${BASE}/fuarlar/${f.slug}`,
+  // Rehberi olan takvim kayıtları rehber adresine yönlendirildiği için ayrıca listelenmez.
+  const fairPages: MetadataRoute.Sitemap = fairs
+    .filter((f) => !f.guide)
+    .map((f) => ({
+      url: `${BASE}/fuarlar/${f.slug}`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    }));
+
+  // Kalıcı fuar rehberleri ve sektör özet sayfaları (içerik kontrol tarihiyle).
+  const guidePages: MetadataRoute.Sitemap = [...fairSectors, ...fairGuides].map((g) => ({
+    url: `${BASE}/fuarlar/${g.slug}`,
+    lastModified: new Date(FAIR_GUIDES_UPDATED),
     changeFrequency: "weekly",
-    priority: 0.8,
+    priority: 0.85,
   }));
 
   // Proje detay sayfaları kaldırıldı (firma bilgisi yayınlanmıyor); /projeler referans galerisidir.
@@ -88,5 +100,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...solutionPages, ...servicePages, ...fairPages, ...blogPages];
+  return [...staticPages, ...solutionPages, ...servicePages, ...guidePages, ...fairPages, ...blogPages];
 }
