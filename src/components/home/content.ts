@@ -26,7 +26,8 @@ export interface StageCopy {
 }
 
 export const hero = {
-  eyebrow: "Fuar süreç yönetimi",
+  /** Sayfanın H1'i: aranabilir konu başlığı (slogan görsel başlık olarak kalır). */
+  heading: "Kurumsal firmalar için fuar süreç yönetimi",
   titleLines: ["Önce hedef.", "Sonra fuar."],
   /** Başlıkta kırmızı vurgulanan tek kelime (tasarım sistemi: bir vurgu, bir kelime). */
   accent: "hedef.",

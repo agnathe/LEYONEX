@@ -254,8 +254,14 @@ export default function HomeNarrative() {
       >
         <div className="container mx-auto flex h-full flex-col px-4 pb-14 pt-28 md:px-6 lg:justify-center lg:pb-24 lg:pt-20">
           <div className="relative z-20 lg:w-[40%]">
-            <Kicker dark>{hero.eyebrow}</Kicker>
-            <h1 className="mt-7 text-balance font-display text-[clamp(44px,5vw,76px)] font-bold leading-[1.04] tracking-[-0.02em] text-[#F2F2F2]">
+            {/* H1 aranabilir konu başlığıdır; slogan görsel başlık olarak kalır. */}
+            <div>
+              <h1 className="text-[13px] font-semibold uppercase tracking-[0.16em] text-lx-muted-dark">
+                {hero.heading}
+              </h1>
+              <span aria-hidden="true" className="mt-4 block h-[3px] w-10 bg-lx-red" />
+            </div>
+            <p className="mt-7 text-balance font-display text-[clamp(44px,5vw,76px)] font-bold leading-[1.04] tracking-[-0.02em] text-[#F2F2F2]">
               {hero.titleLines.map((line) => {
                 const [before, after] = line.split(hero.accent);
                 return (
@@ -272,7 +278,7 @@ export default function HomeNarrative() {
                   </span>
                 );
               })}
-            </h1>
+            </p>
             <p className="mt-7 max-w-[30rem] text-pretty text-[18px] leading-[1.6] text-lx-muted-dark lg:text-[19px]">
               {hero.text}
             </p>

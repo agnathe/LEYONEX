@@ -100,6 +100,17 @@ const orgSchema = {
   sameAs: ['https://www.linkedin.com/company/leyonex-expo/'],
 };
 
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://leyonex.com/#website',
+  name: 'LEYONEX',
+  alternateName: 'LEYONEX Fuarcılık',
+  url: 'https://leyonex.com',
+  inLanguage: 'tr-TR',
+  publisher: { '@id': 'https://leyonex.com/#organization' },
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -111,7 +122,7 @@ export default function RootLayout({
         <body className={`${archivo.variable} ${instrumentSans.variable} font-sans`}>
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify([orgSchema, websiteSchema]) }}
           />
           {/* Consent Mode v2 — varsayılan reddet, kullanıcı onayına kadar GA4 veri toplamaz */}
           <Script id="consent-default" strategy="beforeInteractive">

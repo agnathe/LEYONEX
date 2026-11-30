@@ -7,7 +7,7 @@ import Footer from "@/components/layout/Footer";
 import BenefitsBand from "@/components/services/BenefitsBand";
 import { Kicker, buttonClass } from "@/components/home/SectionHeading";
 import { contact } from "@/components/home/content";
-import { getAllServices, getServiceBySlug } from "@/lib/data";
+import { getAllServices, getServiceBySlug, getBlogPostBySlug } from "@/lib/data";
 import {
   groupTitle,
   legacyServiceSlugs,
@@ -62,8 +62,25 @@ export default async function ServiceDetailPage({
     .map((s) => all.find((x) => x.slug === s))
     .filter((s) => s !== undefined);
   const url = `${BASE}/hizmetler/${slug}`;
+  const guides = (service.guides ?? [])
+    .map(getBlogPostBySlug)
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  // Görünen tüm soru-cevaplar: "Kısaca" bloğu + ek sorular.
+  const visibleFaqs = [service.geoBlock, ...(service.faqs ?? [])];
 
   const schema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: service.seoTitle,
+      description: service.metaDescription,
+      inLanguage: "tr-TR",
+      isPartOf: { "@id": `${BASE}/#website` },
+      about: { "@id": `${url}#service` },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+    },
     {
       "@context": "https://schema.org",
       "@type": "Service",
@@ -83,6 +100,7 @@ export default async function ServiceDetailPage({
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: BASE },
         {
@@ -97,13 +115,11 @@ export default async function ServiceDetailPage({
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: service.geoBlock.question,
-          acceptedAnswer: { "@type": "Answer", text: service.geoBlock.answer },
-        },
-      ],
+      mainEntity: visibleFaqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
     },
   ];
 
@@ -205,6 +221,52 @@ export default async function ServiceDetailPage({
                 </div>
               )}
 
+              {/* Görev paylaşımı: LEYONEX ↔ firmanın ekibi */}
+              {service.scope && (
+                <div>
+                  <h2 className={sectionTitle}>{service.scope.title}</h2>
+                  <div className="mt-6 grid gap-px border border-lx-line bg-lx-line md:grid-cols-2">
+                    <div className="bg-white p-6">
+                      <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-lx-red">
+                        LEYONEX
+                      </h3>
+                      <ul className="mt-4 space-y-3">
+                        {service.scope.leyonex.map((item) => (
+                          <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-lx-ink">
+                            <span aria-hidden="true" className="mt-[11px] h-[2px] w-3 shrink-0 bg-lx-red" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="bg-white p-6">
+                      <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-lx-grey1">
+                        Firmanızın ekibi
+                      </h3>
+                      <ul className="mt-4 space-y-3">
+                        {service.scope.client.map((item) => (
+                          <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-lx-ink">
+                            <span aria-hidden="true" className="mt-[11px] h-[2px] w-3 shrink-0 bg-lx-grey3" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    {service.scope.handover && (
+                      <p className="flex items-center gap-3 bg-lx-ink px-6 py-4 text-[15px] font-semibold text-white md:col-span-2">
+                        <ArrowRight size={16} className="shrink-0 text-lx-red" aria-hidden="true" />
+                        {service.scope.handover}
+                      </p>
+                    )}
+                  </div>
+                  {service.scope.note && (
+                    <p className="mt-4 text-[15px] leading-relaxed text-lx-grey1">
+                      {service.scope.note}
+                    </p>
+                  )}
+                </div>
+              )}
+
               {/* Üç fayda: bu hizmete özel */}
               <div>
                 <h2 className={sectionTitle}>Bu hizmette size üç faydamız</h2>
@@ -212,6 +274,75 @@ export default async function ServiceDetailPage({
                   <BenefitsBand lines={service.benefits} />
                 </div>
               </div>
+
+              {/* Ek soru-cevaplar (görünür; FAQPage verisiyle aynı) */}
+              {service.faqs && service.faqs.length > 0 && (
+                <div>
+                  <h2 className={sectionTitle}>Sık sorulanlar</h2>
+                  <dl className="mt-4 border-t border-lx-line">
+                    {service.faqs.map((f) => (
+                      <div key={f.question} className="border-b border-lx-line py-5">
+                        <dt className="font-display text-[17px] font-bold leading-snug text-lx-ink">
+                          {f.question}
+                        </dt>
+                        <dd className="mt-2 text-[16px] leading-relaxed text-lx-grey1">
+                          {f.answer}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+
+              {/* İlgili rehberler */}
+              {guides.length > 0 && (
+                <div>
+                  <h2 className={sectionTitle}>İlgili rehberler</h2>
+                  <ul className="mt-6 grid gap-px border border-lx-line bg-lx-line">
+                    {guides.map((g) => (
+                      <li key={g.slug}>
+                        <Link
+                          href={`/blog/${g.slug}`}
+                          className="group flex items-start justify-between gap-4 bg-white p-5 hover:bg-lx-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lx-red"
+                        >
+                          <span>
+                            <span className="block font-medium text-lx-ink group-hover:text-lx-red">
+                              {g.title}
+                            </span>
+                            <span className="mt-1 block text-[14px] leading-relaxed text-lx-grey1">
+                              {g.excerpt}
+                            </span>
+                          </span>
+                          <ArrowUpRight size={18} className="mt-1 shrink-0 text-lx-grey3 group-hover:text-lx-red" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Resmî kaynaklar */}
+              {service.sources && service.sources.length > 0 && (
+                <div className="border-t border-lx-line pt-6">
+                  <h2 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-lx-grey1">
+                    Güncel resmî kaynaklar
+                  </h2>
+                  <ul className="mt-3 space-y-2">
+                    {service.sources.map((s) => (
+                      <li key={s.href} className="text-[15px]">
+                        <a
+                          href={s.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="break-words text-lx-red hover:underline"
+                        >
+                          {s.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {/* Sürecin bir parçası: aşama şeridi ve A'dan Z'ye vurgusu */}
               <div className="border border-lx-line bg-white p-6 sm:p-8">

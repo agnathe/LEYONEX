@@ -13,7 +13,12 @@ import {
 } from "@/components/home/SectionHeading";
 import { method } from "@/components/home/content";
 import { getAllServices } from "@/lib/data";
-import { serviceGroups, servicesFaq } from "@/data/services";
+import {
+  serviceGroups,
+  servicesFaq,
+  whyLeyonex,
+  workModels,
+} from "@/data/services";
 
 const BASE = "https://leyonex.com";
 
@@ -192,6 +197,15 @@ export default function HizmetlerPage() {
                       <p className="mt-2 text-[15px] leading-relaxed text-lx-grey1">
                         {group.summary}
                       </p>
+                      {group.guide && (
+                        <Link
+                          href={group.guide.href}
+                          className="mt-4 inline-flex items-start gap-1.5 text-[14px] font-semibold leading-snug text-lx-red hover:underline"
+                        >
+                          {group.guide.label}
+                          <ArrowRight size={14} className="mt-[3px] shrink-0" aria-hidden="true" />
+                        </Link>
+                      )}
                     </div>
                     <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-9 xl:grid-cols-3">
                       {items.map((s) => (
@@ -228,38 +242,114 @@ export default function HizmetlerPage() {
               })}
             </div>
 
-            {/* Çalışma modelleri */}
-            <div className="mt-16 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+          </div>
+        </section>
+
+        {/* Çalışma modelleri: durumunuza göre doğru kapsam */}
+        <section
+          id="calisma-modelleri"
+          aria-labelledby="model-baslik"
+          className="scroll-mt-24 border-t border-lx-line bg-white py-20 lg:py-28"
+        >
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="max-w-[46rem]">
+              <Kicker>Çalışma modelleri</Kicker>
+              <SectionTitle id="model-baslik">
+                Hangi çalışma modeli size uygun?
+              </SectionTitle>
+              <Lead>
+                Tek bir hizmet, birkaç seçili hizmet ya da uçtan uca yönetim
+                alabilirsiniz. Durumunuza en yakın modeli seçin; {method.modelsNote.toLowerCase()}
+              </Lead>
+            </div>
+            <ul className="mt-12 grid gap-px border border-lx-line bg-lx-line lg:grid-cols-3">
+              {workModels.map((m, i) => {
+                const dark = i === workModels.length - 1;
+                return (
+                  <li
+                    key={m.id}
+                    id={m.id}
+                    className={`flex flex-col p-6 sm:p-8 ${dark ? "bg-lx-ink" : "bg-white"}`}
+                  >
+                    <h3
+                      className={`font-display text-[22px] font-bold ${dark ? "text-[#F2F2F2]" : "text-lx-ink"}`}
+                    >
+                      {m.title}
+                    </h3>
+                    <p
+                      className={`mt-4 font-display text-[17px] font-semibold leading-snug ${dark ? "text-white" : "text-lx-ink"}`}
+                    >
+                      {m.situation}
+                    </p>
+                    <dl className={`mt-5 space-y-4 text-[15px] leading-relaxed ${dark ? "text-lx-muted-dark" : "text-lx-grey1"}`}>
+                      <div>
+                        <dt className="text-[12px] font-semibold uppercase tracking-[0.14em] text-lx-red">
+                          Ne zaman uygun?
+                        </dt>
+                        <dd className="mt-1">{m.when}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-[12px] font-semibold uppercase tracking-[0.14em] text-lx-red">
+                          LEYONEX ne üstlenir?
+                        </dt>
+                        <dd className="mt-1">{m.leyonex}</dd>
+                      </div>
+                    </dl>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {m.links.map((l) => (
+                        <li key={l.href}>
+                          <Link
+                            href={l.href}
+                            className={`inline-flex items-center gap-1 border px-3 py-1.5 text-[13px] font-semibold transition-colors ${dark ? "border-white/25 text-white hover:border-white" : "border-lx-line text-lx-ink hover:border-lx-ink"}`}
+                          >
+                            {l.label}
+                            <ArrowUpRight size={13} aria-hidden="true" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto pt-8">
+                      <Link href="/teklif-al" className={buttonClass.primary}>
+                        Bu model için görüşme talep edin
+                        <ArrowRight size={16} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* Neden LEYONEX? İhtiyaçlar üzerinden karşılaştırma */}
+            <div className="mt-16 grid gap-8 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-4">
-                <h3 className="font-display text-[22px] font-bold text-lx-ink">
-                  İhtiyacınıza göre hizmet
+                <h3 className="font-display text-[24px] font-bold leading-snug text-lx-ink">
+                  Neden LEYONEX?
                 </h3>
-                <p className="mt-2 text-[15px] text-lx-grey1">
-                  {method.modelsNote}
+                <p className="mt-3 text-[15px] leading-relaxed text-lx-grey1">
+                  Her hizmet için ayrı tedarikçiyle çalışmak ile seçtiğiniz
+                  hizmetleri tek planda yönetmek arasındaki fark.
                 </p>
               </div>
-              <ul className="grid gap-px border border-lx-line bg-lx-line sm:grid-cols-3 lg:col-span-8">
-                {method.models.map((model, i) => {
-                  const last = i === method.models.length - 1;
-                  return (
-                    <li
-                      key={model.title}
-                      className={`p-6 ${last ? "bg-lx-ink" : "bg-white"}`}
-                    >
-                      <span
-                        className={`block font-display text-[18px] font-bold ${last ? "text-[#F2F2F2]" : "text-lx-ink"}`}
-                      >
-                        {model.title}
-                      </span>
-                      <span
-                        className={`mt-1.5 block text-[14px] ${last ? "text-lx-muted-dark" : "text-lx-grey1"}`}
-                      >
-                        {model.text}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div className="overflow-x-auto lg:col-span-8">
+                <table className="w-full min-w-[34rem] border-collapse text-left text-[15px]">
+                  <thead>
+                    <tr className="border-b-2 border-lx-ink">
+                      <th scope="col" className="py-3 pr-4 font-semibold text-lx-ink">Konu</th>
+                      <th scope="col" className="py-3 pr-4 font-semibold text-lx-grey1">Ayrı tedarikçilerle</th>
+                      <th scope="col" className="py-3 font-semibold text-lx-red">LEYONEX ile</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {whyLeyonex.map((r) => (
+                      <tr key={r.topic} className="border-b border-lx-line align-top">
+                        <th scope="row" className="py-4 pr-4 font-semibold text-lx-ink">{r.topic}</th>
+                        <td className="py-4 pr-4 leading-relaxed text-lx-grey1">{r.separate}</td>
+                        <td className="py-4 leading-relaxed text-lx-ink">{r.withLeyonex}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </section>

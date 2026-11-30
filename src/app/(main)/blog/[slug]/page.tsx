@@ -1,9 +1,15 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { getBlogPostBySlug, getBlogSlugs, getAllBlogPosts } from "@/lib/data";
+import {
+  getBlogPostBySlug,
+  getBlogSlugs,
+  getAllBlogPosts,
+  getServiceBySlug,
+} from "@/lib/data";
 import { BLOG_CATEGORIES, type BlogSection } from "@/data/blog";
 import { ArrowLeft, ArrowRight, Clock, Calendar, Mail, Phone } from "lucide-react";
 import { format } from "date-fns";
@@ -153,6 +159,66 @@ function renderSection(section: BlogSection, idx: number) {
           </div>
         </section>
       );
+    case "image":
+      if (!section.src || !section.width || !section.height) return null;
+      return (
+        <figure key={idx} className="mb-8">
+          {/* Telefonda etiketler küçük kalabilir: tam boy görsel yeni sekmede açılır. */}
+          <a href={section.src} target="_blank" rel="noopener noreferrer" className="block">
+          <Image
+            src={section.src}
+            alt={section.alt ?? ""}
+            width={section.width}
+            height={section.height}
+            sizes="(min-width: 1024px) 720px, 100vw"
+            className="h-auto w-full border border-[#E5E5E3]"
+          />
+          </a>
+          {section.caption && (
+            <figcaption className="mt-2 text-xs text-[#888] leading-relaxed">
+              {section.caption} <span className="md:hidden">Büyütmek için görsele dokunun.</span>
+            </figcaption>
+          )}
+        </figure>
+      );
+    case "split":
+      if (!section.columns) return null;
+      return (
+        <div key={idx} className="mb-8">
+          {section.title && (
+            <p className="text-xs font-bold uppercase tracking-wider text-[#999] mb-3">
+              {section.title}
+            </p>
+          )}
+          <div className="grid gap-px border border-[#E5E5E3] bg-[#E5E5E3] md:grid-cols-2">
+            {section.columns.map((col, ci) => (
+              <div key={col.title} className="bg-white p-5">
+                <p
+                  className={`text-xs font-bold uppercase tracking-wider mb-3 ${ci === 0 ? "text-[#E31B23]" : "text-[#1a1a1a]"}`}
+                >
+                  {col.title}
+                </p>
+                <ul className="space-y-2">
+                  {col.items.map((item) => (
+                    <li key={item} className="flex gap-3 items-start text-[#444] text-sm leading-relaxed">
+                      <span
+                        className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${ci === 0 ? "bg-[#E31B23]" : "bg-[#1a1a1a]"}`}
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            {section.handover && (
+              <p className="flex items-center gap-3 bg-[#1a1a1a] px-5 py-3 text-sm font-bold text-white md:col-span-2">
+                <ArrowRight size={14} className="shrink-0 text-[#E31B23]" />
+                {section.handover}
+              </p>
+            )}
+          </div>
+        </div>
+      );
     case "sources":
       return (
         <div key={idx} className="mt-10 mb-8 pt-6 border-t border-[#E5E5E3]">
@@ -201,16 +267,27 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     ],
   };
 
+  const relatedServices = (post.services ?? [])
+    .map(getServiceBySlug)
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const image = post.sections.find((s) => s.type === "image" && s.src);
+
+  // Tarihler görünen "yayın" ve "güncellendi" satırıyla aynı veriden gelir.
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
+    "@id": `${BASE}/blog/${slug}#article`,
     headline: post.title,
     description: post.seo.description,
-    author: { "@type": "Organization", name: "LEYONEX Fuarcılık", url: BASE },
-    publisher: { "@type": "Organization", name: "LEYONEX Fuarcılık", url: BASE },
+    inLanguage: "tr-TR",
+    author: { "@type": "Organization", "@id": `${BASE}/#organization`, name: "LEYONEX Fuarcılık", url: BASE },
+    publisher: { "@type": "Organization", "@id": `${BASE}/#organization`, name: "LEYONEX Fuarcılık", url: BASE, logo: { "@type": "ImageObject", url: `${BASE}/logo.png` } },
     datePublished: post.publishDate,
     dateModified: post.updatedDate ?? post.publishDate,
     url: `${BASE}/blog/${slug}`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${BASE}/blog/${slug}` },
+    isPartOf: { "@id": `${BASE}/#website` },
+    ...(image?.src ? { image: `${BASE}${image.src}` } : {}),
     keywords: post.tags.join(", "),
   };
 
@@ -271,6 +348,33 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                 <div className="bg-white border border-[#E5E5E3] p-8 md:p-10">
                   {post.sections.map((section, idx) => renderSection(section, idx))}
                 </div>
+
+                {/* İlgili hizmetler */}
+                {relatedServices.length > 0 && (
+                  <div className="mt-6 bg-white border border-[#E5E5E3] p-6">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#999] mb-4">
+                      İlgili hizmetler
+                    </p>
+                    <ul className="grid gap-3 md:grid-cols-2">
+                      {relatedServices.map((s) => (
+                        <li key={s.slug}>
+                          <Link
+                            href={`/hizmetler/${s.slug}`}
+                            className="group block border border-[#E5E5E3] p-4 hover:border-[#E31B23] transition-colors"
+                          >
+                            <span className="flex items-center justify-between gap-2 text-sm font-black text-[#1a1a1a] group-hover:text-[#E31B23]">
+                              {s.title.tr}
+                              <ArrowRight size={14} className="shrink-0" />
+                            </span>
+                            <span className="mt-1 block text-xs text-[#666] leading-relaxed">
+                              {s.shortDescription.tr}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 {/* Tags */}
                 <div className="mt-6 flex flex-wrap gap-2">

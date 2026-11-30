@@ -45,6 +45,24 @@ export interface Service {
     name: { tr: string; en: string };
     description: { tr: string; en: string };
   }>;
+  /**
+   * Görev paylaşımı: LEYONEX'in üstlendiği işler ile firmada kalan işler.
+   * Yalnızca doğrulanmış kapsam yazılır; kapsam dışı iddia (ör. CRM entegrasyonu) eklenmez.
+   */
+  scope?: {
+    title: string;
+    leyonex: string[];
+    client: string[];
+    /** İki sütunu bağlayan teslim adımı (varsa). */
+    handover?: string;
+    note?: string;
+  };
+  /** Sayfada görünen ek soru-cevaplar (geoBlock'a ek). */
+  faqs?: { question: string; answer: string }[];
+  /** İlgili rehber yazıları (blog slug'ları). */
+  guides?: string[];
+  /** Güncel resmî kaynaklar. */
+  sources?: { label: string; href: string }[];
 }
 
 export const phaseInfo: Record<ServicePhase, { label: string }> = {
@@ -58,6 +76,8 @@ export const serviceGroups: {
   id: ServiceGroupId;
   title: string;
   summary: string;
+  /** Başlığın altında gösterilen ilgili rehber. */
+  guide?: { label: string; href: string };
 }[] = [
   {
     id: "strateji-planlama",
@@ -73,12 +93,20 @@ export const serviceGroups: {
     id: "seyahat-saha",
     title: "Seyahat ve saha hizmetleri",
     summary: "Konaklama, transfer, personel, ikram ve organizasyon.",
+    guide: {
+      label: "Rehber: Yurt dışı fuarında ekip seyahati nasıl planlanır?",
+      href: "/blog/yurt-disi-fuar-ekip-seyahati-planlama",
+    },
   },
   {
     id: "kayit-degerlendirme",
     title: "Dijital kayıt ve değerlendirme",
     summary:
       "CReMa ile ziyaretçi kaydı ve fuar sonrası süreç değerlendirmesi.",
+    guide: {
+      label: "Rehber: Fuardan sonra ziyaretçiler nasıl takip edilir?",
+      href: "/blog/fuarda-lead-yonetimi-roi-hesaplama",
+    },
   },
 ];
 
@@ -174,6 +202,7 @@ export const services: Service[] = [
         },
       },
     ],
+    guides: ["anahtar-teslim-fuar-katilim-yonetimi", "fuar-hazirlik-kontrol-listesi"],
   },
   {
     id: 9,
@@ -243,6 +272,11 @@ export const services: Service[] = [
         },
       },
     ],
+    guides: [
+      "ilk-fuar-katilimi-fuar-secimi",
+      "fuar-butcesi-gorusme-maliyeti",
+      "fuar-hazirlik-kontrol-listesi",
+    ],
   },
   {
     id: 14,
@@ -309,6 +343,7 @@ export const services: Service[] = [
         },
       },
     ],
+    guides: ["fuar-oncesi-musteri-daveti-randevu", "fuarda-lead-yonetimi-roi-hesaplama"],
   },
   {
     id: 10,
@@ -375,6 +410,38 @@ export const services: Service[] = [
           tr: "Gerekli belgelerin ve başvurunun takibi",
           en: "Tracking documents and the application",
         },
+      },
+    ],
+    scope: {
+      title: "Destek sürecinde kim ne hazırlar?",
+      client: [
+        "Şirket ve yetkili bilgilerini paylaşır.",
+        "Katılacağı fuarın ve katılım şeklinin bilgisini verir.",
+        "Harcamalara ait fatura ve ödeme belgelerini programın istediği biçimde sağlar.",
+        "Programın istediği fuar kanıtlarını (ör. stant fotoğrafları) saklar ve iletir.",
+        "Başvuruyu onaylar; resmî beyanlar firmanın sorumluluğundadır.",
+      ],
+      leyonex: [
+        "Şirketin ve fuarın güncel destek programlarına uygunluğunu kontrol eder.",
+        "Destek kapsamındaki giderleri belirlemeye yardımcı olur.",
+        "Gerekli belgelerin listesini ve sürelerini takip eder.",
+        "Başvurunun ilerleyişini takip eder.",
+      ],
+      note: "Destek oranı, üst limit, başvuru süresi ve belge şartları programa ve döneme göre değişebilir. Güncel koşullar için aşağıdaki resmî kaynakları esas alın; nihai karar ilgili kuruma aittir.",
+    },
+    guides: ["devlet-fuar-destekleri-2026", "fuar-butcesi-gorusme-maliyeti"],
+    sources: [
+      {
+        label: "T.C. Ticaret Bakanlığı: Yurt dışı ve yurt içi fuar destekleri",
+        href: "https://www.ticaret.gov.tr/destekler/ihracat-destekleri/5973-sayili-ihracat-destekleri-hakkinda-karara-iliskin-genelgeler/yurt-disi-ve-yurt-ici-fuar-destekleri",
+      },
+      {
+        label: "T.C. Ticaret Bakanlığı: DYS kılavuzları ve dikkat edilecek hususlar",
+        href: "https://ticaret.gov.tr/destekler/destek-yonetim-sistemi-dys/dys-kilavuzlari-ve-dikkat-edilecek-hususlar",
+      },
+      {
+        label: "KOSGEB: Destek programları",
+        href: "https://www.kosgeb.gov.tr/site/tr/genel/destekler/3/destekler",
       },
     ],
   },
@@ -453,6 +520,11 @@ export const services: Service[] = [
           en: "Screens, print and branding aligned with the stand",
         },
       },
+    ],
+    guides: [
+      "fuar-standi-tasarim-briefi",
+      "fuar-standi-teklif-karsilastirma",
+      "fuar-standi-fiyatlari-2026",
     ],
   },
   {
@@ -651,6 +723,7 @@ export const services: Service[] = [
         },
       },
     ],
+    guides: ["yurt-disi-fuar-ekip-seyahati-planlama", "yurtdisinda-fuara-katilim-rehberi"],
   },
   {
     id: 6,
@@ -709,6 +782,7 @@ export const services: Service[] = [
         },
       },
     ],
+    guides: ["yurt-disi-fuar-ekip-seyahati-planlama", "anahtar-teslim-fuar-katilim-yonetimi"],
   },
   {
     id: 2,
@@ -921,9 +995,9 @@ export const services: Service[] = [
     heroText:
       "Fuar süresince ekibimiz sahada, yanınızda. CReMa ile ziyaretçi kayıtlarını dijital ortamda düzenli tutuyor, fuar biterken kayıtlarınızı firmanıza teslim ediyoruz.",
     geoBlock: {
-      question: "Fuar ziyaretçi kaydı nasıl yapılır?",
+      question: "Fuar ziyaretçi kaydı nasıl yapılır, fuar sonrası takibi kim yürütür?",
       answer:
-        "Düzenli bir fuar ziyaretçi kaydında her görüşme, ziyaretçinin iletişim bilgisi ve görüşme notuyla birlikte kayda geçer. LEYONEX'in kullandığı CReMa, fuardaki ziyaretçi bilgilerinin dijital ortamda düzenli biçimde kaydedilmesini destekler; kayıtlar firmaya teslim edilir. Müşterilere geri dönüşü firmanın kendi ekibi yürütür.",
+        "LEYONEX, stanttaki görüşmeleri CReMa ile kaydetmenize yardımcı olur ve fuar sonunda kayıtları ekibinize düzenli bir liste olarak teslim eder. Her kayıtta ziyaretçinin iletişim bilgisi ve görüşme notu birlikte bulunur. Teklif, numune ve toplantı taleplerine sizin satış ekibiniz dönüş yapar. Gözlem ve gelişim raporu ise katılım sürecini değerlendirir ve bir sonraki fuar için öneriler sunar.",
     },
     benefits: [
       "Görüşmeler kaybolmaz; fuar emeği kullanılabilir bir kayda dönüşür.",
@@ -967,6 +1041,43 @@ export const services: Service[] = [
           en: "Quick support for on-site needs",
         },
       },
+    ],
+    scope: {
+      title: "Ziyaretçi kaydından fuar sonrası takibe: kim ne yapar?",
+      leyonex: [
+        "Fuar süresince stanttaki görüşmelerin CReMa ile dijital kaydına destek olur.",
+        "Kartvizit ve görüşme notunun aynı kayıtta toplanmasını sahada takip eder.",
+        "Fuar sonunda kayıtları düzenli bir liste olarak firmanıza teslim eder.",
+      ],
+      handover: "Fuar sonunda kayıt listesi firmanızın satış ekibine teslim edilir.",
+      client: [
+        "Talepleri önceliklendirir ve her kayıt için bir sorumlu belirler.",
+        "Teklif, numune ve toplantı taleplerine dönüş yapar.",
+        "Görüşmelerin sonucunu kendi takip düzenine kaydeder.",
+      ],
+      note: "Müşteri dönüşleri ve satış takibi firmanızda kalır; LEYONEX müşterilerinize sizin adınıza satış dönüşü yapmaz. Katılım sürecinin değerlendirmesi ayrı bir hizmettir: Gözlem ve Gelişim Raporu.",
+    },
+    faqs: [
+      {
+        question: "Fuar sonunda kayıtlar kime teslim edilir?",
+        answer:
+          "Kayıtlar, fuar sonunda düzenli bir liste olarak firmanıza, yani fuar sonrası dönüşleri yapacak ekibinize teslim edilir.",
+      },
+      {
+        question: "Fuar sonrası müşteri takibini LEYONEX mi yapar?",
+        answer:
+          "Hayır. Teklif, numune ve toplantı taleplerine firmanızın satış ekibi dönüş yapar. LEYONEX kaydın düzenli tutulmasını ve listenin teslimini üstlenir.",
+      },
+      {
+        question: "Ziyaretçi kaydı ile gözlem ve gelişim raporu aynı şey mi?",
+        answer:
+          "Hayır. Ziyaretçi kaydı, fuardaki görüşmelerin kayda geçmesi ve teslimidir. Gözlem ve gelişim raporu ise hazırlık ve saha sürecini değerlendirir, bir sonraki fuar için öneriler sunar.",
+      },
+    ],
+    guides: [
+      "fuarda-lead-yonetimi-roi-hesaplama",
+      "fuarda-nitelikli-gorusme-secimi",
+      "fuar-butcesi-gorusme-maliyeti",
     ],
   },
   {
@@ -1034,6 +1145,98 @@ export const services: Service[] = [
         },
       },
     ],
+    scope: {
+      title: "Rapor neyi kapsar, neyi kapsamaz?",
+      leyonex: [
+        "Hazırlık ve saha sürecini birlikte değerlendirir.",
+        "Fuardaki gözlemleri ve iyi uygulamaları bir araya getirir.",
+        "Bir sonraki katılım için gelişim önerileri sunar.",
+      ],
+      client: [
+        "Ziyaretçi kayıtlarına dönüş yapar ve satış takibini yürütür.",
+        "Önerileri inceler, hangilerinin uygulanacağına karar verir.",
+      ],
+      note: "Rapor, katılım sürecinin değerlendirmesidir; satış takibinin yerine geçmez. Stanttaki görüşmelerin kaydı ve teslimi Saha ve Sistem Yönetimi hizmetinin konusudur.",
+    },
+    guides: [
+      "fuarda-lead-yonetimi-roi-hesaplama",
+      "fuar-butcesi-gorusme-maliyeti",
+      "fuar-hazirlik-kontrol-listesi",
+    ],
+  },
+];
+
+/**
+ * Üç çalışma modeli (/hizmetler): katılımcının durumu → önerilen model → LEYONEX'in üstlendiği iş.
+ * Proje örneği eklenirse yalnızca kamuya açık ve paylaşımı onaylı hizmet kapsamı yazılır.
+ */
+export const workModels: {
+  id: string;
+  title: string;
+  situation: string;
+  when: string;
+  leyonex: string;
+  links: { label: string; href: string }[];
+}[] = [
+  {
+    id: "tek-hizmet",
+    title: "Tek hizmet",
+    situation: "“Hazırlığı kendi ekibimiz yönetiyor, stantta desteğe ihtiyacımız var.”",
+    when: "Fuar planınız ve tedarikçileriniz büyük ölçüde hazırsa, yalnızca bir işte uzman desteği istiyorsanız.",
+    leyonex:
+      "Seçtiğiniz tek işi üstlenir. Örneğin stant için tasarım sürecini yönetir, üretim ve kurulum ekiplerini sizin adınıza koordine eder.",
+    links: [{ label: "Stant tasarımı ve kurulum", href: "/hizmetler/stand-tasarimi" }],
+  },
+  {
+    id: "secili-hizmetler",
+    title: "Seçili hizmetler",
+    situation: "“Stant, konaklama ve transfer için ayrı ayrı çalışmak istemiyoruz.”",
+    when: "Birden fazla hizmeti farklı tedarikçilerle ayrı ayrı yürütmek ekibinize yük oluyorsa.",
+    leyonex:
+      "Seçtiğiniz hizmetleri tek takvimde koordine eder. Örneğin stant, otel ve transfer aynı plana bağlanır; tedarikçilerle iletişimde tek muhatabınız LEYONEX olur.",
+    links: [
+      { label: "Stant tasarımı", href: "/hizmetler/stand-tasarimi" },
+      { label: "Otel ve konaklama", href: "/hizmetler/otel-konaklama" },
+      { label: "Ulaşım ve shuttle", href: "/hizmetler/ulasim-shuttle" },
+    ],
+  },
+  {
+    id: "uctan-uca",
+    title: "Uçtan uca yönetim",
+    situation: "“Fuara neden katılacağımızdan son değerlendirmeye kadar bir ortak arıyoruz.”",
+    when: "Fuar kararını, bütçeyi ve saha sürecini tek bir plan altında görmek istiyorsanız.",
+    leyonex:
+      "Süreci şu sırayla yönetir: hedef ve fuar seçimi, bütçe, hedef pazarda davet, saha yönetimi, ziyaretçi kayıtlarının teslimi ve fuar sonrası gelişim raporu.",
+    links: [
+      { label: "Strateji ve kurumsal hazırlık", href: "/hizmetler/fuar-strateji-kurumsal-hazirlik" },
+      { label: "Fuar danışmanlığı", href: "/hizmetler/fuar-danismanligi" },
+      { label: "Gözlem ve gelişim raporu", href: "/hizmetler/raporlama-analiz" },
+    ],
+  },
+];
+
+/** "Neden LEYONEX?": ayrı tedarikçilerle çalışmak ile tek koordinasyon arasındaki fark. */
+export const whyLeyonex: { topic: string; separate: string; withLeyonex: string }[] = [
+  {
+    topic: "Koordinasyon",
+    separate: "Tedarikçiler arasındaki takvim ve iletişimi kendi ekibiniz yürütür.",
+    withLeyonex: "Seçtiğiniz hizmetler tek planda ve tek iletişim noktasından koordine edilir.",
+  },
+  {
+    topic: "Bütçe",
+    separate: "Kalemler farklı tekliflerde dağınık kalır.",
+    withLeyonex: "Toplam katılım bütçesi baştan kalem kalem görünür olur.",
+  },
+  {
+    topic: "Kararlar",
+    separate: "Her tedarikçi kendi işine göre öneri getirir.",
+    withLeyonex: "Öneriler fuar hedefinize göre hazırlanır; onay ve karar sizde kalır.",
+  },
+  {
+    topic: "Fuar sonrası",
+    separate: "Kayıtlar ve sahadaki gözlemler dağınık kalabilir.",
+    withLeyonex:
+      "Ziyaretçi kayıtları satış ekibinize teslim edilir; süreç gelişim raporuyla değerlendirilir.",
   },
 ];
 
@@ -1063,6 +1266,11 @@ export const servicesFaq: { question: string; answer: string }[] = [
     question: "Yalnızca tek bir hizmet alabilir miyim?",
     answer:
       "Evet. Yalnızca stant tasarımı gibi tek bir hizmet, birkaç seçili hizmet ya da stratejiden fuar sonrası değerlendirmeye uçtan uca yönetim alabilirsiniz. Kapsamı ve bütçeyi baştan birlikte netleştiriyoruz.",
+  },
+  {
+    question: "Fuar sonrası müşteri takibini kim yapar?",
+    answer:
+      "LEYONEX stanttaki görüşmeleri CReMa ile kaydetmenize yardımcı olur ve fuar sonunda kayıtları ekibinize teslim eder. Teklif, numune ve toplantı taleplerine firmanızın satış ekibi dönüş yapar. Gözlem ve gelişim raporu ise katılım sürecini değerlendirir ve bir sonraki fuar için öneriler sunar.",
   },
   {
     question: "Yurt dışı fuarlarda da hizmet veriyor musunuz?",

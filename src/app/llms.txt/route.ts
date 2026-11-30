@@ -28,6 +28,20 @@ export function GET() {
     }
     lines.push('');
   }
+  // Görev paylaşımı: hangi işin LEYONEX'te, hangisinin katılımcı firmada kaldığı.
+  const scoped = services.filter((s) => s.scope);
+  if (scoped.length > 0) {
+    lines.push('## Görev paylaşımı', '');
+    for (const s of scoped) {
+      const scope = s.scope!;
+      lines.push(`### ${s.title.tr}: ${scope.title}`, '');
+      lines.push(...scope.leyonex.map((x) => `- LEYONEX: ${x}`));
+      if (scope.handover) lines.push(`- Teslim: ${scope.handover}`);
+      lines.push(...scope.client.map((x) => `- Katılımcı firma: ${x}`));
+      if (scope.note) lines.push('', scope.note);
+      lines.push('');
+    }
+  }
   lines.push(
     '## Sıkça sorulanlar',
     '',
@@ -39,7 +53,7 @@ export function GET() {
     '## Öne çıkan sayfalar',
     '',
     `- Ana sayfa: ${BASE}/`,
-    `- Hizmetler: ${BASE}/hizmetler`,
+    `- Hizmetler ve çalışma modelleri: ${BASE}/hizmetler`,
     `- Projeler: ${BASE}/projeler`,
     `- Fuar takvimi: ${BASE}/fuarlar`,
     `- Fuar rehberi: ${BASE}/blog`,

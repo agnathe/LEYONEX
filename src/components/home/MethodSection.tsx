@@ -1,4 +1,8 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { method } from "./content";
+
+const modelAnchors = ["tek-hizmet", "secili-hizmetler", "uctan-uca"];
 import { Kicker, SectionTitle } from "./SectionHeading";
 
 export default function MethodSection() {
@@ -37,13 +41,24 @@ export default function MethodSection() {
             <p className="mt-2 text-[15px] text-lx-grey1">
               {method.modelsNote}
             </p>
+            <Link
+              href="/hizmetler#calisma-modelleri"
+              className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-lx-red hover:underline"
+            >
+              Size uygun modeli seçin
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
           </div>
           <ul className="grid gap-px border border-lx-line bg-lx-line sm:grid-cols-3 lg:col-span-8">
             {method.models.map((model, i) => (
               <li
                 key={model.title}
-                className={`p-6 ${i === method.models.length - 1 ? "bg-lx-ink text-white" : "bg-white"}`}
+                className={i === method.models.length - 1 ? "bg-lx-ink text-white" : "bg-white"}
               >
+                <Link
+                  href={`/hizmetler#${modelAnchors[i] ?? "calisma-modelleri"}`}
+                  className="block h-full p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lx-red"
+                >
                 <span
                   className={`block font-display text-[18px] font-bold ${i === method.models.length - 1 ? "text-[#F2F2F2]" : "text-lx-ink"}`}
                 >
@@ -54,6 +69,7 @@ export default function MethodSection() {
                 >
                   {model.text}
                 </span>
+                </Link>
               </li>
             ))}
           </ul>

@@ -23,8 +23,24 @@ export interface BlogLink {
   href: string;
 }
 
+export interface BlogSplitColumn {
+  title: string;
+  items: string[];
+}
+
 export interface BlogSection {
-  type: "p" | "h2" | "h3" | "ul" | "ol" | "table" | "callout" | "faq" | "sources";
+  type:
+    | "p"
+    | "h2"
+    | "h3"
+    | "ul"
+    | "ol"
+    | "table"
+    | "callout"
+    | "faq"
+    | "sources"
+    | "image"
+    | "split";
   content?: string;
   items?: string[];
   headers?: string[];
@@ -36,6 +52,15 @@ export interface BlogSection {
   buttonHref?: string;
   faqs?: BlogFaq[];
   links?: BlogLink[];
+  /** "image": public/ altındaki yol, boyutlar ve kısa alternatif metin. */
+  src?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+  caption?: string;
+  /** "split": iki sütunlu görev paylaşımı; handover iki sütunu bağlayan adımdır. */
+  columns?: [BlogSplitColumn, BlogSplitColumn];
+  handover?: string;
 }
 
 export interface BlogPost {
@@ -56,6 +81,8 @@ export interface BlogPost {
   };
   /** "Benzer Yazılar" için elle seçilen yazılar; yoksa aynı kategoriden seçilir. */
   related?: string[];
+  /** Yazının yönlendirdiği hizmet sayfaları (services.ts slug'ları). */
+  services?: string[];
   sections: BlogSection[];
 }
 
@@ -83,6 +110,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-01-15",
     updatedDate: "2026-11-03",
     related: ["yurtdisinda-fuara-katilim-rehberi", "fuar-standi-fiyatlari-2026", "anahtar-teslim-fuar-katilim-yonetimi"],
+    services: ["devlet-destegi-danismanligi", "fuar-danismanligi"],
     tags: ["devlet desteği", "TURQUALITY", "DYS", "yurt dışı fuar", "teşvik"],
     seo: {
       description:
@@ -240,6 +268,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-01-22",
     updatedDate: "2026-11-03",
     related: ["fuar-standi-teklif-karsilastirma", "ahsap-mi-moduler-stand-mi", "devlet-fuar-destekleri-2026"],
+    services: ["stand-tasarimi", "fuar-danismanligi"],
     tags: ["stand fiyatları", "fuar bütçesi", "modüler stand", "ahşap stand", "m² maliyet"],
     seo: {
       description:
@@ -540,6 +569,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-02-05",
     updatedDate: "2026-11-03",
     related: ["devlet-fuar-destekleri-2026", "ilk-fuar-katilimi-fuar-secimi", "almanya-fuar-katilimi"],
+    services: ["otel-konaklama", "ulasim-shuttle", "fuar-danismanligi"],
     tags: ["yurt dışı fuar", "ATA karnesi", "gümrük", "İSG", "uluslararası fuar"],
     seo: {
       description:
@@ -766,6 +796,7 @@ export const blogPosts: BlogPost[] = [
       "Erken sipariş indirimini kaçırmaktan giriş önü banko barikatına, DYS süresini atlamaktan eğitimsiz personele — bütçe kaybına yol açan 10 kritik hata ve nasıl önlenir.",
     readTime: 6,
     publishDate: "2026-02-19",
+    services: ["fuar-danismanligi", "fuar-ziyaretci-kayit-sistemi"],
     tags: ["fuar hataları", "fuar bütçesi", "DYS", "stand personeli", "fuar hazırlığı"],
     seo: {
       description:
@@ -971,27 +1002,30 @@ export const blogPosts: BlogPost[] = [
   },
 
   // ─── 9 ───────────────────────────────────────────────────────────────────
-  // Adres korunur; içerik ROI formülü ve lead sınıflandırması yerine fuar sonrası
-  // değerlendirme ilkelerine odaklanır.
+  // Adres korunur. ROI formülü ve A/B/C lead sınıflandırması bilerek yer almaz;
+  // yazı fuar sonrası takibin adımlarına ve görev paylaşımına odaklanır.
   {
     slug: "fuarda-lead-yonetimi-roi-hesaplama",
-    title: "Fuar Sonrası Değerlendirme: Ziyaretçi Kayıtlarından Bir Sonraki Fuara",
+    title: "Fuardan Sonra Ziyaretçiler Nasıl Takip Edilir? Kayıttan Dönüşe Adım Adım",
     category: "roi-olcum",
     excerpt:
-      "Fuar katılımını ziyaretçi sayısıyla değil, hedeflerle değerlendirmek: düzenli ziyaretçi kaydı, zamanında takip ve bir sonraki fuara taşınacak dersler.",
-    readTime: 5,
+      "Fuar sonrası takip dört adımdır: kayıtları ayırın, sorumlu belirleyin, verilen söze göre dönün, sonucu kaydedin. Kimin ne yaptığını ve örnek bir görüşme kaydını görün.",
+    readTime: 7,
     publishDate: "2026-03-12",
-    updatedDate: "2026-11-03",
-    related: ["fuar-oncesi-musteri-daveti-randevu", "fuar-hazirlik-kontrol-listesi", "anahtar-teslim-fuar-katilim-yonetimi"],
-    tags: ["fuar sonrası", "ziyaretçi kaydı", "CReMa", "fuar değerlendirmesi", "fuar hazırlığı"],
+    updatedDate: "2026-11-30",
+    related: ["fuarda-nitelikli-gorusme-secimi", "fuar-butcesi-gorusme-maliyeti", "fuar-oncesi-musteri-daveti-randevu"],
+    services: ["fuar-ziyaretci-kayit-sistemi", "raporlama-analiz"],
+    tags: ["fuar sonrası takip", "ziyaretçi kaydı", "CReMa", "fuar değerlendirmesi", "satış takibi"],
     seo: {
+      title: "Fuar Sonrası Ziyaretçi Takibi: Adım Adım Rehber",
       description:
-        "Fuar katılımınızı hedeflerinize göre değerlendirin: kayıtları düzenli tutun, görüşmeleri zamanında takip edin, öğrendiklerinizi sonraki fuara taşıyın.",
+        "Fuardan sonra ziyaretçiler nasıl takip edilir? Kayıtları ayırma, sorumlu belirleme, geri dönüş ve sonucu kaydetme adımları; örnek görüşme kaydı ve görev paylaşımı.",
       keywords: [
-        "fuar sonrası değerlendirme",
-        "fuar ziyaretçi kaydı",
         "fuar sonrası takip",
-        "fuar katılım değerlendirmesi",
+        "fuar sonrası müşteri takibi",
+        "fuar ziyaretçi kaydı",
+        "fuar sonrası değerlendirme",
+        "fuar lead takibi",
         "CReMa",
       ],
     },
@@ -999,39 +1033,83 @@ export const blogPosts: BlogPost[] = [
       {
         type: "p",
         content:
-          "Bir fuar katılımını yalnızca standa gelen ziyaretçi sayısıyla değerlendirmek yanıltıcı olabilir. Asıl soru, fuara hangi hedeflerle gidildiği ve bu hedeflere ne ölçüde yaklaşıldığıdır.",
+          "Fuardan sonra ziyaretçileri takip etmek için dört adım yeterlidir: kayıtları talep türüne göre ayırın, her kayda bir sorumlu atayın, görüşmede verilen söze göre geri dönün ve sonucu aynı kayda işleyin. İlk iş satış yöneticisinindir: fuar biter bitmez teslim alınan kayıt listesini açar ve sorumluları dağıtır.",
+      },
+      {
+        type: "p",
+        content:
+          "LEYONEX ile çalışıyorsanız görev paylaşımı şöyledir: LEYONEX, stanttaki görüşmeleri CReMa ile kaydetmenize yardımcı olur ve fuar sonunda kayıtları ekibinize teslim eder. Teklif, numune ve toplantı taleplerine satış ekibiniz dönüş yapar. Gözlem ve gelişim raporu ise katılım sürecini değerlendirir ve bir sonraki fuar için öneriler sunar.",
+      },
+      {
+        type: "split",
+        title: "Kim ne yapar?",
+        columns: [
+          {
+            title: "LEYONEX",
+            items: [
+              "Görüşme bilgilerinin CReMa ile kaydına destek olur",
+              "Kartvizit ve görüşme notunu aynı kayıtta toplar",
+              "Fuar sonunda kayıtları düzenli bir liste olarak teslim eder",
+            ],
+          },
+          {
+            title: "Katılımcı firmanın satış ekibi",
+            items: [
+              "Talepleri önceliklendirir, her kayda sorumlu atar",
+              "Teklif veya numune gönderir",
+              "Sonraki görüşmeyi planlar ve sonucu kaydeder",
+            ],
+          },
+        ],
+        handover: "Fuar sonunda kayıt listesi satış ekibine teslim edilir.",
+      },
+      {
+        type: "image",
+        src: "/images/blog/ziyaretci-kaydi-fuar-sonrasi-takip.webp",
+        width: 1600,
+        height: 1131,
+        alt: "Şema: LEYONEX görüşmeleri CReMa ile kaydeder ve fuar sonunda listeyi teslim eder; katılımcı firmanın satış ekibi talepleri önceliklendirir, teklif veya numune gönderir ve sonraki görüşmeyi planlar.",
+        caption: "Ziyaretçi kaydından fuar sonrası takibe görev paylaşımı.",
       },
       {
         type: "h2",
-        content: "Değerlendirme, fuardan önce belirlenen hedeflerle başlar",
+        content: "Adım adım fuar sonrası takip",
       },
       {
-        type: "p",
-        content:
-          "Yeni pazarlara açılmak, distribütör görüşmeleri yapmak ya da marka bilinirliğini artırmak gibi hedefler fuardan önce netleştiğinde, fuar sonrasında neyin iyi gittiğini ve neyin geliştirilebileceğini görmek kolaylaşır.",
-      },
-      {
-        type: "h2",
-        content: "Ziyaretçi kayıtlarını düzenli tutun",
-      },
-      {
-        type: "p",
-        content:
-          "CReMa, fuardaki ziyaretçi bilgilerinin dijital ortamda düzenli biçimde kaydedilmesini destekler. Kartvizit ve görüşme notu aynı kayıtta toplanır; fuar sonunda kayıtlar düzenli bir liste olarak firmaya teslim edilir.",
-      },
-      {
-        type: "p",
-        content:
-          "Organizatörlerin sunduğu yaka kartı okuyucular ya da dijital formlar da kullanılabilir. Hangi yöntem seçilirse seçilsin, önemli olan tüm görüşmelerin tek bir düzende toplanmasıdır.",
+        type: "ol",
+        items: [
+          "Kayıtları ayırın: Listeyi talep türüne göre gruplayın: teklif, numune, toplantı ve genel bilgi. Sırayı görüşmede verilen söz ve talebin aciliyeti belirler.",
+          "Sorumlu belirleyin: Her kayda tek bir kişi atayın; örneğin ihracat sorumlusu ya da bölge satış temsilcisi. Sahibi belli olmayan kayıt bekler.",
+          "Geri dönüş yapın: Görüşmede ne söz verildiyse onu gönderin. Teklif hazır değilse durumu ve teslim tarihini bildirin; sessiz kalmayın.",
+          "Sonucu kaydedin: Gönderilen belgeyi, tarihi ve sonraki adımı aynı kayda işleyin. Böylece hangi görüşmenin nereye vardığı bir sonraki fuarda da görünür.",
+        ],
       },
       {
         type: "h2",
-        content: "Her görüşmeye bir sonraki adımı not edin",
+        content: "Örnek görüşme",
       },
       {
         type: "p",
         content:
-          "Görüşmenin hemen ardından kısa bir not almak, fuar sonrasında takibi kolaylaştırır: teklif mi gönderilecek, numune mi istenecek, yoksa yeni bir toplantı mı planlanacak?",
+          "Aşağıdaki kayıt kurgusaldır; gerçek bir kişi veya firmaya ait değildir. Satış yöneticisinin listeyi açtığında görmek isteyeceği bilgileri gösterir.",
+      },
+      {
+        type: "table",
+        headers: ["Alan", "Örnek (kurgusal)"],
+        rows: [
+          ["Ziyaretçi", "Distribütör adayı, Körfez bölgesi"],
+          ["Talep", "Fiyat listesi"],
+          ["Görüşme notu", "İki ürün grubuyla ilgileniyor, bölgesel distribütör arıyor"],
+          ["Sorumlu", "İhracat sorumlusu"],
+          ["Sonraki adım", "Fiyat listesini gönderip çevrim içi toplantı önermek"],
+          ["Hedef tarih", "Fuardan sonraki ilk iş günü"],
+        ],
+      },
+      {
+        type: "callout",
+        variant: "info",
+        title: "Önerilen alanlar ve CReMa",
+        text: "Tablodaki sorumlu, sonraki adım ve hedef tarih alanları, satış ekibinizin takip düzeni için önerilir. CReMa'nın fuarda desteklediği kısım, ziyaretçinin iletişim bilgisi ile görüşme notunun aynı kayıtta toplanması ve fuar sonunda listenin teslimidir. Takip alanlarını kendi CRM'inizde ya da takip tablonuzda yönetin.",
       },
       {
         type: "h2",
@@ -1049,7 +1127,16 @@ export const blogPosts: BlogPost[] = [
       {
         type: "p",
         content:
-          "Fuardan sonraki ilk günler, görüşmelerin hem sizin hem ziyaretçilerinizin aklında taze olduğu dönemdir. Takip planını fuar bitmeden hazırlamak, ekibinizin bu dönemi verimli kullanmasını sağlar.",
+          "Fuardan sonraki ilk günler, görüşmelerin hem sizin hem ziyaretçilerinizin aklında taze olduğu dönemdir. Sorumluları ve dönüş tarihlerini fuar bitmeden belirlemek, ekibinizin bu dönemi verimli kullanmasını sağlar.",
+      },
+      {
+        type: "h2",
+        content: "Değerlendirme, fuardan önce belirlenen hedeflerle başlar",
+      },
+      {
+        type: "p",
+        content:
+          "Bir fuar katılımını yalnızca standa gelen ziyaretçi sayısıyla değerlendirmek yanıltıcı olabilir. Yeni pazarlara açılmak, distribütör görüşmeleri yapmak ya da marka bilinirliğini artırmak gibi hedefler fuardan önce netleştiğinde, fuar sonrasında neyin iyi gittiği ve neyin geliştirilebileceği daha kolay görülür.",
       },
       {
         type: "h2",
@@ -1065,6 +1152,11 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
+        type: "p",
+        content:
+          "LEYONEX'in gözlem ve gelişim raporu bu soruları hazırlık ve saha süreci açısından ele alır. Müşteri dönüşleri ve satış sonuçlarının takibi satış ekibinizde kalır.",
+      },
+      {
         type: "faq",
         faqs: [
           {
@@ -1076,6 +1168,11 @@ export const blogPosts: BlogPost[] = [
             question: "Fuar sonrası takip e-postası örneği nedir?",
             answer:
               "\"Merhaba [Ad], [Fuar]'da [konu] üzerine görüşmüştük. İstediğiniz [belge/teklif] ektedir. [Belirli ihtiyaç] için önerimizi kısa bir toplantıda değerlendirebiliriz. [Gün/saat] uygun mudur?\" Gerçekte eklenmeyen dosyadan veya yapılmayan görüşmeden söz etmeyin.",
+          },
+          {
+            question: "Fuar sonrası müşteri takibini LEYONEX mi yapar?",
+            answer:
+              "Hayır. LEYONEX stanttaki görüşmelerin kaydına destek olur ve fuar sonunda kayıtları ekibinize teslim eder. Teklif, numune ve toplantı taleplerine firmanızın satış ekibi dönüş yapar.",
           },
           {
             question: "Sadece kartvizit toplamak neden yeterli değildir?",
@@ -1110,10 +1207,10 @@ export const blogPosts: BlogPost[] = [
       {
         type: "callout",
         variant: "cta",
-        title: "Fuar Sonrası Değerlendirme",
-        text: "LEYONEX fuar sürecini değerlendiriyor, sonraki katılımlar için gelişim önerileri sunuyor.",
-        buttonText: "Değerlendirme Hizmetini İnceleyin",
-        buttonHref: "/hizmetler/raporlama-analiz",
+        title: "Fuarınızda Ziyaretçi Kaydını Birlikte Planlayalım",
+        text: "CReMa ile görüşmeleriniz fuar boyunca düzenli kayda geçer, kayıtlar fuar sonunda ekibinize teslim edilir. Birlikte çalıştığımız firmalara fuar süresince ücretsiz.",
+        buttonText: "Ziyaretçi Kaydı Hizmeti",
+        buttonHref: "/hizmetler/fuar-ziyaretci-kayit-sistemi",
       },
     ],
   },
@@ -1129,6 +1226,7 @@ export const blogPosts: BlogPost[] = [
     publishDate: "2026-03-19",
     updatedDate: "2026-11-03",
     related: ["fuar-standi-fiyatlari-2026", "fuar-standi-tasarim-briefi", "fuar-oncesi-musteri-daveti-randevu"],
+    services: ["fuar-strateji-kurumsal-hazirlik", "fuar-danismanligi", "raporlama-analiz"],
     tags: ["fuar hazırlık", "fuar takvimi", "fuar planlama", "fuar hazırlığı"],
     seo: {
       description:
@@ -1276,6 +1374,7 @@ export const blogPosts: BlogPost[] = [
       "Stant, otel, transfer, tercüman, ikram ve saha operasyonu nasıl birlikte yönetilir? Danışmanlık ile operasyonun nasıl birleştiğini ve kapsamın nasıl netleştirileceğini görün.",
     readTime: 5,
     publishDate: "2026-11-03",
+    services: ["fuar-danismanligi", "otel-konaklama", "fuar-ziyaretci-kayit-sistemi"],
     tags: ["anahtar teslim fuar", "fuar katılım yönetimi", "fuar danışmanlığı", "fuar operasyonu"],
     seo: {
       title: "Anahtar Teslim Fuar Katılım Yönetimi",
@@ -1370,6 +1469,7 @@ export const blogPosts: BlogPost[] = [
       "Stant firması seçerken fiyat, malzeme, teslim, teknik gider ve sorumlulukları aynı kapsamda karşılaştırın; tekliflerde eksik kalan kalemleri görün.",
     readTime: 5,
     publishDate: "2026-11-03",
+    services: ["stand-tasarimi"],
     tags: ["stant teklifi", "stant firması seçimi", "fuar standı", "teklif karşılaştırma"],
     seo: {
       title: "Fuar Standı Teklifleri Nasıl Karşılaştırılır?",
@@ -1464,6 +1564,7 @@ export const blogPosts: BlogPost[] = [
       "Doğru fuar, hedef müşterilerinizle anlamlı görüşmeler yapabileceğiniz fuardır. Ziyaretçi profili, hedef pazar, bütçe, satış hazırlığı ve stant yeri seçimini değerlendirin.",
     readTime: 5,
     publishDate: "2026-11-03",
+    services: ["fuar-danismanligi", "fuar-strateji-kurumsal-hazirlik"],
     tags: ["ilk fuar katılımı", "fuar seçimi", "stant yeri seçimi", "ihracat"],
     seo: {
       title: "İlk Fuar Katılımı: Doğru Fuar Nasıl Seçilir?",
@@ -1549,6 +1650,7 @@ export const blogPosts: BlogPost[] = [
       "Stant briefine ürün, depo, toplantı, açık cephe ve teknik ihtiyaçları yazın; tasarımcıya beğenilen görselleri değil, standın yapması gereken işleri anlatın.",
     readTime: 5,
     publishDate: "2026-11-03",
+    services: ["stand-tasarimi"],
     tags: ["stant briefi", "stant tasarımı", "alan planlaması", "küçük stant"],
     seo: {
       title: "Fuar Standı Briefi ve Alan Planlaması",
@@ -1632,6 +1734,7 @@ export const blogPosts: BlogPost[] = [
       "Standınıza doğru ziyaretçileri davet edin: hedef liste, kişisel davet mesajı, toplantı takvimi ve Türkçe-İngilizce örnek davet metinleri.",
     readTime: 5,
     publishDate: "2026-11-03",
+    services: ["fuar-davet-yonetimi", "fuar-ziyaretci-kayit-sistemi"],
     tags: ["fuar daveti", "randevu planı", "davet maili", "fuar ziyaretçisi"],
     seo: {
       title: "Fuar Öncesi Müşteri Daveti ve Randevu Planı",
@@ -2353,6 +2456,446 @@ export const blogPosts: BlogPost[] = [
           { label: "Automechanika Baku: Katılımcı bilgileri", href: "https://automechanika.az/en/information-for-exhibitors" },
           { label: "Dışişleri Bakanlığı: Vize ve giriş bilgileri", href: "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa" },
         ],
+      },
+    ],
+  },
+
+  // ─── 24 ──────────────────────────────────────────────────────────────────
+  // Narron/GEO brifi (2026-11-30): fuar sonrası serisinin devamı. A/B/C puanlaması
+  // kullanılmaz; seçim, fuardan önce yazılan ölçütlerle yapılır.
+  {
+    slug: "fuarda-nitelikli-gorusme-secimi",
+    title: "Ziyaretçi Kayıtlarından Nitelikli Görüşmeler Nasıl Seçilir?",
+    category: "roi-olcum",
+    excerpt:
+      "Nitelikli görüşme; hedefinize uyan, ihtiyacı somut ve sonraki adımı belli görüşmedir. Kayıt listesini dört soruyla okuyun, ölçütleri fuardan önce yazın.",
+    readTime: 5,
+    publishDate: "2026-11-30",
+    related: ["fuarda-lead-yonetimi-roi-hesaplama", "fuar-butcesi-gorusme-maliyeti", "fuar-oncesi-musteri-daveti-randevu"],
+    services: ["fuar-ziyaretci-kayit-sistemi", "fuar-strateji-kurumsal-hazirlik"],
+    tags: ["nitelikli görüşme", "fuar sonrası takip", "ziyaretçi kaydı", "fuar hedefleri"],
+    seo: {
+      title: "Fuarda Nitelikli Görüşme Nasıl Seçilir?",
+      description:
+        "Fuar ziyaretçi kayıtlarından nitelikli görüşmeleri seçmek için dört soru: hedefe uyum, somut ihtiyaç, karar rolü ve kararlaştırılan sonraki adım.",
+      keywords: [
+        "nitelikli görüşme",
+        "fuar ziyaretçi kayıtları",
+        "fuar sonrası takip",
+        "fuar görüşme değerlendirmesi",
+      ],
+    },
+    sections: [
+      {
+        type: "p",
+        content:
+          "Nitelikli görüşme; fuar hedefinize uyan, somut bir ihtiyacı olan ve sonraki adımı üzerinde anlaşılmış görüşmedir. Seçim için her kaydı dört soruyla okuyun: Hedefimize uyuyor mu? İhtiyaç somut mu? Karşımızdaki kişi kararda rol alıyor mu? Sonraki adım belli mi? Ölçütleri fuardan önce yazın; tanımı fuardan sonra değiştirmek sonucu olduğundan iyi gösterir.",
+      },
+      {
+        type: "h2",
+        content: "Nitelikli görüşmeyi fuardan önce tanımlayın",
+      },
+      {
+        type: "p",
+        content:
+          "Tanım fuar hedefine göre değişir. Aynı ziyaretçi bir firma için nitelikli, başka bir firma için genel bilgi talebi olabilir.",
+      },
+      {
+        type: "table",
+        headers: ["Fuar hedefi", "Nitelikli görüşme örneği"],
+        rows: [
+          ["Yeni pazara girmek", "Hedef ülkeden ithalatçı veya distribütör adayıyla ürün ve koşul görüşmesi"],
+          ["Mevcut müşteriyi korumak", "Sipariş, yenileme veya yeni ürün görüşmesi"],
+          ["Yeni ürünü tanıtmak", "Numune veya teknik dosya talebi"],
+          ["Bayi ağını büyütmek", "Bölge ve kapasite bilgisiyle bayilik görüşmesi"],
+        ],
+      },
+      {
+        type: "h2",
+        content: "Kayıt listesini dört soruyla okuyun",
+      },
+      {
+        type: "table",
+        headers: ["Soru", "Kayıtta neye bakılır?", "Örnek not (kurgusal)"],
+        rows: [
+          ["Hedefimize uyuyor mu?", "Ülke, sektör, firma tipi", "Körfez bölgesinde distribütör"],
+          ["İhtiyaç somut mu?", "İlgilenilen ürün, miktar veya kullanım amacı", "İki ürün grubu için fiyat istiyor"],
+          ["Kararda rolü var mı?", "Kişinin görevi ve karar süreci", "Satın alma müdürü, ortaklarıyla karar veriyor"],
+          ["Sonraki adım belli mi?", "Söz verilen belge, numune veya toplantı", "Fiyat listesi ve çevrim içi toplantı"],
+        ],
+      },
+      {
+        type: "p",
+        content:
+          "Dört soruya da \"evet\" yanıtı alan kayıtlar ilk dönüş listesine girer. Bir veya iki soru yanıtsız kalıyorsa kayıt silinmez; dönüşte eksik bilgi tamamlanır.",
+      },
+      {
+        type: "h2",
+        content: "Hangi kayıtlar nitelikli görüşme sayılmaz?",
+      },
+      {
+        type: "ul",
+        items: [
+          "Yalnızca katalog alan, ihtiyacı belirtilmeyen ziyaretçiler",
+          "Hedef pazar veya sektör dışındaki firmalar",
+          "Sonraki adım konuşulmadan bırakılan kartvizitler",
+        ],
+      },
+      {
+        type: "p",
+        content:
+          "Bu kayıtlar değersiz değildir; yalnızca takip yöntemi farklıdır. Genel bilgi dönüşü planlarken ticari ileti izni ve kişisel veri kurallarını ayrıca kontrol edin.",
+      },
+      {
+        type: "h2",
+        content: "Seçimi kim yapar?",
+      },
+      {
+        type: "p",
+        content:
+          "Seçimi, fuar sonrası dönüşleri yapacak satış ekibi yapar. LEYONEX ile çalışıyorsanız stanttaki görüşmeler CReMa ile kayda geçer ve fuar sonunda liste ekibinize teslim edilir; nitelikli görüşmeleri ayırmak ve dönüşleri yapmak satış ekibinizdedir. Stant personelinden fuar sırasında beklenen, notu eksiksiz almaktır.",
+      },
+      {
+        type: "h2",
+        content: "Nitelikli görüşme sayısını nerede kullanırsınız?",
+      },
+      {
+        type: "p",
+        content:
+          "Aynı tanımla sayılan nitelikli görüşmeler, fuar bütçesini değerlendirmek için de kullanılır: toplam katılım maliyetini nitelikli görüşme sayısına bölmek, iki fuarı veya iki yılı aynı ölçüyle karşılaştırmayı sağlar.",
+      },
+      {
+        type: "faq",
+        faqs: [
+          {
+            question: "Kayıt sayısı ile nitelikli görüşme sayısı arasındaki fark nedir?",
+            answer:
+              "Kayıt sayısı standa uğrayan ve bilgisi alınan herkesi kapsar. Nitelikli görüşme ise hedefe uyan, ihtiyacı somut ve sonraki adımı belli görüşmelerdir. Fuarı değerlendirirken ikincisi daha anlamlıdır.",
+          },
+          {
+            question: "Nitelikli görüşme ölçütlerini kim belirlemeli?",
+            answer:
+              "Fuar hedefini belirleyen yönetim ile dönüşleri yapacak satış ekibi birlikte belirlemelidir. Ölçütler fuardan önce yazılıp stant ekibiyle paylaşılmalıdır.",
+          },
+          {
+            question: "Stant personeli bu ayrımı fuar sırasında yapmalı mı?",
+            answer:
+              "Fuar sırasında öncelik, notu eksiksiz almaktır: ihtiyaç, kişinin rolü ve konuşulan sonraki adım. Ayrımı fuardan sonra satış yöneticisi aynı ölçütlerle yapar.",
+          },
+        ],
+      },
+      {
+        type: "sources",
+        links: [
+          {
+            label: "AUMA: Fuarda müşteri adayı yönetimi",
+            href: "https://www.auma.de/en/exhibit/tips-for-trade-fair-participation/3-trade-fair-lead-management/",
+          },
+        ],
+      },
+      {
+        type: "callout",
+        variant: "cta",
+        title: "Görüşmeleriniz Fuar Boyunca Kayda Geçsin",
+        text: "CReMa ile görüşme notları kartvizitle aynı kayıtta toplanır; fuar sonunda liste satış ekibinize teslim edilir.",
+        buttonText: "Ziyaretçi Kaydı Hizmeti",
+        buttonHref: "/hizmetler/fuar-ziyaretci-kayit-sistemi",
+      },
+    ],
+  },
+
+  // ─── 25 ──────────────────────────────────────────────────────────────────
+  // Narron/GEO brifi (2026-11-30): kalem bazında varsayımsal bütçe ve nitelikli görüşme
+  // başına maliyet. Rakamlar örnektir; LEYONEX teklifi veya piyasa fiyatı değildir.
+  {
+    slug: "fuar-butcesi-gorusme-maliyeti",
+    title: "Fuar Bütçesi Görüşme Verileriyle Nasıl Değerlendirilir?",
+    category: "roi-olcum",
+    excerpt:
+      "Toplam katılım maliyetini kalem kalem çıkarın, nitelikli görüşme sayısına bölün. Varsayımsal bir örnekle görüşme başına maliyeti ve bu sayının neyi göstermediğini görün.",
+    readTime: 6,
+    publishDate: "2026-11-30",
+    related: ["fuarda-nitelikli-gorusme-secimi", "fuar-standi-fiyatlari-2026", "fuarda-lead-yonetimi-roi-hesaplama"],
+    services: ["fuar-danismanligi", "raporlama-analiz", "devlet-destegi-danismanligi"],
+    tags: ["fuar bütçesi", "görüşme başına maliyet", "fuar değerlendirmesi", "fuar maliyeti"],
+    seo: {
+      title: "Fuar Bütçesi ve Nitelikli Görüşme Başına Maliyet",
+      description:
+        "Fuar bütçesini görüşme verileriyle değerlendirin: kalem bazında örnek bütçe, nitelikli görüşme başına maliyet hesabı ve satış getirisi için gereken ek veriler.",
+      keywords: [
+        "fuar bütçesi",
+        "fuar maliyeti hesaplama",
+        "görüşme başına maliyet",
+        "fuar bütçe optimizasyonu",
+        "fuar katılım değerlendirmesi",
+      ],
+    },
+    sections: [
+      {
+        type: "p",
+        content:
+          "Fuar bütçesini görüşme verileriyle değerlendirmenin sade yolu, toplam katılım maliyetini nitelikli görüşme sayısına bölmektir. Örneğin varsayımsal 300.000 TL toplam maliyet ve 60 nitelikli görüşme, görüşme başına 5.000 TL eder. Bu sayı fuarın satış getirisini göstermez; satış getirisi için sonradan oluşan satış ve kâr verisi gerekir.",
+      },
+      {
+        type: "h2",
+        content: "Önce toplam maliyeti kalem kalem çıkarın",
+      },
+      {
+        type: "p",
+        content:
+          "Toplam maliyet yalnızca yer kirası ve stanttan oluşmaz. Aşağıdaki tablo hesap yöntemini göstermek için hazırlanmış varsayımsal bir örnektir.",
+      },
+      {
+        type: "table",
+        headers: ["Gider grubu", "Örnek kalemler", "Varsayımsal tutar"],
+        rows: [
+          ["Alan ve kayıt", "Yer kirası, kayıt ve zorunlu organizatör bedelleri", "90.000 TL"],
+          ["Stant", "Tasarım, üretim, grafik, mobilya, kurulum ve söküm", "110.000 TL"],
+          ["Teknik hizmet", "Elektrik, internet, temizlik", "15.000 TL"],
+          ["Lojistik", "Ürün ve numune sevkiyatı, sigorta", "20.000 TL"],
+          ["Ekip", "Uçuş, otel, transfer, yemek", "50.000 TL"],
+          ["Pazarlama", "Davet, katalog, fotoğraf", "15.000 TL"],
+          ["Toplam", "", "300.000 TL"],
+        ],
+      },
+      {
+        type: "callout",
+        variant: "info",
+        title: "Varsayımsal örnek",
+        text: "Tutarlar yalnızca hesabı göstermek içindir; gerçek fiyat, piyasa ortalaması veya LEYONEX teklifi değildir. Kendi hesabınızda vergi durumunu, para birimini ve kesinleşmemiş kalemleri ayrı sütunlarda gösterin.",
+      },
+      {
+        type: "h2",
+        content: "Görüşme başına maliyeti hesaplayın",
+      },
+      {
+        type: "table",
+        headers: ["Ölçü", "Varsayımsal değer", "Birim maliyet"],
+        rows: [
+          ["Toplam katılım maliyeti", "300.000 TL", "—"],
+          ["Kayıt sayısı (standa uğrayan ve bilgisi alınan)", "240", "1.250 TL / kayıt"],
+          ["Nitelikli görüşme sayısı", "60", "5.000 TL / görüşme"],
+        ],
+      },
+      {
+        type: "p",
+        content:
+          "Kayıt başına maliyet düşük göründüğü için yanıltıcı olabilir. Nitelikli görüşme başına maliyet, bütçenin hedefe uyan görüşmelere ne kadar yansıdığını gösterir. Bu hesabın anlamlı olması için nitelikli görüşme tanımının fuardan önce yazılması ve her fuarda aynı kalması gerekir.",
+      },
+      {
+        type: "h2",
+        content: "Bu sayı neyi göstermez?",
+      },
+      {
+        type: "ul",
+        items: [
+          "Satış getirisini: Bunun için görüşmelerden doğan satış tutarı ve kâr verisi gerekir; satış döngüsü uzun sektörlerde bu veri aylar sonra oluşur.",
+          "Mevcut müşteri ilişkisini: Stantta yapılan yenileme görüşmeleri yeni müşteri kadar görünür olmayabilir.",
+          "Marka ve pazar bilgisini: Rakip gözlemi veya pazar bilgisi bu hesaba girmez; ayrıca değerlendirilir.",
+        ],
+      },
+      {
+        type: "h2",
+        content: "Ekibinizin iş yükünü de not edin",
+      },
+      {
+        type: "p",
+        content:
+          "Faturada görünmeyen bir maliyet, ekibinizin hazırlığa ve tedarikçi koordinasyonuna ayırdığı zamandır. Hazırlık için harcanan kişi-gün sayısını kaba da olsa kaydedin. Bir sonraki fuarda hangi işlerin dışarıya verilebileceğine bu kayıtla karar verebilirsiniz.",
+      },
+      {
+        type: "h2",
+        content: "Sonraki fuarda aynı ölçüyle karşılaştırın",
+      },
+      {
+        type: "ul",
+        items: [
+          "Aynı nitelikli görüşme tanımını kullanın.",
+          "Toplam maliyete aynı kalemleri dahil edin.",
+          "Destek bekleniyorsa toplam harcama ile olası net maliyeti ayrı gösterin; destek tahsil edilmeden net maliyeti kesinleşmiş saymayın.",
+          "Sayılarla birlikte stant düzeni, davet ve saha akışından öğrenilenleri de yazın.",
+        ],
+      },
+      {
+        type: "faq",
+        faqs: [
+          {
+            question: "Fuar bütçesine hangi giderler dahil edilmeli?",
+            answer:
+              "Alan ve kayıt, stant, teknik hizmetler, lojistik, ekip seyahati ve pazarlama giderleri. Karşılaştırma yapacaksanız her fuarda aynı kalemleri dahil edin.",
+          },
+          {
+            question: "Görüşme başına maliyet fuarın başarılı olduğunu gösterir mi?",
+            answer:
+              "Tek başına göstermez. Bütçenin hedefe uyan görüşmelere ne kadar yansıdığını gösterir. Başarıyı değerlendirmek için fuar hedefleri, satış sonuçları ve sahadaki gözlemler birlikte ele alınır.",
+          },
+          {
+            question: "Devlet desteği hesaba nasıl katılır?",
+            answer:
+              "Toplam harcamayı ve olası net maliyeti ayrı gösterin. Destek oranı ve üst limit programa ve döneme göre değişir; destek tahsil edilene kadar net maliyeti kesinleşmiş saymayın.",
+          },
+        ],
+      },
+      {
+        type: "sources",
+        text: "Trade.gov ve AUMA, fuar katılımında bütçenin hedeflerle birlikte planlanmasını ve fuar sonrası takip ile değerlendirilmesini önerir.",
+        links: [
+          { label: "Trade.gov: How to prepare your business for a trade show", href: "https://www.trade.gov/how-prepare-business-trade-show" },
+          { label: "AUMA: Fuar katılımı için öneriler", href: "https://www.auma.de/en/exhibit/tips-for-trade-fair-participation/" },
+        ],
+      },
+      {
+        type: "callout",
+        variant: "cta",
+        title: "Toplam Katılım Bütçenizi Birlikte Planlayalım",
+        text: "Stant, ekip, seyahat ve tanıtım kalemlerini tek bütçede, fuar hedefinize göre planlıyoruz.",
+        buttonText: "Fuar Danışmanlığı",
+        buttonHref: "/hizmetler/fuar-danismanligi",
+      },
+    ],
+  },
+
+  // ─── 26 ──────────────────────────────────────────────────────────────────
+  // Narron/GEO brifi (2026-11-30): seyahat ve saha yönetimi rehberi.
+  {
+    slug: "yurt-disi-fuar-ekip-seyahati-planlama",
+    title: "Yurt Dışı Fuarında Ekip Seyahati Nasıl Planlanır?",
+    category: "uluslararasi-fuarlar",
+    excerpt:
+      "Farklı günlerde gelen bir fuar ekibi için oda listesi, uçuş grupları, otel–fuar servisi ve saha sorumlusu nasıl birlikte planlanır? Örnek planla görün.",
+    readTime: 6,
+    publishDate: "2026-11-30",
+    related: ["yurtdisinda-fuara-katilim-rehberi", "anahtar-teslim-fuar-katilim-yonetimi", "fuar-hazirlik-kontrol-listesi"],
+    services: ["otel-konaklama", "ulasim-shuttle"],
+    tags: ["fuar seyahati", "fuar konaklama", "fuar transfer", "yurt dışı fuar", "saha yönetimi"],
+    seo: {
+      title: "Yurt Dışı Fuarında Ekip Seyahati Planlama Rehberi",
+      description:
+        "Yurt dışı fuarında ekip seyahati: farklı günlerde gelen ekip için oda listesi, uçuş grupları, otel–fuar servisi ve saha sorumlusunun rolü, örnek planla.",
+      keywords: [
+        "yurt dışı fuar seyahati",
+        "fuar ekip konaklama",
+        "fuar otel transfer planı",
+        "fuar shuttle",
+        "fuar seyahat organizasyonu",
+      ],
+    },
+    sections: [
+      {
+        type: "p",
+        content:
+          "Yurt dışı fuarında ekip seyahati, dört listenin birlikte planlanmasıyla düzenli ilerler: kim hangi gün geliyor (kişi listesi), hangi uçuşla geliyor (uçuş grupları), nerede kalıyor (oda listesi) ve otel ile fuar alanı arasında nasıl ulaşıyor (servis planı). Bu dört listeyi tek bir saha sorumlusu güncel tuttuğunda değişiklikler otele, transfer firmasına ve ekibe aynı gün yansır.",
+      },
+      {
+        type: "h2",
+        content: "Farklı günlerde gelen ekip: örnek plan",
+      },
+      {
+        type: "p",
+        content:
+          "Fuar ekipleri çoğu zaman aynı gün gelmez. Aşağıdaki plan kurgusal bir örnektir.",
+      },
+      {
+        type: "table",
+        headers: ["Grup", "Kişi", "Varış", "Görev", "Konaklama"],
+        rows: [
+          ["Kurulum kontrolü", "2", "Fuardan 2 gün önce", "Stant teslimi ve ürün yerleşimi", "Tüm fuar boyunca"],
+          ["Satış ekibi", "4", "Fuardan 1 gün önce", "Stant görüşmeleri", "Tüm fuar boyunca"],
+          ["Yönetim", "2", "Fuarın 2. günü", "Kilit müşteri görüşmeleri, akşam yemeği", "2 gece"],
+          ["Teknik uzman", "1", "Fuarın 1. günü", "Ürün sunumu", "2 gece"],
+        ],
+      },
+      {
+        type: "h2",
+        content: "Oda listesi",
+      },
+      {
+        type: "ul",
+        items: [
+          "Her kişi için giriş ve çıkış tarihi ayrı yazılır; ekip için tek tarih aralığı kullanılmaz.",
+          "Oda tipi, fatura bilgisi ve ödeme şekli kişi bazında netleşir.",
+          "İptal ve değişiklik koşulları rezervasyondan önce okunur; fuar dönemlerinde bu koşullar daha katı olabilir.",
+        ],
+      },
+      {
+        type: "h2",
+        content: "Uçuş grupları",
+      },
+      {
+        type: "ul",
+        items: [
+          "Yakın saatlerde inen kişiler aynı transfer grubuna alınır; araç sayısı azalır.",
+          "Her grubun bir iletişim kişisi olur; uçuş gecikirse transfer firmasına kimin haber vereceği bellidir.",
+          "Dönüş uçuşları söküm ve son gün görüşmeleriyle birlikte planlanır.",
+        ],
+      },
+      {
+        type: "h2",
+        content: "Otel ile fuar alanı arasındaki servis",
+      },
+      {
+        type: "ul",
+        items: [
+          "Sabah servisi, fuar açılışından ve stant hazırlığından önce alanda olacak şekilde ayarlanır.",
+          "Akşam dönüşü için birden fazla sefer planlanır; herkes aynı saatte ayrılmaz.",
+          "Müşteri yemeği olan akşamlarda ayrı araç veya güzergâh planlanır.",
+          "Otel seçiminde gecelik fiyatla birlikte toplam yol süresi ve servis maliyeti karşılaştırılır.",
+        ],
+      },
+      {
+        type: "h2",
+        content: "Saha sorumlusu bu planın neresinde?",
+      },
+      {
+        type: "p",
+        content:
+          "Saha sorumlusu dört listeyi tek yerde tutar. Bir uçuş değiştiğinde transfer saatini, bir kişi erken ayrıldığında oda tarihini günceller ve değişikliği otel, transfer firması ve ekiple paylaşır. LEYONEX ile çalıştığınızda konaklama ve transfer planı fuar programınızla birlikte koordine edilir; rezervasyon ve değişiklik takibi LEYONEX'te, seçeneklerin onayı sizde kalır.",
+      },
+      {
+        type: "h2",
+        content: "Vize ve belgeler",
+      },
+      {
+        type: "p",
+        content:
+          "Vize gereklilikleri ülkeye ve pasaport türüne göre değişir. Başvuru sürelerini seyahat planının başında, resmî kaynaktan kontrol edin; fuar davet mektubu gerekiyorsa organizatörden zamanında isteyin.",
+      },
+      {
+        type: "faq",
+        faqs: [
+          {
+            question: "Fuar oteli fuar alanına ne kadar yakın olmalı?",
+            answer:
+              "Tek doğru mesafe yoktur. Yürüme, toplu taşıma veya servisle toplam yol süresine bakın. Daha uzak ama düzenli servisi olan bir otel, yakın ama pahalı bir otelden toplamda daha uygun olabilir.",
+          },
+          {
+            question: "Fuar dönemlerinde otel neden erken ayarlanmalı?",
+            answer:
+              "Büyük fuarlarda şehirdeki talep artar; uygun seçenek sayısı azalabilir, fiyatlar ve minimum konaklama şartları değişebilir. Erken planlama seçenekleri korur.",
+          },
+          {
+            question: "Ekip seyahatini kim yönetmeli?",
+            answer:
+              "Tek bir saha sorumlusu. Kişi, uçuş, oda ve servis listeleri farklı kişilerde olduğunda değişiklikler birbirine yansımaz.",
+          },
+        ],
+      },
+      {
+        type: "sources",
+        links: [
+          {
+            label: "T.C. Dışişleri Bakanlığı: Türk vatandaşlarının tabi olduğu vize uygulamaları",
+            href: "https://www.mfa.gov.tr/turk-vatandaslarinin-tabi-oldugu-vize-uygulamalari.tr.mfa",
+          },
+        ],
+      },
+      {
+        type: "callout",
+        variant: "cta",
+        title: "Konaklama ve Transfer Planınızı Hazırlayalım",
+        text: "Fuarınızı, ekip sayınızı ve uçuş planınızı paylaşın; konaklama ve transferi fuar programınızla uyumlu tek planda hazırlayalım.",
+        buttonText: "Otel ve Konaklama",
+        buttonHref: "/hizmetler/otel-konaklama",
       },
     ],
   },

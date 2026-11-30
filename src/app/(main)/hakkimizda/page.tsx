@@ -4,8 +4,9 @@ import AboutVideo from "@/components/sections/AboutVideo";
 import { Target, TrendingUp, Shield, Users, Heart, Lightbulb, CheckCircle2, XCircle } from "lucide-react";
 
 export const metadata = {
-  title: "Hakkımızda - Leyonex",
-  description: "Fuar süreçlerini stratejik bir büyüme ve markalaşma yatırımı olarak ele alıyoruz.",
+  title: "Hakkımızda: LEYONEX’in Fuar Yönetimi Yaklaşımı",
+  description:
+    "LEYONEX, firmaların fuar katılımını stratejiden saha yönetimine ve fuar sonrası değerlendirmeye kadar tek merkezden planlayan fuar süreç yönetimi firmasıdır.",
   alternates: { canonical: "https://leyonex.com/hakkimizda" },
 };
 
@@ -27,14 +28,15 @@ export default function HakkimizdaPage() {
             <div className="max-w-4xl mx-auto text-center">
               <div className="flex items-center justify-center gap-3 mb-5">
                 <div className="w-8 h-px bg-[#E31B23]" />
-                <span className="text-sm font-bold tracking-[0.15em] uppercase text-[#E31B23]">
-                  Hakkımızda
-                </span>
+                <h1 className="text-sm font-bold tracking-[0.15em] uppercase text-[#E31B23]">
+                  LEYONEX’in fuar yönetimi yaklaşımı
+                </h1>
                 <div className="w-8 h-px bg-[#E31B23]" />
               </div>
-              <h1 className="text-4xl md:text-6xl font-black text-[#1a1a1a] leading-tight mb-4">
+              {/* Slogan görsel başlık olarak kalır; H1 aranabilir konu başlığıdır. */}
+              <p className="text-4xl md:text-6xl font-black text-[#1a1a1a] leading-tight mb-4">
                 Fuarları stratejik yatırım<br />olarak ele alıyoruz
-              </h1>
+              </p>
               <p className={`${body} max-w-xl mx-auto`}>
                 Fuar süreçlerini yalnızca operasyonel bir hizmet alanı değil, firmalar için
                 stratejik bir büyüme ve markalaşma yatırımı olarak kurguladık.
