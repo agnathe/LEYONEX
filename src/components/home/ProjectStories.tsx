@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { evolutionProjects, projectsIntro } from "./content";
+import { referenceProjects, projectsIntro } from "./content";
+
+/** Ana sayfada gösterilen referans sayısı; tamamı /projeler sayfasında. */
+const HOME_REFERENCE_COUNT = 4;
+const homeReferences = referenceProjects.slice(0, HOME_REFERENCE_COUNT);
 import { Kicker, Lead, buttonClass } from "./SectionHeading";
 
 export function ProjectsIntro({
@@ -13,7 +17,7 @@ export function ProjectsIntro({
   const Heading = as;
   return (
     <div className="max-w-[46rem]">
-      <Kicker dark>Projeler</Kicker>
+      <Kicker dark>Referanslar</Kicker>
       <Heading
         id={headingId}
         className="mt-6 text-balance font-display text-[clamp(30px,3.1vw,42px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#F2F2F2]"
@@ -61,7 +65,7 @@ export function ProjectsDisclosure() {
   );
 }
 
-/** Ana sayfa: her proje için önceki yıl ve sonuç yan yana. */
+/** Ana sayfa: ilk referanslar, her firmadan üç görsel. */
 export default function ProjectStories() {
   return (
     <section
@@ -83,7 +87,7 @@ export default function ProjectStories() {
             href="/projeler"
             className={`${buttonClass.outlineLight} self-start lg:self-auto`}
           >
-            Tüm projeler
+            Tüm referanslar ({referenceProjects.length})
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
@@ -93,71 +97,52 @@ export default function ProjectStories() {
         </div>
 
         <ul className="mt-10 grid gap-6 lg:grid-cols-2">
-          {evolutionProjects.map((project) => {
-            const before = project.steps[0];
-            const after = project.steps[project.steps.length - 1];
-            const alternatives = project.steps.length - 2;
-            return (
-              <li key={project.id}>
-                <Link
-                  href={`/projeler#donusum-${project.id}`}
-                  className="group block border border-lx-line-dark bg-lx-ink1 transition-[border-color,transform] ease-brand [transition-duration:250ms] hover:-translate-y-0.5 hover:border-white/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lx-red"
-                >
-                  <span className="relative grid h-[220px] grid-cols-5 gap-px bg-lx-line-dark sm:h-[280px]">
-                    <span className="relative col-span-2 overflow-hidden bg-lx-ink2">
+          {homeReferences.map((project, i) => (
+            <li key={project.slug}>
+              <Link
+                href={`/projeler#referans-${project.slug}`}
+                className="group block border border-lx-line-dark bg-lx-ink1 transition-[border-color,transform] ease-brand [transition-duration:250ms] hover:-translate-y-0.5 hover:border-white/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lx-red"
+              >
+                {/* Üç görsel: solda büyük, sağda iki küçük */}
+                <span className="grid h-[220px] grid-cols-3 grid-rows-2 gap-px bg-lx-line-dark sm:h-[280px]">
+                  {project.images.map((image, j) => (
+                    <span
+                      key={image.src}
+                      className={`relative overflow-hidden bg-lx-ink2 ${
+                        j === 0 ? "col-span-2 row-span-2" : ""
+                      }`}
+                    >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={before.image.src}
-                        alt={`${project.title}: önceki yıl tasarımı`}
-                        width={before.image.width}
-                        height={before.image.height}
-                        loading="lazy"
-                        className="h-full w-full object-cover grayscale-[0.6] transition-[filter] [transition-duration:450ms] group-hover:grayscale-0"
-                      />
-                      <span className="absolute bottom-0 left-0 bg-lx-ink/90 px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2F2F2]">
-                        Önceki yıl
-                      </span>
-                    </span>
-                    <span className="relative col-span-3 overflow-hidden bg-lx-ink2">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={after.image.src}
-                        alt={`${project.title}: sonuç tasarımı`}
-                        width={after.image.width}
-                        height={after.image.height}
+                        src={image.src}
+                        alt={image.alt}
+                        width={image.width}
+                        height={image.height}
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform ease-brand [transition-duration:450ms] group-hover:scale-[1.02]"
                       />
-                      <span className="absolute bottom-0 left-0 bg-lx-red px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
-                        Sonuç
-                      </span>
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-[40%] top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-white text-lx-ink"
-                    >
-                      <ArrowRight size={16} />
+                  ))}
+                </span>
+                <span className="flex items-start justify-between gap-4 p-6">
+                  <span>
+                    <span className="block text-[13px] font-semibold tabular-nums text-lx-red">
+                      {String(i + 1).padStart(2, "0")}
                     </span>
-                  </span>
-                  <span className="flex items-start justify-between gap-4 p-6">
-                    <span>
-                      <span className="block text-[13px] font-semibold tabular-nums text-lx-red">
-                        {project.id}
-                      </span>
-                      <span className="mt-2 block font-display text-[20px] font-bold leading-snug text-[#F2F2F2]">
-                        {project.title}
-                      </span>
+                    <span className="mt-2 block font-display text-[20px] font-bold leading-snug text-[#F2F2F2]">
+                      {project.client}
                     </span>
-                    <span className="mt-1 shrink-0 border border-lx-line-dark px-2.5 py-1 text-[12px] font-semibold text-lx-muted-dark">
-                      {alternatives > 0
-                        ? `${alternatives} alternatif`
-                        : "Önceki yıl → Sonuç"}
+                    <span className="mt-1 block text-[15px] leading-snug text-lx-muted-dark">
+                      {project.title}
                     </span>
                   </span>
-                </Link>
-              </li>
-            );
-          })}
+                  <span className="mt-1 shrink-0 border border-lx-line-dark px-2.5 py-1 text-[12px] font-semibold text-lx-muted-dark">
+                    {project.images.length} görsel
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
         </ul>
         <p className="mt-8 max-w-[46rem] text-[14px] leading-relaxed text-lx-muted-dark">
           {projectsIntro.note}

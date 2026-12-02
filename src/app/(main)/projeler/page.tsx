@@ -2,23 +2,23 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import ProjectEvolution from "@/components/home/ProjectEvolution";
+import ReferenceShowcase from "@/components/home/ReferenceShowcase";
 import ProjectGallery from "@/components/home/ProjectGallery";
 import {
   ProjectsDisclosure,
   ProjectsIntro,
 } from "@/components/home/ProjectStories";
 import {
-  evolutionProjects,
   galleryItems,
   projectsIntro,
+  referenceProjects,
 } from "@/components/home/content";
 import { Kicker, Lead, buttonClass } from "@/components/home/SectionHeading";
 
 export const metadata = {
-  title: "Projeler",
+  title: "Projeler ve Referanslar",
   description:
-    "Alternatiflerden gerçeğe: LEYONEX'in önceki yıl tasarımından alternatif yönlere ve sonuca uzanan stant projeleri.",
+    "LEYONEX'in stant tasarımı yaptığı referans firmalar: Elsis, Ankara Un, FMK Havacılık, Keskinoğlu, Yörsan, Savronik, Netzr ve Kale; her firmadan üç görsel.",
   alternates: { canonical: "https://leyonex.com/projeler" },
 };
 
@@ -43,11 +43,12 @@ export default function ProjelerPage() {
               <ProjectsDisclosure />
             </div>
             <div className="mt-16 space-y-16 lg:space-y-24">
-              {evolutionProjects.map((project) => (
-                <ProjectEvolution
-                  key={project.id}
+              {referenceProjects.map((project, i) => (
+                <ReferenceShowcase
+                  key={project.slug}
                   project={project}
-                  total={evolutionProjects.length}
+                  position={i + 1}
+                  total={referenceProjects.length}
                 />
               ))}
             </div>

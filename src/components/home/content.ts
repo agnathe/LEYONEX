@@ -103,86 +103,103 @@ export interface ProjectImage {
   height: number;
 }
 
-export interface EvolutionStep {
-  label: string;
-  image: ProjectImage;
+export interface ReferenceImage extends ProjectImage {
+  alt: string;
 }
 
-export interface EvolutionProject {
-  id: string;
+export interface ReferenceProject {
+  /** Bağlantı ve görsel dosya adı için kullanılır: /projeler#referans-<slug> */
+  slug: string;
+  client: string;
   title: string;
-  insight: string;
-  steps: EvolutionStep[];
+  /** İlk görsel büyük gösterilir; her firmadan üç görsel. */
+  images: [ReferenceImage, ReferenceImage, ReferenceImage];
 }
 
-const img = (name: string, width: number, height: number): ProjectImage => ({
-  src: `/images/projeler/${name}.webp`,
+const ref = (
+  name: string,
+  alt: string,
+  width = 1600,
+  height = 900
+): ReferenceImage => ({
+  src: `/images/referanslar/${name}.webp`,
   width,
   height,
+  alt,
 });
 
-// "Alternatiflerden gerçeğe": önceki yıl tasarımından alternatiflere ve sonuca.
-// Kaynak: "diğer projeler/Projelerin gösterimi" klasöründeki sunumlar.
-export const evolutionProjects: EvolutionProject[] = [
+// Referanslar: her firmadan üç görsel.
+// Kaynak: "LEYONEX-calisma-dosyalari/diğer projeler/Projelerin gösterimi".
+// Ana sayfada ilk dört firma gösterilir; /projeler sayfasında tamamı.
+export const referenceProjects: ReferenceProject[] = [
   {
-    id: "01",
+    slug: "elsis",
+    client: "Elsis",
     title: "Koyu zemin, kırmızı ışık hattı",
-    insight:
-      "Açık ve dağınık bir düzenden, ürünlerin ışıklı kaidelerde öne çıktığı ve markanın uzaktan okunduğu bir standa.",
-    steps: [
-      { label: "Önceki yıl", image: img("donusum-01-onceki", 1600, 1020) },
-      {
-        label: "Alternatif 1",
-        image: img("donusum-01-alternatif-1", 1600, 900),
-      },
-      {
-        label: "Alternatif 2",
-        image: img("donusum-01-alternatif-2", 1600, 1032),
-      },
-      {
-        label: "Alternatif 3",
-        image: img("donusum-01-alternatif-3", 1000, 647),
-      },
-      { label: "Sonuç", image: img("donusum-01-sonuc", 1600, 900) },
+    images: [
+      ref("elsis-1", "Elsis standı: koyu zemin, kırmızı ışık hattı ve yeşil duvarla çevrili ürün kaideleri"),
+      ref("elsis-2", "Elsis standı: siyah cephe, kırmızı vurgular ve yeşil duvar, yan açıdan"),
+      ref("elsis-3", "Elsis standı fuarda: Elsis ekibi stant önünde", 1600, 719),
     ],
   },
   {
-    id: "02",
-    title: "Marka rengiyle çerçevelenen köşe",
-    insight:
-      "Marka rengi taşıyıcı çerçevelere dönüştü; stant iki cepheden okunur hale geldi.",
-    steps: [
-      { label: "Önceki yıl", image: img("donusum-02-onceki", 1600, 900) },
-      { label: "Alternatif", image: img("donusum-02-alternatif-1", 1600, 813) },
-      { label: "Sonuç", image: img("donusum-02-sonuc", 1600, 900) },
+    slug: "ankara-un",
+    client: "Ankara Un",
+    title: "Buğday motifli kavisli tavan, ürün galerisi",
+    images: [
+      ref("ankara-un-1", "Ankara Un standı: buğday motifli kavisli tavan ve ürün galerisi"),
+      ref("ankara-un-2", "Ankara Un standı: yeşil bitkili giriş ve ışıklı ürün panoları"),
+      ref("ankara-un-3", "Ankara Un standı: L biçimli ada, kuşbakışı"),
     ],
   },
   {
-    id: "03",
-    title: "Açık stanttan iki katlı prestije",
-    insight:
-      "Prestijli bir duruş hedefiyle açık bir stant, iki katlı bir mimariye dönüştü.",
-    steps: [
-      { label: "Önceki yıl", image: img("donusum-03-onceki", 800, 800) },
-      {
-        label: "Alternatif 1",
-        image: img("donusum-03-alternatif-1", 1600, 1035),
-      },
-      {
-        label: "Alternatif 2",
-        image: img("donusum-03-alternatif-2", 996, 641),
-      },
-      { label: "Sonuç", image: img("donusum-03-sonuc", 1600, 900) },
+    slug: "fmk-havacilik",
+    client: "FMK Havacılık",
+    title: "İki katlı, ahşap ve ışık çizgili mimari",
+    images: [
+      ref("fmk-havacilik-1", "FMK Havacılık standı: iki katlı yapı, ahşap kaplama ve dikey ışık çizgileri"),
+      ref("fmk-havacilik-2", "FMK Havacılık standı fuar alanında, köşeden görünüm", 1600, 899),
+      ref("fmk-havacilik-3", "FMK Havacılık standı fuar alanında, ışıklı cephe ve ürün sergileme alanı", 1600, 899),
     ],
   },
   {
-    id: "04",
-    title: "Düz cepheden kavisli kanopiye",
-    insight:
-      "Düz bir cepheden, iki girişi tek akışta birleştiren kavisli bir forma.",
-    steps: [
-      { label: "Önceki yıl", image: img("donusum-04-onceki", 1600, 904) },
-      { label: "Sonuç", image: img("donusum-04-sonuc", 1600, 895) },
+    slug: "keskinoglu-yorsan",
+    client: "Keskinoğlu · Yörsan",
+    title: "İki marka, tek standda iki kimlik",
+    images: [
+      ref("keskinoglu-yorsan-1", "Keskinoğlu ve Yörsan ortak standı: kırmızı ve yeşil marka bölümleri, önden"),
+      ref("keskinoglu-yorsan-2", "Keskinoğlu ve Yörsan ortak standı: yeşil ışıklı kanopi ve LED ekran, köşeden"),
+      ref("keskinoglu-yorsan-3", "Keskinoğlu ve Yörsan ortak standı, kuşbakışı"),
+    ],
+  },
+  {
+    slug: "savronik",
+    client: "Savronik",
+    title: "Uzun cephe, kesintisiz mavi ışık",
+    images: [
+      ref("savronik-1", "Savronik standı: mavi ışık hattıyla çerçevelenen cephe ve LED ekran"),
+      ref("savronik-2", "Savronik standı: karşılama bankosu ve görüşme alanı, önden"),
+      ref("savronik-3", "Savronik standı, kuşbakışı"),
+    ],
+  },
+  {
+    slug: "netzr",
+    client: "Netzr",
+    title: "Kavisli kanopi, LED cephe",
+    images: [
+      ref("netzr-1", "Netzr standı: iki girişi birleştiren kavisli kanopi, önden"),
+      ref("netzr-2", "Netzr standı: LED kaplı cephe ve kavisli kanopi, yan açıdan"),
+      ref("netzr-3", "Netzr standı: görüşme masaları ve yeşil alan, kuşbakışı"),
+    ],
+  },
+  {
+    slug: "kale",
+    client: "Kale",
+    title: "Beyaz yüzeyler, mavi ışık hattı",
+    images: [
+      ref("kale-1", "Kale standı: beyaz cephe, mavi ışık hattı ve dokunmatik ekranlar, önden"),
+      ref("kale-2", "Kale standı: köşe girişi ve karşılama bankosu"),
+      ref("kale-3", "Kale standı: yan cephe ve görüşme alanı"),
     ],
   },
 ];
@@ -193,35 +210,34 @@ export interface GalleryItem {
   alt: string;
 }
 
+// Üç görseli henüz olmayan çalışmalar; üç görsel eklenince referenceProjects'e taşınır.
 export const galleryItems: GalleryItem[] = [
   {
-    title: "Ürün galerisiyle L biçimli ada",
-    image: img("galeri-01", 1600, 900),
-    alt: "Ürün rafları, canlı uygulama alanı ve görüşme masalarıyla L biçimli ada stant tasarımı, kuşbakışı",
+    title: "Arti Elektronik",
+    image: {
+      src: "/images/referanslar/arti-elektronik-1.webp",
+      width: 1000,
+      height: 647,
+    },
+    alt: "Arti Elektronik standı: kırmızı ve koyu gri tonlarda, görüşme alanı öne alınmış kompakt tasarım",
   },
   {
-    title: "Uzun cephe, kesintisiz ışık",
-    image: img("galeri-02", 1600, 1037),
-    alt: "Mavi ışık hattı ve LED ekranlı uzun cepheli stant tasarımı",
-  },
-  {
-    title: "Kompakt alanda net bir dil",
-    image: img("galeri-03", 1000, 647),
-    alt: "Kırmızı ve koyu gri tonlarda, görüşme alanı öne alınmış kompakt stant tasarımı",
-  },
-  {
-    title: "Doğal dokular, sakin bir zemin",
-    image: img("galeri-04", 1600, 1035),
-    alt: "Ahşap, yeşil duvar ve dijital ekranlarla kurgulanmış stant tasarımı",
+    title: "Bühler",
+    image: {
+      src: "/images/referanslar/buhler-1.webp",
+      width: 1600,
+      height: 1035,
+    },
+    alt: "Bühler standı: ahşap, yeşil duvar ve dijital ekranlarla kurgulanmış tasarım",
   },
 ];
 
 export const projectsIntro = {
-  title: "Alternatiflerden gerçeğe.",
-  text: "Dört projede önceki yıldan alternatiflere ve sonuca uzanan tasarım yolculuğu.",
+  title: "Referanslarımız.",
+  text: "Stant tasarımı yaptığımız firmalardan bir seçki; her birinden üç görsel.",
   galleryTitle: "Diğer çalışmalarımızdan.",
   galleryText:
-    "Farklı ölçeklerde ve farklı ihtiyaçlarla hazırladığımız stant tasarımlarından bir seçki.",
+    "Farklı ölçeklerde ve farklı ihtiyaçlarla hazırladığımız diğer stant tasarımları.",
   note: "Daha fazla örneği görüşmede paylaşıyoruz.",
   /** Stant görsellerinden önce gösterilir: paylaşılanın yalnızca tasarım tarafı olduğu. */
   disclosure: {
