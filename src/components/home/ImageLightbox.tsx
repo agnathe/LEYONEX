@@ -11,8 +11,6 @@ export interface LightboxImage {
   width: number;
   height: number;
   alt: string;
-  /** Pencere başlığı; verilmezse `title` kullanılır. */
-  caption?: string;
 }
 
 /** Tam ekran görsel görüntüleme: ok tuşları ve düğmelerle görseller arasında gezilir. */
@@ -23,7 +21,7 @@ export default function ImageLightbox({
   onIndexChange,
 }: {
   images: LightboxImage[];
-  title?: string;
+  title: string;
   index: number | null;
   onIndexChange: (index: number | null) => void;
 }) {
@@ -53,7 +51,7 @@ export default function ImageLightbox({
               <div className="flex items-center justify-between gap-6">
                 <div className="flex items-baseline gap-4">
                   <DialogPrimitive.Title className="font-display text-[clamp(20px,2vw,28px)] font-bold text-[#F2F2F2]">
-                    {image.caption ?? title}
+                    {title}
                   </DialogPrimitive.Title>
                   {many && (
                     <span className="text-[13px] font-semibold tabular-nums text-lx-muted-dark">

@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { referenceProjects, projectsIntro } from "./content";
+import { Kicker, Lead, buttonClass } from "./SectionHeading";
 
 /** Ana sayfada gösterilen referans sayısı; tamamı /projeler sayfasında. */
 const HOME_REFERENCE_COUNT = 4;
 const homeReferences = referenceProjects.slice(0, HOME_REFERENCE_COUNT);
-import { Kicker, Lead, buttonClass } from "./SectionHeading";
+
+/** Başlığın yanındaki önceki yıllar: eskidikçe silikleşir. Yalnızca görsel; o yıllara ait proje yok. */
+const PAST_YEAR_OPACITY = [0.3, 0.17, 0.09, 0.04];
 
 export function ProjectsIntro({
   headingId,
@@ -15,14 +18,24 @@ export function ProjectsIntro({
   as?: "h1" | "h2";
 }) {
   const Heading = as;
+  const { year, title } = projectsIntro;
   return (
-    <div className="max-w-[46rem]">
+    <div>
       <Kicker dark>Referanslar</Kicker>
       <Heading
         id={headingId}
-        className="mt-6 text-balance font-display text-[clamp(30px,3.1vw,42px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#F2F2F2]"
+        className="mt-6 flex flex-wrap items-baseline gap-x-[0.6em] gap-y-1 font-display text-[clamp(30px,3.1vw,42px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#F2F2F2]"
       >
-        {projectsIntro.title}
+        <span>
+          {year} {title}
+        </span>
+        <span aria-hidden="true" className="flex gap-x-[0.6em] tabular-nums">
+          {PAST_YEAR_OPACITY.map((opacity, i) => (
+            <span key={i} style={{ opacity }}>
+              {year - i - 1}
+            </span>
+          ))}
+        </span>
       </Heading>
       <Lead dark>{projectsIntro.text}</Lead>
     </div>

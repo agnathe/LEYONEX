@@ -183,6 +183,16 @@ export const referenceProjects: ReferenceProject[] = [
     ],
   },
   {
+    slug: "buhler",
+    client: "Bühler",
+    title: "Ahşap, yeşil duvar ve dalgalı bir arka plan",
+    images: [
+      ref("buhler-1", "Bühler standı: ahşap kolon, yeşil duvar ve dalgalı beyaz arka plan", 1536, 1024),
+      ref("buhler-2", "Bühler standı fuarda: karşılama bankosu ve ürün sergileme alanı", 1600, 1200),
+      ref("buhler-3", "Bühler standı fuarda: Bühler ekibi stant önünde", 1600, 1199),
+    ],
+  },
+  {
     slug: "netzr",
     client: "Netzr",
     title: "Kavisli kanopi, LED cephe",
@@ -202,42 +212,23 @@ export const referenceProjects: ReferenceProject[] = [
       ref("kale-3", "Kale standı: yan cephe ve görüşme alanı"),
     ],
   },
-];
-
-export interface GalleryItem {
-  title: string;
-  image: ProjectImage;
-  alt: string;
-}
-
-// Üç görseli henüz olmayan çalışmalar; üç görsel eklenince referenceProjects'e taşınır.
-export const galleryItems: GalleryItem[] = [
   {
-    title: "Arti Elektronik",
-    image: {
-      src: "/images/referanslar/arti-elektronik-1.webp",
-      width: 1000,
-      height: 647,
-    },
-    alt: "Arti Elektronik standı: kırmızı ve koyu gri tonlarda, görüşme alanı öne alınmış kompakt tasarım",
-  },
-  {
-    title: "Bühler",
-    image: {
-      src: "/images/referanslar/buhler-1.webp",
-      width: 1600,
-      height: 1035,
-    },
-    alt: "Bühler standı: ahşap, yeşil duvar ve dijital ekranlarla kurgulanmış tasarım",
+    slug: "arti-elektronik",
+    client: "Artı Elektronik",
+    title: "Kırmızı ve koyu gri, kompakt bir dil",
+    images: [
+      ref("arti-elektronik-1", "Artı Elektronik standı: kırmızı ve koyu gri tonlarda, görüşme alanı öne alınmış kompakt tasarım, önden", 1000, 647),
+      ref("arti-elektronik-2", "Artı Elektronik standı: ürün kaideleri ve dikey çıta bölücü, köşeden", 1000, 647),
+      ref("arti-elektronik-3", "Artı Elektronik standı: oturma alanı ve ürün kaideleri, üstten", 1000, 647),
+    ],
   },
 ];
 
 export const projectsIntro = {
-  title: "Referanslarımız.",
-  text: "Stant tasarımı yaptığımız firmalardan bir seçki; her birinden üç görsel.",
-  galleryTitle: "Diğer çalışmalarımızdan.",
-  galleryText:
-    "Farklı ölçeklerde ve farklı ihtiyaçlarla hazırladığımız diğer stant tasarımları.",
+  /** Başlık "<yıl> <title>" olarak gösterilir; yanında önceki yıllar silikleşerek durur. */
+  year: 2026,
+  title: "Referanslar",
+  text: "2026'da stant tasarımını yaptığımız firmalar; her birinden üç görsel.",
   note: "Daha fazla örneği görüşmede paylaşıyoruz.",
   /** Stant görsellerinden önce gösterilir: paylaşılanın yalnızca tasarım tarafı olduğu. */
   disclosure: {
