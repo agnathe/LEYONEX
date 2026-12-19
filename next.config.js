@@ -26,6 +26,13 @@ const nextConfig = {
       { protocol: 'https', hostname: 'cdn.sanity.io' },
     ],
   },
+  // Müşteriye özel sunumlar (public/cosmoprof2027/*.html): kısa adres, arama motorlarına kapalı.
+  async rewrites() {
+    return [{ source: '/cosmoprof2027/uc', destination: '/cosmoprof2027/uc.html' }];
+  },
+  async headers() {
+    return [{ source: '/cosmoprof2027/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];
+  },
   async redirects() {
     return Object.entries(fairGuideRedirects).map(([from, to]) => ({
       source: `/fuarlar/${from}`,
