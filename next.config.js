@@ -28,10 +28,23 @@ const nextConfig = {
   },
   // Müşteriye özel sunumlar (public/cosmoprof2027/*.html): kısa adres, arama motorlarına kapalı.
   async rewrites() {
-    return [{ source: '/cosmoprof2027/uc', destination: '/cosmoprof2027/uc.html' }];
+    return [
+      { source: '/cosmoprof2027/uc', destination: '/cosmoprof2027/uc.html' },
+      // Sanovo × Martı VIV Select Türkiye 2027 fiyat teklifi (public/sanmar/teklif.html)
+      { source: '/sanmar', destination: '/sanmar/teklif.html' },
+      // Pastavilla WorldFood 2026 değerlendirme sunumu (public/pastav/index.html)
+      { source: '/pastav', destination: '/pastav/index.html' },
+    ];
   },
   async headers() {
-    return [{ source: '/cosmoprof2027/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];
+    const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
+    return [
+      { source: '/cosmoprof2027/:path*', headers: noindex },
+      { source: '/sanmar', headers: noindex },
+      { source: '/sanmar/:path*', headers: noindex },
+      { source: '/pastav', headers: noindex },
+      { source: '/pastav/:path*', headers: noindex },
+    ];
   },
   async redirects() {
     return Object.entries(fairGuideRedirects).map(([from, to]) => ({
