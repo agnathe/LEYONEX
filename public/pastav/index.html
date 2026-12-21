@@ -254,16 +254,22 @@ fieldset{margin:0;padding:0;border:0;min-width:0}
 .svc-row h4{font-size:17.5px;font-weight:650;line-height:1.3}
 .svc-row h4 em{margin-left:8px;padding:2px 7px;background:var(--tint);font-size:11px;font-style:normal;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);vertical-align:2px}
 .svc-row p{margin-top:3px;font-size:14.5px;line-height:1.5;color:var(--soft);max-width:62ch}
-.rate{display:flex;align-items:center}
-.rate button{width:42px;height:44px;padding:0;border:0;background:none;font-size:29px;line-height:1;color:rgba(74,74,74,.26);cursor:pointer}
-.rate button.on{color:var(--red)}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.rate-n{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;width:380px;max-width:100%}
+.rate button{height:40px;padding:0;border:1px solid rgba(74,74,74,.28);background:var(--white);font-size:15px;font-weight:600;line-height:1;color:var(--soft);cursor:pointer;font-variant-numeric:tabular-nums}
+.rate button.on{background:var(--red);border-color:var(--red);color:#fff}
 .rate button:disabled{cursor:default}
-.rate-val{min-width:8.5em;margin-left:10px;font-size:13px;color:var(--soft)}
+.rate-val{min-width:6.5em;font-size:13px;color:var(--soft)}
+.svc-note{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.svc-note label{font-size:13.5px;font-weight:650;white-space:nowrap}
+.svc-note input{flex:1;min-width:0;padding:8px 11px;background:var(--white);border:1px solid rgba(74,74,74,.3);border-radius:0;font-size:15px}
+.svc-note input:focus{outline:2px solid var(--red);outline-offset:0;border-color:var(--red)}
+.allow-tip{margin-top:12px;padding:12px 16px;border-left:3px solid var(--red);background:var(--tint);font-size:15px;font-weight:600}
+.allow-tip span{display:block;margin-top:3px;font-size:13px;font-weight:400;color:var(--soft)}
 .overall{margin-top:36px;padding:clamp(18px,3vw,30px);background:var(--paper);border:1px solid var(--line)}
 .overall .svc-row{border:0;padding:0}
-.overall .rate button{width:48px;font-size:34px}
-@media (max-width:720px){.svc-row{grid-template-columns:1fr}.rate-val{min-width:0}}
-@media (max-width:380px){.overall .rate button{width:42px;font-size:30px}}
+.overall .rate button{height:46px;font-size:16px}
+@media (max-width:720px){.svc-row{grid-template-columns:1fr}.rate-n{width:100%}.rate-val{min-width:0}}
 .field{margin-top:26px}
 .field label{display:block;margin-bottom:8px;font-size:15.5px;font-weight:650}
 .field label i{font-style:normal;font-weight:400;color:var(--soft)}
@@ -400,7 +406,7 @@ function miss(img){
       <nav class="toc" aria-label="Sunumun içeriği">
         <a href="#mevcut"><b>01</b>Mevcut standınız</a>
         <a href="#rakipler"><b>02</b>Rakipleriniz</a>
-        <a href="#konum"><b>03</b>Güçlü ve gelişime açık yanlarınız</a>
+        <a href="#konum"><b>03</b>Standınız hakkında yorumumuz</a>
         <a href="#oneri"><b>04</b>Önümüzdeki yıl için önerdiğimiz stant</a>
         <a href="#notlar"><b>05</b>Önümüzdeki yıl için notlarımız</a>
         <a href="#ekstra"><b>06</b>Ekstra harcamalar</a>
@@ -670,17 +676,27 @@ function miss(img){
         </div>
       </article>
 
-      <article class="rk nofig" id="rk-akhan">
+      <article class="rk" id="rk-akhan">
+        <div class="rk-media">
+          <figure class="shot" data-shot data-g="rk-akhan" data-full="/pastav/img/rakip-akhan-1.webp" data-cap="Akhan Makarna. Köşeden görünüm.">
+            <button type="button" class="shot-btn" aria-label="Akhan Makarna standı, köşeden. Büyüt"><img src="/pastav/img/rakip-akhan-1-s.webp" alt="Akhan Makarna standı, dalgalı ışıklı beyaz giriş kemeri ve üstünde büyük üç boyutlu logo" loading="lazy" width="1000" height="750" onerror="miss(this)"></button>
+          </figure>
+          <div class="rk-thumbs">
+            <figure class="shot" data-shot data-g="rk-akhan" data-full="/pastav/img/rakip-akhan-2.webp" data-cap="Akhan Makarna. Azim Un ürünleri ve ışıklı görsel.">
+              <button type="button" class="shot-btn" aria-label="Akhan Makarna standı, Azim Un duvarı. Büyüt"><img src="/pastav/img/rakip-akhan-2-s.webp" alt="Akhan standında Azim Un ürünlerinin büyük ışıklı görseli ve altında makarna rafları" loading="lazy" width="1000" height="750" onerror="miss(this)"></button>
+            </figure>
+          </div>
+        </div>
         <div class="rk-body">
           <p class="rk-cat">Makarna ve un</p>
           <h3>Akhan Makarna</h3>
           <p class="rk-score"><b>9</b><span>/ 10 · Prestij ve tasarım puanı</span></p>
           <ul class="obs">
-            <li>Konumu ve stant alanı iyi.</li>
-            <li>Büyük ve prestijli bir stant tasarımı.</li>
-            <li>Un ile makarna aynı stantta, birlikte sunuluyor. Makarna için ayrı bir köşe var.</li>
-            <li>Alıcı iki ürün grubunu birlikte değerlendirebiliyor.</li>
+            <li>Dalgalı, arkadan ışıklı beyaz bir giriş kemeri. Üstünde büyük, üç boyutlu logo.</li>
+            <li>Bankoda ve dikey ışıklı panoda Akhan Makarna ile Azim Un logoları birlikte.</li>
+            <li>Un ürünleri büyük ışıklı bir görsel ve raflarla sunuluyor. Makarna için ayrı bir köşe var.</li>
           </ul>
+          <p class="rk-eval"><b>Değerlendirmemiz</b>Prestijli bir stant, konumu iyi. Makarna vurgusu standın her yerinde; ancak Azim Un markası daha öncelikli görünüyor.</p>
         </div>
       </article>
 
@@ -691,60 +707,29 @@ function miss(img){
 <!-- 3. KONUMLANDIRMA -->
 <section class="sec" id="konum" data-sec data-title="Değerlendirme">
   <div class="wrap">
-    <p class="kicker">03 / 08 · Güçlü ve gelişime açık yanlar</p>
+    <p class="kicker">03 / 08 · Standınız hakkında</p>
     <div class="sub first">
       <div class="sw">
         <div>
           <h3>Güçlü yanlarınız</h3>
           <ul class="obs">
-            <li>Üç marka da kendi rengi ve girişiyle ayrışıyor. Ziyaretçi hangi markanın önünde olduğunu hemen anlıyor.</li>
+            <li>Her marka ayrı bir köşede ve kendi tonunda. Bu ayrım firmanızın büyüklük algısını artırıyor. Tüm markaları aynı köşede toplamama kararı çok olumlu.</li>
+            <li>Salonun köşesindeki büyük alan, standın prestijini olumlu etkiliyor.</li>
             <li>Ürün, dış cephedeki aydınlatmalı nişlerde. Koridordan geçen görüyor.</li>
             <li>İç mekânda geniş bir görüşme alanı var. Karşılaştırdığımız stantların çoğundan daha fazla masa alıyor.</li>
             <li>Malzeme ve işçilik özenli. Altın şeritler, çıtalar ve ışıklı tabelalar nitelikli bir görünüm veriyor.</li>
           </ul>
         </div>
         <div>
-          <h3>Gelişime açık yanlar</h3>
+          <h3>Ekranlar</h3>
           <ul class="obs">
-            <li>Tabelalar giriş hizasında. Çatı hattının üstünde, holün uzağından okunan bir işaret yok.</li>
-            <li>Ekranlar cephenin ölçeğine göre küçük kalıyor. Büyük ekranlı stantlar koridorun karşısından daha kolay seçiliyor.</li>
-            <li>Köşeler kapalı kulelerle bitiyor. Köşeden yaklaşan ziyaretçiye hareketli bir içerik sunulmuyor.</li>
-            <li>Depo bir köşeyi kapatıyor. O köşede cephe ve görüşme alanı kaybı var.</li>
-            <li>Fotoğraflarda cephede üç markayı bağlayan tek cümlelik bir mesaj görülmüyor.</li>
+            <li>Videolu ekranın gücü hem stant içindeki potansiyel müşteriler hem de standın bulunduğu holde farkındalık yaratmak için önemli. Ekran, holde en çok görülen köşeye konumlanabilir.</li>
+            <li>Standın içindeki ekranın iç bükey olması daha mantıklı. İçe doğru kavis, görüşme alanındaki misafiri saran bir görüş açısı verir.</li>
           </ul>
+          <p class="note">Standın tasarımı ve kurulumu Leyonex'e ait olmadığı için standa yönelik eleştirel yorumlar yapmayı etik bulmuyoruz.</p>
         </div>
       </div>
     </div>
-    <details class="tbl olcut">
-      <summary>Ölçüt bazında karşılaştırma ve konum haritası</summary>
-      <p class="dlead">Standınızı ve yedi rakibi altı ölçütte, 1 ile 5 arasında değerlendirdik. Bu bir ölçüm değil; fuar alanındaki gözlemimize ve fotoğraflara dayalı Leyonex değerlendirmesidir. Akhan Makarna bu karşılaştırmada yer almıyor.</p>
-    <div class="sub">
-      <div class="sub-h"><h3>Altı ölçüt</h3><p>1 zayıf, 5 çok güçlü</p></div>
-      <ol class="crit">
-        <li><b>Uzaktan görünürlük</b>Yapının yüksekliği, üst kottaki logo, ışık.</li>
-        <li><b>Açıklık ve giriş</b>Koridordan içeri girmenin kolaylığı.</li>
-        <li><b>Ekran ve hareketli içerik</b>Ekranların boyutu, sayısı ve konumu.</li>
-        <li><b>Ürün teşhiri</b>Ürünün koridordan görülmesi, raf düzeni, aydınlatma.</li>
-        <li><b>Görüşme ve ağırlama alanı</b>Masa ve oturma kapasitesi.</li>
-        <li><b>Marka bütünlüğü</b>Renk, malzeme ve mesajın tutarlılığı.</li>
-      </ol>
-    </div>
-
-    <div class="sub">
-      <div class="sub-h"><h3>Konum haritası</h3><p>Bir markaya dokunun</p></div>
-      <div class="pos">
-        <div>
-          <div class="map" id="map"></div>
-          <div class="chips" id="chips" role="group" aria-label="Marka seçimi"></div>
-          <p class="fine">Yatay eksen ilk üç ölçütün, dikey eksen ürün teşhiri ile görüşme alanının ortalamasıdır. Rakip puanları tek açıdan çekilmiş fotoğraflara dayanır. Görmediğimiz cepheler puana yansımamış olabilir.</p>
-        </div>
-        <div class="panel" id="panel" aria-live="polite"></div>
-      </div>
-      <details class="tbl"><summary>Tüm puan tablosu</summary><div class="tbl-x" id="tbl"></div></details>
-      <noscript><p class="note">Konum haritası, galeriler ve anket için tarayıcınızda JavaScript açık olmalı.</p></noscript>
-    </div>
-
-    </details>
   </div>
 </section>
 
@@ -781,17 +766,17 @@ function miss(img){
         <div>
           <h4>Öneri</h4>
           <div class="plan" style="background:#F1F0EA;color:#4A4A4A">
-            <svg viewBox="0 0 340 214" role="img" aria-label="Önerilen plan. Depo Arbella köşesine taşınmış ve içe bakan köşesinde kavisli ekran var. Arbel dış köşesinde kavisli ekran. Eski depo yerinde yeni masa.">
+            <svg viewBox="0 0 340 214" role="img" aria-label="Önerilen plan. Depo Arbella köşesine taşınmış ve içe bakan köşesinde iç bükey ekran var. Arbel dış köşesinde kavisli ekran. Eski depo yerinde yeni masa.">
               <path d="M20 160V32H320V182H42" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M270 32H320V76H292A22 22 0 0 1 270 54Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M292 76A22 22 0 0 1 270 54" fill="none" stroke="#CB3234" stroke-width="5"/>
+              <path d="M270 32H320V76H292A22 22 0 0 0 270 54Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M292 76A22 22 0 0 0 270 54" fill="none" stroke="#CB3234" stroke-width="5"/>
               <path d="M20 160A22 22 0 0 0 42 182" fill="none" stroke="#CB3234" stroke-width="5"/>
               <text x="300" y="50" text-anchor="middle" class="plan-s">Depo</text>
               <rect x="20" y="32" width="14" height="14" fill="currentColor"/>
               <rect x="306" y="168" width="14" height="14" fill="currentColor"/>
               <circle cx="58" cy="66" r="9" fill="none" stroke="#CB3234" stroke-width="2"/>
               <text x="74" y="70" class="plan-new" fill="#CB3234" style="fill:#CB3234">Yeni masa</text>
-              <text x="262" y="92" text-anchor="end" class="plan-new" style="fill:#CB3234">Kavisli ekran</text>
+              <text x="262" y="92" text-anchor="end" class="plan-new" style="fill:#CB3234">İç bükey ekran</text>
               <text x="50" y="176" class="plan-new" style="fill:#CB3234">Kavisli ekran</text>
               <text x="92" y="150" text-anchor="middle" class="plan-t">ARBEL</text>
               <text x="246" y="162" text-anchor="middle" class="plan-t">PASTAVILLA</text>
@@ -815,7 +800,7 @@ function miss(img){
           <h3>Depo, ekrana dönüşüyor.</h3>
           <dl>
             <dt>Ne değişiyor</dt>
-            <dd>Depo, Arbella tarafındaki arka köşeye taşınıyor. Standın içine bakan köşesi yuvarlatılıyor ve boydan kavisli bir ekranla kaplanıyor. Kapısı PastaVilla tarafındaki yüzde. Dış yüzü kırmızı çıtalı.</dd>
+            <dd>Depo, Arbella tarafındaki arka köşeye taşınıyor. Standın içine bakan köşesi içe doğru kavisleniyor ve boydan iç bükey bir ekranla kaplanıyor. Kapısı PastaVilla tarafındaki yüzde. Dış yüzü kırmızı çıtalı.</dd>
             <dt>Neden</dt>
             <dd>Depo her stantta kapalı bir kutudur. Burada standın en büyük görsel yüzeyine dönüşüyor. Ekran yüzünü görüşme alanına ve girişlere, sırtını holün az kullanılan tarafına veriyor.</dd>
           </dl>
@@ -875,7 +860,7 @@ function miss(img){
         <div class="gal when-full"></div>
         <p class="pending">Önerilen standın 3B görselleri hazırlanıyor. Kısa süre içinde bu alana eklenecek.</p>
       </div>
-      <p class="fine">Bu görseller 3B model çıktısıdır; ölçüler tahminidir. Kavisli ekranlardaki görseller yer tutucudur. Gerçek içerik sizin görsel ve videolarınızla hazırlanır. Ürün paketleri ve mobilya düzeni temsilidir.</p>
+      <p class="fine">Bu görseller 3B model çıktısıdır; ölçüler tahminidir. Kavisli ekranlardaki görseller yer tutucudur. Depo köşesindeki ekran bu görsellerde dış bükey görünüyor; önerimiz iç bükey ekrandır. Gerçek içerik sizin görsel ve videolarınızla hazırlanır. Ürün paketleri ve mobilya düzeni temsilidir.</p>
     </div>
   </div>
 </section>
@@ -884,30 +869,23 @@ function miss(img){
 <section class="sec alt" id="notlar" data-sec data-title="Notlar">
   <div class="wrap">
     <p class="kicker">05 / 08 · Önümüzdeki yıl için notlarımız</p>
-    <h2>Bir sonraki fuar için on altı not.</h2>
-    <p class="lead">Notların kaynağı fuar boyunca stantta tuttuğumuz notlar, fuar alanındaki fotoğraflar ve bu yılki sözleşmemiz.</p>
+    <h2>Bir sonraki fuar için dokuz not.</h2>
+    <p class="lead">Notların kaynağı fuar boyunca stantta tuttuğumuz notlar ve bu yılki sözleşmemiz.</p>
 
     <div class="sub notes">
       <div>
-        <h3>Stant için</h3>
-        <ol class="nl">
-          <li><div><b>Tasarım çizgisi korunsun</b><p>Standınız sade. Tüm ürün ve markaları gösteriyor, iddialı değil ama basit de değil. Bu yapı korunabilir. Önerimiz depoyu standın ters tarafına almak ve standa bakan yüzüne ekran yerleştirmek.</p><span class="src">Fuar notlarımız</span></div></li>
-          <li><div><b>Köşelere hareketli içerik</b><p>Büyük ekran kullanan stantlar koridorun karşısından da okunuyordu. Önerdiğimiz iki kavisli ekran bu farkı kapatır.</p><span class="src">Rakip fotoğrafları</span></div></li>
-          <li><div><b>Üst kotta bir logo</b><p>TAT, Mutlu ve Oli logolarını çatı hattının üstüne taşımıştı. Sizin tabelalarınız giriş hizasında. Üstte tek bir logo standı holün uzağından görünür kılar.</p><span class="src">Rakip fotoğrafları</span></div></li>
-          <li><div><b>Tek cümlelik mesaj</b><p>Mutlu, Doğa ve Baharoğlu cephede tek bir İngilizce cümleyle konuşuyordu. Üç markanız için ortak bir cümle belirleyelim.</p><span class="src">Rakip fotoğrafları</span></div></li>
-          <li><div><b>Zeminde ve çatıda ışık hattı</b><p>TAT, Besler ve Mutlu yapının hatlarını LED ile çizmişti. Küçük bir ekleme, koridordan fark edilen bir etki.</p><span class="src">Rakip fotoğrafları</span></div></li>
-          <li><div><b>Tadım köşesi</b><p>Çektiğimiz karelerde hiçbir rakipte canlı tadım ya da pişirme köşesi görmedik. Makarna için değerlendirilebilecek bir ayrışma alanı.</p><span class="src">Rakip fotoğrafları</span></div></li>
-          <li><div><b>Teknik çizim</b><p>Modeli fotoğraf ve videodan kurduk; ölçüler tahmini. Standın teknik çizimini paylaşırsanız modeli kesinleştiririz.</p></div></li>
-        </ol>
-      </div>
-      <div>
-        <h3>Operasyon için</h3>
+        <h3>İkram ve servis</h3>
         <ol class="nl">
           <li><div><b>İkramda beğenilenler</b><p>Tuzlularda ıspanaklı labneli poğaça, sakallı ve küçük pizzalar çok beğenildi. Dereotlu az beğenildi. Tatlılarda çilekli tartolet, ekler, Snickers kaplı kek, cheesecake ve kurabiyeler çok beğenildi.</p><span class="src">Fuar notlarımız</span></div></li>
           <li><div><b>İkram miktarı: ilk gün yaklaşık 12 kg</b><p>Dört günde toplam 42 kg ikram geldi; günlük miktar 7,5 ile 13,5 kg arasında değişti. Misafirlerinizin yanında ekibiniz de gün boyu ikramlardan yararlandı. Önümüzdeki fuarda ilk günü yaklaşık 12 kg ile açmayı, sonraki günleri tüketime göre ayarlamayı öneriyoruz.</p><ul class="mix"><li>Ispanaklı labneli poğaça <b>2,5 kg</b></li><li>Sakallı <b>1,5 kg</b></li><li>Küçük pizza <b>1,5 kg</b></li><li>Dereotlu <b>1 kg</b></li><li>Çilekli tartolet <b>1,5 kg</b></li><li>Ekler <b>1,5 kg</b></li><li>Tahinli kurabiye, fıstıklı ve kakaolu <b>1 kg</b></li><li>Snickers kek <b>1 kg</b></li><li>Cheesecake, limonlu ve lotuslu <b>1 kg</b></li></ul><p class="mixn">Önerilen ilk gün siparişi.</p><span class="src">Fuar notlarımız</span></div></li>
           <li><div><b>Filtre kahve makinesi</b><p>Stantta yalnız Türk kahvesi makinesi vardı. Ekibiniz gün boyu kahve tüketiyor. Bazı misafirler de Türk kahvesi istemeyebilir. Önümüzdeki fuarda filtre kahve makinesi sağlayacağız.</p><span class="src">Fuar notlarımız</span></div></li>
           <li><div><b>Servis tabakları</b><p>İkram servisi için porselen ya da uzun, yassı servis tabakları alacağız.</p><span class="src">Fuar notlarımız</span></div></li>
           <li><div><b>Daha sağlam çöp poşeti</b><p>İnce poşetler yırtıldı. Önümüzdeki fuarda siyah çöp poşeti kullanacağız.</p><span class="src">Fuar notlarımız</span></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Planlama</h3>
+        <ol class="nl" style="counter-reset:n 5">
           <li><div><b>Taşıma için kişi planı</b><p>Malzeme taşıması için fuardan bir gün önce ve fuarın son günü bir kişi yeterli görünüyor. Diğer günlerde biz de fuar alanındayız, ihtiyaç olduğunda destek verebiliriz. Bu düzeni birlikte değerlendirelim.</p><span class="src">Fuar notlarımız</span></div></li>
           <li><div><b>Stant ve operasyon aynı masada</b><p>Bu yıl yalnız operasyonu yürüttük. İkisi birlikte planlandığında depo, servis ve ikram akışı tasarıma en baştan girer.</p><span class="src">Sözleşme</span></div></li>
           <li><div><b>Dört sabah, tek temizlik ekibi</b><p>Bu yılki planda ilk sabahın temizliği stant firmasında, sonraki üç sabah bizdeydi. Dört günü tek ekibe verirsek sorumluluk netleşir.</p><span class="src">Sözleşme</span></div></li>
@@ -968,25 +946,25 @@ function miss(img){
   <div class="wrap">
     <p class="kicker">07 / 08 · Hizmetler ve anket</p>
     <h2>Bu fuarda sizin için üstlendiklerimiz.</h2>
-    <p class="lead">Sözleşmemiz kapsamındaki hizmetler aşağıda. Her birine 1 ile 5 arasında puan verin. Değerlendirmek istemediğiniz kalemi boş bırakabilirsiniz.</p>
+    <p class="lead">Sözleşmemiz kapsamındaki hizmetler aşağıda. Her birine 1 ile 10 arasında puan verin; isterseniz altına ek not yazın. Değerlendirmek istemediğiniz kalemi boş bırakabilirsiniz.</p>
 
     <div class="sub">
       <div class="sub-h"><h3>Takvim</h3><p>11–18 Aralık 2026</p></div>
       <ol class="tl">
         <li><b>11 Aralık</b><span>Mersin'den gelen kolilerin otogardan alınması ve depomuza taşınması</span></li>
         <li><b>14 Aralık</b><span>Koli ve promosyon ürünlerinin ofisinizden standa taşınması</span><span>Depodaki kolilerin standa teslimi</span><span>Havalimanından otele transfer</span></li>
-        <li><b>15–18 Aralık</b><span>Stantta araçlı destek personeli</span><span>İki servis hostesi</span><span>Kuru pasta ikramı</span><span>Öğle yemeği</span><span>Otel ile fuar alanı arasında transferler</span></li>
+        <li><b>15–18 Aralık</b><span>Stantta destek personeli</span><span>İki servis hostesi</span><span>Kuru pasta ikramı</span><span>Öğle yemeği</span><span>Otel ile fuar alanı arasında transferler</span></li>
         <li><b>16–18 Aralık</b><span>Her sabah açılıştan önce stant temizliği</span></li>
         <li><b>18 Aralık</b><span>Kalan kolilerin ofisinize geri taşınması</span><span>Fuar alanından havalimanına transfer</span></li>
       </ol>
     </div>
 
     <form class="sub" id="frmSurvey" novalidate>
-      <div class="sub-h"><h3>Hizmet anketi</h3><p>Yıldıza dokunun. Aynı yıldıza yeniden dokunmak puanı siler.</p></div>
+      <div class="sub-h"><h3>Hizmet anketi</h3><p>1 ile 10 arasında bir puana dokunun. Aynı puana yeniden dokunmak siler.</p></div>
       <fieldset id="fsSurvey">
         <legend class="vh">Hizmet anketi</legend>
         <div id="svcList">
-          <div class="svc-row"><div><h4>Taşıma ve araçlı destek personeli</h4><p>Ofisinizden standa koli ve promosyon taşıması, fuar boyunca stantta araçlı destek, kapanışta dönüş taşıması.</p></div><div class="rate" data-label="Taşıma ve araçlı destek personeli"></div></div>
+          <div class="svc-row"><div><h4>Destek personeli</h4><p>Ofisinizden standa koli ve promosyon taşıması, fuar boyunca stantta bulunması, kapanışta dönüş taşıması.</p></div><div class="rate" data-label="Destek personeli"></div></div>
           <div class="svc-row"><div><h4>Stant temizliği</h4><p>16, 17 ve 18 Aralık sabahları, açılıştan önce.</p></div><div class="rate" data-label="Stant temizliği"></div></div>
           <div class="svc-row"><div><h4>Servis hostesi</h4><p>Dört gün boyunca iki servis hostesi. Karşılama, yönlendirme, çay, kahve ve ikram servisi.</p></div><div class="rate" data-label="Servis hostesi"></div></div>
           <div class="svc-row"><div><h4>Kuru pasta ikramı</h4><p>Her gün taze teslim edilen tatlı ve tuzlu kuru pasta.</p></div><div class="rate" data-label="Kuru pasta ikramı"></div></div>
@@ -1002,7 +980,7 @@ function miss(img){
         </div>
 
         <div class="field">
-          <label for="improve">Önümüzdeki yıl bu hizmetlerde ne değişsin? <i>İsteğe bağlı</i></label>
+          <label for="improve">Önümüzdeki yıl için sizin notlarınız varsa paylaşın, bu rapora ekleyelim. Raporu size PDF olarak da göndereceğiz.</label>
           <textarea id="improve" name="improve" maxlength="2000" rows="5" data-count="improveCount"></textarea>
           <p class="count" id="improveCount" aria-hidden="true">0 / 2000</p>
         </div>
@@ -1049,6 +1027,7 @@ function miss(img){
               <input type="checkbox" id="allow" name="allowPublish">
               <span>Yorumumun Leyonex referanslarında adımla paylaşılmasına izin veriyorum.</span>
             </label>
+            <p class="allow-tip" id="allowTip" hidden>Tiklerseniz çok seviniriz, web sitemizde paylaşmak isteriz :) <span>İşaretlemeden göndermek için düğmeye yeniden basın.</span></p>
             <div class="hp" aria-hidden="true">
               <label for="hpf">Bu alanı boş bırakın</label>
               <input type="text" id="hpf" name="hpf" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore>
@@ -1270,7 +1249,7 @@ function px(v){return 52+(v-2)/3*332}
 function py(v){return 318-(v-2)/3*292}
 var PV=BR[0],pts={},chips={},panel=$('#panel');
 
-(function buildMap(){
+if($('#map'))(function buildMap(){
   var svg=sv('svg',{viewBox:'0 0 400 372',role:'group','aria-label':'Konum haritası. Yatay eksen dışarıya etki, dikey eksen içeride derinlik.'});
   svg.appendChild(sv('rect',{x:52,y:26,width:332,height:292,fill:'none',stroke:'rgba(74,74,74,.35)','stroke-width':1}));
   svg.appendChild(sv('line',{x1:px(3.5),y1:26,x2:px(3.5),y2:318,stroke:'rgba(74,74,74,.3)','stroke-dasharray':'3 4'}));
@@ -1347,12 +1326,12 @@ function pick(id){
   });
   panel.appendChild(bars);
 }
-pick('pv');
+if($('#map'))pick('pv');
 
 /* ---------- Anket ve yorum ---------- */
-var WORDS=['','Zayıf','Geliştirilmeli','Yeterli','İyi','Çok iyi'];
+var MAXP=10,noteN=0;
 $$('.rate').forEach(function(r){
-  var label=r.getAttribute('data-label'),btns=[],val=0,out=el('span','rate-val'),i;
+  var label=r.getAttribute('data-label'),btns=[],val=0,out=el('span','rate-val'),box=el('span','rate-n'),i;
   r.setAttribute('role','radiogroup');r.setAttribute('aria-label',label+', puan');
   function paint(){
     btns.forEach(function(b,j){
@@ -1360,20 +1339,26 @@ $$('.rate').forEach(function(r){
       b.setAttribute('aria-checked',j+1===val?'true':'false');
       b.tabIndex=(val?j+1===val:j===0)?0:-1;
     });
-    out.textContent=val?val+' / 5 · '+WORDS[val]:'Puan verilmedi';
+    out.textContent=val?val+' / 10':'Puan verilmedi';
     r.setAttribute('data-val',String(val));
     refreshBtn();
   }
   function make(v){
-    var b=el('button','','★');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-label',v+' / 5, '+WORDS[v]);
+    var b=el('button','',String(v));b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-label',v+' / 10');
     b.addEventListener('click',function(){val=(val===v?0:v);paint()});
-    btns.push(b);r.appendChild(b);
+    btns.push(b);box.appendChild(b);
   }
-  for(i=1;i<=5;i++)make(i);
-  r.appendChild(out);
+  for(i=1;i<=MAXP;i++)make(i);
+  r.appendChild(box);r.appendChild(out);
+  var row=r.closest('.svc-row');
+  if(row){
+    var nid='not'+(++noteN),nw=el('div','svc-note'),nl=el('label','','Ek not:'),ni=el('input');
+    nl.htmlFor=nid;ni.type='text';ni.id=nid;ni.maxLength=500;ni.autocomplete='off';ni.placeholder='Yazmak isterseniz';
+    ni.setAttribute('aria-label',label+', ek not');nw.appendChild(nl);nw.appendChild(ni);row.appendChild(nw);r._note=ni;
+  }
   r.addEventListener('keydown',function(e){
     var k=e.key,n=val;
-    if(k==='ArrowRight'||k==='ArrowUp')n=Math.min(5,val+1);
+    if(k==='ArrowRight'||k==='ArrowUp')n=Math.min(MAXP,val+1);
     else if(k==='ArrowLeft'||k==='ArrowDown')n=Math.max(1,val-1);
     else if(k==='Backspace'||k==='Delete')n=0;
     else return;
@@ -1387,18 +1372,19 @@ $$('textarea[data-count]').forEach(function(t){
   t.addEventListener('input',f);f();
 });
 
-var st={sending:false,survey:false,comment:false};
+var st={sending:false,survey:false,comment:false,tip:false};
 var btnSurvey=$('#btnSurvey'),btnAll=$('#btnAll'),btnMore=$('#btnMore'),msgSurvey=$('#msgSurvey'),msgAll=$('#msgAll'),
     fsSurvey=$('#fsSurvey'),fsComment=$('#fsComment'),frmComment=$('#frmComment'),thanks=$('#thanks'),nameEl=$('#name'),testEl=$('#testimonial');
 function fv(id){return ($('#'+id).value||'').trim()}
 function collect(){
   var ratings=[];
-  $$('#svcList .rate').forEach(function(r){var v=+r.getAttribute('data-val')||0;if(v)ratings.push({label:r.getAttribute('data-label'),score:v})});
-  var ov=+$('#rateOverall').getAttribute('data-val')||0;
-  return {ratings:ratings,overall:ov||null,improve:fv('improve').slice(0,2000),testimonial:fv('testimonial').slice(0,1500),
+  function nv(r){return r._note?(r._note.value||'').trim().slice(0,500):''}
+  $$('#svcList .rate').forEach(function(r){var v=+r.getAttribute('data-val')||0,n=nv(r);if(v||n)ratings.push({label:r.getAttribute('data-label'),score:v||null,note:n})});
+  var ovr=$('#rateOverall'),ov=+ovr.getAttribute('data-val')||0;
+  return {ratings:ratings,overall:ov||null,overallNote:nv(ovr),improve:fv('improve').slice(0,2000),testimonial:fv('testimonial').slice(0,1500),
     name:fv('name').slice(0,120),title:fv('title').slice(0,120),allow:$('#allow').checked,hp:$("#hpf").value||''};
 }
-function hasSurvey(d){return !st.survey&&(d.ratings.length>0||d.overall!==null||!!d.improve)}
+function hasSurvey(d){return !st.survey&&(d.ratings.length>0||d.overall!==null||!!d.overallNote||!!d.improve)}
 function hasComment(d){return !st.comment&&!!d.testimonial}
 function refreshBtn(){
   if(!btnAll)return;
@@ -1422,7 +1408,8 @@ function send(mode){
     return;
   }
   if(c&&!d.name){say(out,'Yorumunuzu gönderebilmemiz için adınızı ve soyadınızı yazın.');nameEl.classList.add('bad');nameEl.focus();return}
-  var body={ratings:s?d.ratings:[],overall:s?d.overall:null,improve:s?d.improve:'',testimonial:c?d.testimonial:'',
+  if(c&&!d.allow&&!st.tip){st.tip=true;var tip=$('#allowTip');tip.hidden=false;tip.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});return}
+  var body={ratings:s?d.ratings:[],overall:s?d.overall:null,overallNote:s?d.overallNote:'',improve:s?d.improve:'',testimonial:c?d.testimonial:'',
     name:d.name,title:d.title,allowPublish:c&&d.allow,hp:d.hp};
   var btn=mode==='survey'?btnSurvey:btnAll,label=btn.textContent;
   busy(true);btn.textContent='Gönderiliyor…';
@@ -1457,6 +1444,7 @@ frmComment.addEventListener('submit',function(e){e.preventDefault();send('all')}
 btnMore.addEventListener('click',function(){thanks.hidden=true;frmComment.hidden=false;refreshBtn();testEl.focus()});
 ['input','change'].forEach(function(ev){D.addEventListener(ev,function(e){if(e.target.closest&&e.target.closest('#frmSurvey,#frmComment'))refreshBtn()})});
 nameEl.addEventListener('input',function(){nameEl.classList.remove('bad')});
+$('#allow').addEventListener('change',function(){if(this.checked)$('#allowTip').hidden=true});
 $$('.rate').forEach(function(r){r._paint()});
 })();
 </script>

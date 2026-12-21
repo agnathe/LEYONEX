@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 const MAX_BODY = 20_000; // karakter
 const MAX_RATINGS = 30;
+const MAX_SCORE = 10;
 
 const escapeHtml = (v: string) =>
   v
@@ -19,10 +20,10 @@ const text = (v: unknown, max: number) =>
 
 const score = (v: unknown) => {
   const n = typeof v === 'number' ? v : Number(v);
-  return Number.isInteger(n) && n >= 1 && n <= 5 ? n : null;
+  return Number.isInteger(n) && n >= 1 && n <= MAX_SCORE ? n : null;
 };
 
-const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(MAX_SCORE - n);
 
 function row(label: string, valueHtml: string) {
   return `
@@ -65,18 +66,19 @@ export async function POST(request: NextRequest) {
       .slice(0, MAX_RATINGS)
       .map((r) => {
         const item = (r ?? {}) as Record<string, unknown>;
-        return { label: text(item.label, 160), score: score(item.score) };
+        return { label: text(item.label, 160), score: score(item.score), note: text(item.note, 500) };
       })
-      .filter((r): r is { label: string; score: number } => Boolean(r.label) && r.score !== null);
+      .filter((r) => Boolean(r.label) && (r.score !== null || Boolean(r.note)));
 
     const overall = score(body.overall);
+    const overallNote = text(body.overallNote, 500);
     const improve = text(body.improve, 2000);
     const testimonial = text(body.testimonial, 1500);
     const name = text(body.name, 120);
     const title = text(body.title, 120);
     const allowPublish = body.allowPublish === true;
 
-    if (!ratings.length && overall === null && !improve && !testimonial) {
+    if (!ratings.length && overall === null && !overallNote && !improve && !testimonial) {
       return NextResponse.json(
         { success: false, message: 'Lütfen en az bir puan verin ya da bir not yazın.' },
         { status: 400 }
@@ -91,11 +93,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const avg = ratings.length
-      ? (ratings.reduce((s, r) => s + r.score, 0) / ratings.length).toFixed(1)
-      : null;
+    const scored = ratings.map((r) => r.score).filter((s): s is number => s !== null);
+    const avg = scored.length ? (scored.reduce((s, v) => s + v, 0) / scored.length).toFixed(1) : null;
 
     const multiline = (v: string) => escapeHtml(v).replace(/\n/g, '<br>');
+    const scoreHtml = (s: number | null, note: string) =>
+      (s !== null
+        ? `<span style="color:#CB3234;letter-spacing:1px">${stars(s)}</span> &nbsp;${s}/${MAX_SCORE}`
+        : '<span style="color:#888">Puan verilmedi</span>') +
+      (note ? `<br><span style="color:#555">Ek not: ${escapeHtml(note)}</span>` : '');
 
     let rows = '';
     if (name || title) {
@@ -103,19 +109,17 @@ export async function POST(request: NextRequest) {
       if (name) rows += row('Ad soyad', escapeHtml(name));
       if (title) rows += row('Unvan', escapeHtml(title));
     }
-    if (ratings.length || overall !== null) {
+    if (ratings.length || overall !== null || overallNote) {
       rows += section('HİZMET PUANLARI');
       for (const r of ratings) {
-        rows += row(escapeHtml(r.label), `<span style="color:#CB3234;letter-spacing:2px">${stars(r.score)}</span> &nbsp;${r.score}/5`);
+        rows += row(escapeHtml(r.label), scoreHtml(r.score, r.note));
       }
-      if (avg) rows += row('Kalemlerin ortalaması', `${avg}/5`);
-      if (overall !== null) {
-        rows += row('Genel memnuniyet', `<span style="color:#CB3234;letter-spacing:2px">${stars(overall)}</span> &nbsp;${overall}/5`);
-      }
+      if (avg) rows += row('Kalemlerin ortalaması', `${avg}/${MAX_SCORE}`);
+      if (overall !== null || overallNote) rows += row('Genel memnuniyet', scoreHtml(overall, overallNote));
     }
     if (improve) {
       rows += section('ÖNÜMÜZDEKİ YIL İÇİN NOTLAR');
-      rows += row('Ne değişsin?', multiline(improve));
+      rows += row('Müşterinin notları', multiline(improve));
     }
     if (testimonial) {
       rows += section('YORUM');
@@ -138,7 +142,7 @@ export async function POST(request: NextRequest) {
     const { error } = await resend.emails.send({
       from: 'Leyonex <noreply@crema.leyonex.com>',
       to: ['burkay@leyonex.com'],
-      subject: `Pastavilla anketi${overall !== null ? ` (${overall}/5)` : ''}${who}`,
+      subject: `Pastavilla anketi${overall !== null ? ` (${overall}/${MAX_SCORE})` : ''}${who}`,
       html: emailHtml,
     });
 
