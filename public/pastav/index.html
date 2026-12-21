@@ -317,6 +317,38 @@ fieldset{margin:0;padding:0;border:0;min-width:0}
 @media (max-width:640px){.lb-prev,.lb-next{top:auto;bottom:10px;margin:0}.lb figure{padding-bottom:70px}.lb img{max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px)}}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot-btn img{transition:none}}
+.rk.nofig{grid-template-columns:minmax(0,1fr)}
+.rk.nofig .rk-body{max-width:64ch}
+.rk-score{display:flex;align-items:baseline;gap:10px;margin:-4px 0 16px}
+.rk-score b{font-size:46px;line-height:1;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.rk-score span{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.rk-eval{margin-top:18px;padding:12px 16px;border-left:3px solid var(--red);background:var(--tint);font-size:15.5px;line-height:1.55}
+.rk-eval b{display:block;margin-bottom:3px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.rank{list-style:none;margin:0;padding:0;max-width:820px}
+.rank li{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr) 34px;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.rank a{color:inherit;text-decoration:none;font-weight:600}
+.rank a:hover{color:var(--red)}
+.rank i{display:block;height:10px;background:var(--tint)}
+.rank i::before{content:"";display:block;height:100%;width:calc(var(--v) * 10%);background:var(--ink)}
+.rank b{text-align:right;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.sub.first{margin-top:10px}
+details.faces-d{margin-top:0}
+details.olcut{margin-top:clamp(44px,6vw,76px)}
+details.olcut[open]{padding-bottom:28px}
+.dlead{max-width:76ch;margin:0 0 6px;font-size:15.5px;color:var(--soft)}
+details.olcut .sub{margin-top:36px}
+.xt{width:100%;max-width:960px;border-collapse:collapse;font-size:16.5px}
+.xt th{padding:0 16px 10px 0;text-align:left;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);border-bottom:2px solid var(--ink)}
+.xt td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.xt td>small{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:var(--soft)}
+.xt .r{text-align:right;white-space:nowrap;padding-right:0;font-variant-numeric:tabular-nums}
+.xt .r small{display:inline;margin:0;font-size:13px;color:var(--soft)}
+.xt tr.tot td{border-bottom:0;border-top:2px solid var(--ink);font-size:21px;font-weight:700}
+.xt tr.tot .r{color:var(--red)}
+.xt tr.tot .r small{font-size:14px;font-weight:600;color:var(--red)}
+.xt.sm{max-width:560px;font-size:15.5px}
+.xt.sm td{padding-top:10px;padding-bottom:10px}
+.xt tr.sum td{font-weight:700}
 @media print{.top,.lb{display:none}.hero{padding-top:40px}}
 </style>
 <script>
@@ -340,11 +372,12 @@ function miss(img){
     <nav class="nav" id="nav" aria-label="Bölümler">
       <a href="#mevcut"><b>1</b>Mevcut stant</a>
       <a href="#rakipler"><b>2</b>Rakipler</a>
-      <a href="#konum"><b>3</b>Konumlandırma</a>
+      <a href="#konum"><b>3</b>Değerlendirme</a>
       <a href="#oneri"><b>4</b>Önerilen stant</a>
       <a href="#notlar"><b>5</b>Notlar</a>
-      <a href="#hizmetler"><b>6</b>Hizmetler ve anket</a>
-      <a href="#yorum"><b>7</b>Yorum</a>
+      <a href="#ekstra"><b>6</b>Ekstra harcamalar</a>
+      <a href="#hizmetler"><b>7</b>Hizmetler ve anket</a>
+      <a href="#yorum"><b>8</b>Yorum</a>
     </nav>
   </div>
   <div class="prog" aria-hidden="true"><i id="prog"></i></div>
@@ -367,16 +400,17 @@ function miss(img){
       <nav class="toc" aria-label="Sunumun içeriği">
         <a href="#mevcut"><b>01</b>Mevcut standınız</a>
         <a href="#rakipler"><b>02</b>Rakipleriniz</a>
-        <a href="#konum"><b>03</b>Rakipler arasındaki konumunuz</a>
+        <a href="#konum"><b>03</b>Güçlü ve gelişime açık yanlarınız</a>
         <a href="#oneri"><b>04</b>Önümüzdeki yıl için önerdiğimiz stant</a>
         <a href="#notlar"><b>05</b>Önümüzdeki yıl için notlarımız</a>
-        <a href="#hizmetler"><b>06</b>Verdiğimiz hizmetler ve anket</a>
-        <a href="#yorum"><b>07</b>Yorumunuz</a>
+        <a href="#ekstra"><b>06</b>Ekstra harcamalar</a>
+        <a href="#hizmetler"><b>07</b>Verdiğimiz hizmetler ve anket</a>
+        <a href="#yorum"><b>08</b>Yorumunuz</a>
       </nav>
       <p class="hint"><span class="kb">Bölümler arasında klavyenin ← → tuşlarıyla gezebilirsiniz. </span>Görsellere dokununca tam ekran açılır.</p>
     </div>
-    <figure class="shot hero-fig" data-shot data-g="hero" data-full="/pastav/img/foto-2.webp" data-cap="PastaVilla girişi, ışıklı tabela ve ekranlı teşhir duvarı." style="--ar:3/4">
-      <button type="button" class="shot-btn" aria-label="PastaVilla girişinin fotoğrafı. Büyüt"><img src="/pastav/img/foto-2.webp" alt="Fuarda PastaVilla girişi, ışıklı tabela, ekran ve yeşil teşhir duvarı" width="1500" height="2000" fetchpriority="high" onerror="miss(this)"></button>
+    <figure class="shot hero-fig" data-shot data-g="hero" data-full="/pastav/img/foto-1.webp" data-cap="PastaVilla köşesinden Arbel girişine doğru." style="--ar:3/4">
+      <button type="button" class="shot-btn" aria-label="Standın fuardaki fotoğrafı. Büyüt"><img src="/pastav/img/foto-1.webp" alt="Yeşil PastaVilla cephesi, arkada gri-bej teşhir duvarı ve Arbel girişi" width="1500" height="2000" fetchpriority="high" onerror="miss(this)"></button>
       <figcaption>Standınız, fuar günlerinden bir kare.</figcaption>
     </figure>
   </div>
@@ -385,24 +419,10 @@ function miss(img){
 <!-- 1. MEVCUT STANT -->
 <section class="sec" id="mevcut" data-sec data-title="Mevcut stant">
   <div class="wrap">
-    <p class="kicker">01 / 07 · Mevcut stant</p>
+    <p class="kicker">01 / 08 · Mevcut stant</p>
     <h2>Üç marka, tek çatı.</h2>
     <p class="lead">Standınız PastaVilla, Arbel ve Arbella markalarını aynı yapıda buluşturuyor. Her markanın kendi rengi, kendi girişi ve kendi teşhir duvarı var.</p>
     <p class="note">Standın tasarımı ve kurulumu başka bir firmaya ait. Leyonex bu fuarda operasyon hizmetlerinizi yürüttü. Buradaki okuma, fuar alanındaki gözlemimize dayanıyor.</p>
-
-    <div class="sub">
-      <div class="sub-h"><h3>Fuardan iki kare</h3><p>PastaVilla köşesinden</p></div>
-      <div class="grid2">
-        <figure class="shot" data-shot data-g="foto" data-full="/pastav/img/foto-1.webp" data-cap="PastaVilla köşesinden Arbel girişine doğru." style="--ar:3/4">
-          <button type="button" class="shot-btn" aria-label="PastaVilla köşesinden Arbel girişine doğru fotoğraf. Büyüt"><img src="/pastav/img/foto-1-s.webp" alt="Yeşil PastaVilla cephesi, arkada gri-bej teşhir duvarı ve Arbel girişi" loading="lazy" width="750" height="1000" onerror="miss(this)"></button>
-          <figcaption>PastaVilla köşesinden Arbel girişine doğru. Cephe boyunca girişler ve aydınlatmalı raflar.</figcaption>
-        </figure>
-        <figure class="shot" data-shot data-g="foto" data-full="/pastav/img/foto-2.webp" data-cap="PastaVilla girişi, ışıklı tabela ve ekranlı teşhir duvarı." style="--ar:3/4">
-          <button type="button" class="shot-btn" aria-label="PastaVilla girişinin fotoğrafı. Büyüt"><img src="/pastav/img/foto-2-s.webp" alt="PastaVilla girişi, ışıklı tabela, ekran ve köşe kulesi" loading="lazy" width="750" height="1000" onerror="miss(this)"></button>
-          <figcaption>PastaVilla girişi. Işıklı tabela, ekran, niş raflar ve altın şeritli köşe kulesi.</figcaption>
-        </figure>
-      </div>
-    </div>
 
     <div class="sub">
       <div class="sub-h"><h3>Standın okuması</h3><p>Dört cephe, üç marka</p></div>
@@ -433,6 +453,7 @@ function miss(img){
             <span>Arbella <i>· kırmızı</i></span>
           </div>
         </div>
+        <details class="tbl faces-d"><summary>Cephe cephe okuma</summary>
         <ul class="faces">
           <li><b>A cephesi · uzun ön cephe</b>Arbel'in beyaz kulesi ve ekranlı teşhir duvarı. Arkadan ışıklı logolu Arbel girişi. Buğday başaklı gri-bej teşhir duvarı. Işıklı tabelalı PastaVilla girişi. Ekranlı yeşil teşhir duvarı ve köşe kulesi.</li>
           <li><b>B cephesi · PastaVilla ile Arbella arası</b>Yeşil ve kırmızı kulelerin arasında beyaz alınlıklı giriş. Alınlıkta iki marka rozeti.</li>
@@ -440,6 +461,7 @@ function miss(img){
           <li><b>D cephesi · uzun arka cephe</b>Kırmızı Arbella bölümü ve ışıklı tabelası. Gri-bej teşhir duvarı. İkinci Arbel girişi. Depo duvarında kare ışıklı pano.</li>
           <li><b>Depo</b>Arbel tarafındaki arka köşede. İçe bakan yüzünde marka listesi panosu.</li>
         </ul>
+        </details>
       </div>
     </div>
 
@@ -475,9 +497,23 @@ function miss(img){
 <!-- 2. RAKİPLER -->
 <section class="sec alt" id="rakipler" data-sec data-title="Rakipler">
   <div class="wrap">
-    <p class="kicker">02 / 07 · Rakipler</p>
-    <h2>Aynı fuarda yedi stant.</h2>
-    <p class="lead">Fuar alanında makarna ve bakliyat kategorisinden yedi standı fotoğrafladık. Her biri için yalnız fotoğrafta görüleni not ettik.</p>
+    <p class="kicker">02 / 08 · Rakipler</p>
+    <h2>Aynı fuarda sekiz stant.</h2>
+    <p class="lead">Fuar alanında makarna ve bakliyat kategorisinden sekiz standı inceledik. Her birine prestij ve tasarım mantığı açısından 10 üzerinden puan verdik.</p>
+
+    <div class="sub">
+      <div class="sub-h"><h3>Prestij ve tasarım puanı</h3><p>10 üzerinden · Leyonex değerlendirmesi</p></div>
+      <ol class="rank">
+        <li><a href="#rk-mutlu">Mutlu</a><i style="--v:9"></i><b>9</b></li>
+        <li><a href="#rk-akhan">Akhan Makarna</a><i style="--v:9"></i><b>9</b></li>
+        <li><a href="#rk-tat">TAT Makarna</a><i style="--v:8"></i><b>8</b></li>
+        <li><a href="#rk-besler">Besler Group</a><i style="--v:7"></i><b>7</b></li>
+        <li><a href="#rk-doga">Doğa</a><i style="--v:5"></i><b>5</b></li>
+        <li><a href="#rk-pasterra">Pasterra</a><i style="--v:5"></i><b>5</b></li>
+        <li><a href="#rk-baharoglu">Baharoğlu</a><i style="--v:5"></i><b>5</b></li>
+        <li><a href="#rk-oli">Oli Macaroni</a><i style="--v:4"></i><b>4</b></li>
+      </ol>
+    </div>
 
     <div class="sub" id="rkList">
 
@@ -490,11 +526,13 @@ function miss(img){
         <div class="rk-body">
           <p class="rk-cat">Makarna</p>
           <h3>TAT Makarna</h3>
+          <p class="rk-score"><b>8</b><span>/ 10 · Prestij ve tasarım puanı</span></p>
           <ul class="obs">
             <li>Çatı hattının üstüne çıkan büyük ışıklı logo. Uzaktan ilk okunan öğe.</li>
             <li>Zeminde ve çatıda kırmızı LED hat. Standın sınırı koridordan net görünüyor.</li>
             <li>İki yönden açık yerleşim. Ürünler alçak cam vitrinlerde, arka duvarlar büyük ürün görselleriyle kaplı.</li>
           </ul>
+          <p class="rk-eval"><b>Değerlendirmemiz</b>Siyah zemin standı biraz karartmış; prestij katmamış.</p>
         </div>
       </article>
 
@@ -507,12 +545,14 @@ function miss(img){
         <div class="rk-body">
           <p class="rk-cat">Makarna ve un</p>
           <h3>Doğa</h3>
+          <p class="rk-score"><b>5</b><span>/ 10 · Prestij ve tasarım puanı</span></p>
           <ul class="obs">
             <li>Koridor boyunca tamamen açık. Duvar yalnız arkada, önde beyaz masalar.</li>
             <li>Ahşap kaplama duvarda büyük ışıklı görsel ve tek cümlelik İngilizce mesaj.</li>
             <li>Ürün teşhiri sınırlı. Siyah duvar raflarında tek ürün grubu.</li>
             <li>Hattın devamında Pasta Mondo tabelası ve ikinci bir ışıklı görsel yüzey.</li>
           </ul>
+          <p class="rk-eval"><b>Değerlendirmemiz</b>Alan büyük, stant basit. Banko düz. Ürün teşhirleri standın derinliğinde kalıyor.</p>
         </div>
       </article>
 
@@ -533,12 +573,14 @@ function miss(img){
         <div class="rk-body">
           <p class="rk-cat">Makarna ve un</p>
           <h3>Mutlu</h3>
+          <p class="rk-score"><b>9</b><span>/ 10 · Prestij ve tasarım puanı</span></p>
           <ul class="obs">
             <li>Çevresindeki stantlardan yüksek. İki üst köşede büyük ışıklı logo.</li>
             <li>Buğday demetleri ve LED çizgilerle kurulmuş başak teması. Marka rengi her yüzeyde aynı.</li>
             <li>Birden çok büyük ekran. Her ekranda kısa bir İngilizce mesaj.</li>
             <li>Ürünler aydınlatmalı ahşap nişlerde. Ortada ödül mesajını taşıyan dikey pano.</li>
           </ul>
+          <p class="rk-eval"><b>Değerlendirmemiz</b>Konumu iyi, ürün sergileri iyi, dikkat çekici. Buğday detayları ve zemindeki folyo kaplama özenli. Logo görünür; ekran ve posterler doğru konumda.</p>
         </div>
       </article>
 
@@ -551,11 +593,13 @@ function miss(img){
         <div class="rk-body">
           <p class="rk-cat">Makarna</p>
           <h3>Oli Macaroni</h3>
+          <p class="rk-score"><b>4</b><span>/ 10 · Prestij ve tasarım puanı</span></p>
           <ul class="obs">
             <li>Siyah metal çerçeveli, duvarsız köşe stant. İçerisi koridordan bütünüyle görünüyor.</li>
             <li>Çerçevenin üstünde büyük ışıklı logo kutusu. Yan yüzde boydan ürün görseli.</li>
             <li>Ürünler arka duvarda iki sıra rafta. İçeride koltuk grubu ve bir masa.</li>
           </ul>
+          <p class="rk-eval"><b>Değerlendirmemiz</b>Maxima sistem stant. Ürün konumlamasında, görsellerde ve sunumda eksikler var.</p>
         </div>
       </article>
 
@@ -568,11 +612,13 @@ function miss(img){
         <div class="rk-body">
           <p class="rk-cat">Makarna</p>
           <h3>Pasterra <small>Poler Foods</small></h3>
+          <p class="rk-score"><b>5</b><span>/ 10 · Prestij ve tasarım puanı</span></p>
           <ul class="obs">
             <li>Tek renk, turuncu-kırmızı yüzeyler. Marka adı alınlığın iki yüzünde.</li>
             <li>Göbeklitepe ve Anadolu buğdayı üzerine kurulu bir hikâye mesajı.</li>
             <li>Ürünler aydınlatmalı cam vitrinlerde. Köşede karşılama bankosu, içeride sınırlı oturma alanı.</li>
           </ul>
+          <p class="rk-eval"><b>Değerlendirmemiz</b>Maxima sistem stant. Rengi dikkat çekici ama logo belirgin değil. Ürün konumlaması doğru, alan küçük.</p>
         </div>
       </article>
 
@@ -590,11 +636,13 @@ function miss(img){
         <div class="rk-body">
           <p class="rk-cat">Makarna</p>
           <h3>Besler Group</h3>
+          <p class="rk-score"><b>7</b><span>/ 10 · Prestij ve tasarım puanı</span></p>
           <ul class="obs">
             <li>Lacivert ve ahşap, yüksek bir yapı. Alınlıkta LED hat ve ürün grubunu söyleyen büyük yazı.</li>
             <li>Kırmızı ışıklı kutu harf logo, koridora dönük panoda.</li>
             <li>Ürünler dış cephedeki açık raflarda. Ziyaretçi içeri girmeden ürünü görüyor.</li>
           </ul>
+          <p class="rk-eval"><b>Değerlendirmemiz</b>Ürün konumlaması iyi; logo, marka ve ürünler ön planda, koridor açısı doğru. Stant fazla kapalı; ziyaretçinin içeri girmesi rahat değil.</p>
         </div>
       </article>
 
@@ -612,10 +660,26 @@ function miss(img){
         <div class="rk-body">
           <p class="rk-cat">Bakliyat ve bulgur</p>
           <h3>Baharoğlu <small>Arbel'in kategorisinden</small></h3>
+          <p class="rk-score"><b>5</b><span>/ 10 · Prestij ve tasarım puanı</span></p>
           <ul class="obs">
             <li>Sıcak ahşap ve krem tonları. Işıklı logo iki ayrı yüzeyde.</li>
             <li>Büyük baskılı arka duvarda ürün ailesi ve tek cümlelik İngilizce mesaj.</li>
             <li>Raflarda ürünler kategori görselleriyle birlikte. Fotoğrafta görüşme masaları dolu.</li>
+          </ul>
+          <p class="rk-eval"><b>Değerlendirmemiz</b>Basit bir görünüm. Ürün konumlandırması kısmen doğru, logo belirgin.</p>
+        </div>
+      </article>
+
+      <article class="rk nofig" id="rk-akhan">
+        <div class="rk-body">
+          <p class="rk-cat">Makarna ve un</p>
+          <h3>Akhan Makarna</h3>
+          <p class="rk-score"><b>9</b><span>/ 10 · Prestij ve tasarım puanı</span></p>
+          <ul class="obs">
+            <li>Konumu ve stant alanı iyi.</li>
+            <li>Büyük ve prestijli bir stant tasarımı.</li>
+            <li>Un ile makarna aynı stantta, birlikte sunuluyor. Makarna için ayrı bir köşe var.</li>
+            <li>Alıcı iki ürün grubunu birlikte değerlendirebiliyor.</li>
           </ul>
         </div>
       </article>
@@ -625,12 +689,35 @@ function miss(img){
 </section>
 
 <!-- 3. KONUMLANDIRMA -->
-<section class="sec" id="konum" data-sec data-title="Konumlandırma">
+<section class="sec" id="konum" data-sec data-title="Değerlendirme">
   <div class="wrap">
-    <p class="kicker">03 / 07 · Konumlandırma</p>
-    <h2>İçeride güçlüsünüz. Dışarıda fırsat var.</h2>
-    <p class="lead">Sekiz standı altı ölçütte, 1 ile 5 arasında değerlendirdik. Bu bir ölçüm değil. Fuar alanındaki gözlemimize ve fotoğraflara dayalı Leyonex değerlendirmesidir.</p>
-
+    <p class="kicker">03 / 08 · Güçlü ve gelişime açık yanlar</p>
+    <div class="sub first">
+      <div class="sw">
+        <div>
+          <h3>Güçlü yanlarınız</h3>
+          <ul class="obs">
+            <li>Üç marka da kendi rengi ve girişiyle ayrışıyor. Ziyaretçi hangi markanın önünde olduğunu hemen anlıyor.</li>
+            <li>Ürün, dış cephedeki aydınlatmalı nişlerde. Koridordan geçen görüyor.</li>
+            <li>İç mekânda geniş bir görüşme alanı var. Karşılaştırdığımız stantların çoğundan daha fazla masa alıyor.</li>
+            <li>Malzeme ve işçilik özenli. Altın şeritler, çıtalar ve ışıklı tabelalar nitelikli bir görünüm veriyor.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Gelişime açık yanlar</h3>
+          <ul class="obs">
+            <li>Tabelalar giriş hizasında. Çatı hattının üstünde, holün uzağından okunan bir işaret yok.</li>
+            <li>Ekranlar cephenin ölçeğine göre küçük kalıyor. Büyük ekranlı stantlar koridorun karşısından daha kolay seçiliyor.</li>
+            <li>Köşeler kapalı kulelerle bitiyor. Köşeden yaklaşan ziyaretçiye hareketli bir içerik sunulmuyor.</li>
+            <li>Depo bir köşeyi kapatıyor. O köşede cephe ve görüşme alanı kaybı var.</li>
+            <li>Fotoğraflarda cephede üç markayı bağlayan tek cümlelik bir mesaj görülmüyor.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <details class="tbl olcut">
+      <summary>Ölçüt bazında karşılaştırma ve konum haritası</summary>
+      <p class="dlead">Standınızı ve yedi rakibi altı ölçütte, 1 ile 5 arasında değerlendirdik. Bu bir ölçüm değil; fuar alanındaki gözlemimize ve fotoğraflara dayalı Leyonex değerlendirmesidir. Akhan Makarna bu karşılaştırmada yer almıyor.</p>
     <div class="sub">
       <div class="sub-h"><h3>Altı ölçüt</h3><p>1 zayıf, 5 çok güçlü</p></div>
       <ol class="crit">
@@ -657,36 +744,14 @@ function miss(img){
       <noscript><p class="note">Konum haritası, galeriler ve anket için tarayıcınızda JavaScript açık olmalı.</p></noscript>
     </div>
 
-    <div class="sub">
-      <div class="sw">
-        <div>
-          <h3>Güçlü yanlarınız</h3>
-          <ul class="obs">
-            <li>Üç marka da kendi rengi ve girişiyle ayrışıyor. Ziyaretçi hangi markanın önünde olduğunu hemen anlıyor.</li>
-            <li>Ürün, dış cephedeki aydınlatmalı nişlerde. Koridordan geçen görüyor.</li>
-            <li>İç mekânda geniş bir görüşme alanı var. Karşılaştırdığımız stantların çoğundan daha fazla masa alıyor.</li>
-            <li>Malzeme ve işçilik özenli. Altın şeritler, çıtalar ve ışıklı tabelalar nitelikli bir görünüm veriyor.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Gelişime açık yanlar</h3>
-          <ul class="obs">
-            <li>Tabelalar giriş hizasında. Çatı hattının üstünde, holün uzağından okunan bir işaret yok.</li>
-            <li>Ekranlar cephenin ölçeğine göre küçük kalıyor. Büyük ekranlı stantlar koridorun karşısından daha kolay seçiliyor.</li>
-            <li>Köşeler kapalı kulelerle bitiyor. Köşeden yaklaşan ziyaretçiye hareketli bir içerik sunulmuyor.</li>
-            <li>Depo bir köşeyi kapatıyor. O köşede cephe ve görüşme alanı kaybı var.</li>
-            <li>Fotoğraflarda cephede üç markayı bağlayan tek cümlelik bir mesaj görülmüyor.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+    </details>
   </div>
 </section>
 
 <!-- 4. ÖNERİLEN STANT -->
 <section class="sec dark" id="oneri" data-sec data-title="Önerilen stant">
   <div class="wrap">
-    <p class="kicker">04 / 07 · Önerilen stant</p>
+    <p class="kicker">04 / 08 · Önerilen stant</p>
     <h2>Yapı aynı. İki köşe ve depo değişiyor.</h2>
     <p class="lead">Önümüzdeki yıl için önerimiz mevcut standınızın üzerine kurulu. Güçlü yanlarınıza dokunmuyoruz. Dışarıdan görünen etkiyi büyütüyoruz.</p>
 
@@ -818,9 +883,9 @@ function miss(img){
 <!-- 5. NOTLAR -->
 <section class="sec alt" id="notlar" data-sec data-title="Notlar">
   <div class="wrap">
-    <p class="kicker">05 / 07 · Önümüzdeki yıl için notlarımız</p>
-    <h2>Bir sonraki fuar için on yedi not.</h2>
-    <p class="lead">Notların kaynağı fuar boyunca stantta tuttuğumuz notlar, fuar alanındaki fotoğraflar, standınızın 3B modeli ve bu yılki sözleşmemiz. Her notun altında dayanağı yazıyor.</p>
+    <p class="kicker">05 / 08 · Önümüzdeki yıl için notlarımız</p>
+    <h2>Bir sonraki fuar için on altı not.</h2>
+    <p class="lead">Notların kaynağı fuar boyunca stantta tuttuğumuz notlar, fuar alanındaki fotoğraflar ve bu yılki sözleşmemiz.</p>
 
     <div class="sub notes">
       <div>
@@ -832,15 +897,14 @@ function miss(img){
           <li><div><b>Tek cümlelik mesaj</b><p>Mutlu, Doğa ve Baharoğlu cephede tek bir İngilizce cümleyle konuşuyordu. Üç markanız için ortak bir cümle belirleyelim.</p><span class="src">Rakip fotoğrafları</span></div></li>
           <li><div><b>Zeminde ve çatıda ışık hattı</b><p>TAT, Besler ve Mutlu yapının hatlarını LED ile çizmişti. Küçük bir ekleme, koridordan fark edilen bir etki.</p><span class="src">Rakip fotoğrafları</span></div></li>
           <li><div><b>Tadım köşesi</b><p>Çektiğimiz karelerde hiçbir rakipte canlı tadım ya da pişirme köşesi görmedik. Makarna için değerlendirilebilecek bir ayrışma alanı.</p><span class="src">Rakip fotoğrafları</span></div></li>
-          <li><div><b>Ekran içerikleri erken hazırlansın</b><p>Kavisli ekranlar kendi ölçüsünde içerik ister. Görsel ve videoları fuardan haftalar önce birlikte planlayalım.</p><span class="src">3B model</span></div></li>
-          <li><div><b>Teknik çizim</b><p>Modeli fotoğraf ve videodan kurduk; ölçüler tahmini. Standın teknik çizimini paylaşırsanız modeli kesinleştiririz.</p><span class="src">3B model</span></div></li>
+          <li><div><b>Teknik çizim</b><p>Modeli fotoğraf ve videodan kurduk; ölçüler tahmini. Standın teknik çizimini paylaşırsanız modeli kesinleştiririz.</p></div></li>
         </ol>
       </div>
       <div>
         <h3>Operasyon için</h3>
         <ol class="nl">
           <li><div><b>İkramda beğenilenler</b><p>Tuzlularda ıspanaklı labneli poğaça, sakallı ve küçük pizzalar çok beğenildi. Dereotlu az beğenildi. Tatlılarda çilekli tartolet, ekler, Snickers kaplı kek, cheesecake ve kurabiyeler çok beğenildi.</p><span class="src">Fuar notlarımız</span></div></li>
-          <li><div><b>İkram miktarı: ilk gün yaklaşık 12 kg</b><p>Günlük tüketim 10 ile 14 kg arasında değişti. Misafirlerinizin yanında ekibiniz de gün boyu ikramlardan yararlandı. Önümüzdeki fuarda ilk günü yaklaşık 12 kg ile açmayı, sonraki günleri tüketime göre ayarlamayı öneriyoruz.</p><ul class="mix"><li>Ispanaklı labneli poğaça <b>2,5 kg</b></li><li>Sakallı <b>1,5 kg</b></li><li>Küçük pizza <b>1,5 kg</b></li><li>Dereotlu <b>1 kg</b></li><li>Çilekli tartolet <b>1,5 kg</b></li><li>Ekler <b>1,5 kg</b></li><li>Tahinli kurabiye, fıstıklı ve kakaolu <b>1 kg</b></li><li>Snickers kek <b>1 kg</b></li><li>Cheesecake, limonlu ve lotuslu <b>1 kg</b></li></ul><p class="mixn">Önerilen ilk gün siparişi.</p><span class="src">Fuar notlarımız</span></div></li>
+          <li><div><b>İkram miktarı: ilk gün yaklaşık 12 kg</b><p>Dört günde toplam 42 kg ikram geldi; günlük miktar 7,5 ile 13,5 kg arasında değişti. Misafirlerinizin yanında ekibiniz de gün boyu ikramlardan yararlandı. Önümüzdeki fuarda ilk günü yaklaşık 12 kg ile açmayı, sonraki günleri tüketime göre ayarlamayı öneriyoruz.</p><ul class="mix"><li>Ispanaklı labneli poğaça <b>2,5 kg</b></li><li>Sakallı <b>1,5 kg</b></li><li>Küçük pizza <b>1,5 kg</b></li><li>Dereotlu <b>1 kg</b></li><li>Çilekli tartolet <b>1,5 kg</b></li><li>Ekler <b>1,5 kg</b></li><li>Tahinli kurabiye, fıstıklı ve kakaolu <b>1 kg</b></li><li>Snickers kek <b>1 kg</b></li><li>Cheesecake, limonlu ve lotuslu <b>1 kg</b></li></ul><p class="mixn">Önerilen ilk gün siparişi.</p><span class="src">Fuar notlarımız</span></div></li>
           <li><div><b>Filtre kahve makinesi</b><p>Stantta yalnız Türk kahvesi makinesi vardı. Ekibiniz gün boyu kahve tüketiyor. Bazı misafirler de Türk kahvesi istemeyebilir. Önümüzdeki fuarda filtre kahve makinesi sağlayacağız.</p><span class="src">Fuar notlarımız</span></div></li>
           <li><div><b>Servis tabakları</b><p>İkram servisi için porselen ya da uzun, yassı servis tabakları alacağız.</p><span class="src">Fuar notlarımız</span></div></li>
           <li><div><b>Daha sağlam çöp poşeti</b><p>İnce poşetler yırtıldı. Önümüzdeki fuarda siyah çöp poşeti kullanacağız.</p><span class="src">Fuar notlarımız</span></div></li>
@@ -854,10 +918,55 @@ function miss(img){
   </div>
 </section>
 
-<!-- 6. HİZMETLER VE ANKET -->
-<section class="sec" id="hizmetler" data-sec data-title="Hizmetler ve anket">
+<!-- 6. EKSTRA HARCAMALAR -->
+<section class="sec" id="ekstra" data-sec data-title="Ekstra harcamalar">
   <div class="wrap">
-    <p class="kicker">06 / 07 · Hizmetler ve anket</p>
+    <p class="kicker">06 / 08 · Ekstra harcamalar</p>
+    <h2>Ekstra harcamalar.</h2>
+    <p class="lead">Fuar boyunca plana ek olarak oluşan harcamalar aşağıda. Toplam ek tutar 38.450 TL + KDV. Onayınızın ardından faturası kesilecektir.</p>
+
+    <div class="sub">
+      <div class="sub-h"><h3>Kalemler</h3><p>Planlanan ve gerçekleşen</p></div>
+      <div class="tbl-x">
+        <table class="xt">
+          <thead><tr><th>Kalem</th><th class="r">Ek tutar · KDV hariç</th></tr></thead>
+          <tbody>
+            <tr><td><b>Tek yön transfer</b></td><td class="r">2.850 TL <small>+ KDV</small></td></tr>
+            <tr><td><b>Su</b></td><td class="r">3.800 TL <small>+ KDV</small></td></tr>
+            <tr><td><b>Market alışverişi</b><small>Çöp poşeti, tahta kaşık, tabak, çay ve benzeri.</small></td><td class="r">3.400 TL <small>+ KDV</small></td></tr>
+            <tr><td><b>Öğle yemeği farkı</b><small>Planlanan: 22 tavuk + 22 et, toplam 44 porsiyon. Gönderilen: 33 tavuk + 35 et, toplam 68 porsiyon.</small></td><td class="r">16.900 TL <small>+ KDV</small></td></tr>
+            <tr><td><b>Pastane siparişi farkı</b><small>Planlanan: 18 kg tuzlu + 14 kg tatlı = 35.500 TL + KDV. Gelen: 22 kg tuzlu + 20 kg tatlı = 47.000 TL + KDV.</small></td><td class="r">11.500 TL <small>+ KDV</small></td></tr>
+            <tr class="tot"><td>Toplam ek tutar</td><td class="r">38.450 TL <small>+ KDV</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h"><h3>Pastane siparişi, gün gün</h3><p>Tuzlu 1.000 TL/kg · Tatlı 1.250 TL/kg</p></div>
+      <div class="tbl-x">
+        <table class="xt sm">
+          <thead><tr><th>Gün</th><th class="r">Tuzlu</th><th class="r">Tatlı</th></tr></thead>
+          <tbody>
+            <tr><td>1. gün · 15 Aralık</td><td class="r">5 kg</td><td class="r">5 kg</td></tr>
+            <tr><td>2. gün · 16 Aralık</td><td class="r">6,5 kg</td><td class="r">4,5 kg</td></tr>
+            <tr><td>3. gün · 17 Aralık</td><td class="r">7 kg</td><td class="r">6,5 kg</td></tr>
+            <tr><td>4. gün · 18 Aralık</td><td class="r">3,5 kg</td><td class="r">4 kg</td></tr>
+            <tr class="sum"><td>Gelen toplam</td><td class="r">22 kg</td><td class="r">20 kg</td></tr>
+            <tr><td>Planlanan</td><td class="r">18 kg</td><td class="r">14 kg</td></tr>
+            <tr class="sum"><td>Fark</td><td class="r">+4 kg</td><td class="r">+6 kg</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">Fark: 4 kg tuzlu × 1.000 TL + 6 kg tatlı × 1.250 TL = 11.500 TL + KDV.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. HİZMETLER VE ANKET -->
+<section class="sec alt" id="hizmetler" data-sec data-title="Hizmetler ve anket">
+  <div class="wrap">
+    <p class="kicker">07 / 08 · Hizmetler ve anket</p>
     <h2>Bu fuarda sizin için üstlendiklerimiz.</h2>
     <p class="lead">Sözleşmemiz kapsamındaki hizmetler aşağıda. Her birine 1 ile 5 arasında puan verin. Değerlendirmek istemediğiniz kalemi boş bırakabilirsiniz.</p>
 
@@ -908,12 +1017,12 @@ function miss(img){
   </div>
 </section>
 
-<!-- 7. YORUM -->
-<section class="sec alt" id="yorum" data-sec data-title="Yorum">
+<!-- 8. YORUM -->
+<section class="sec" id="yorum" data-sec data-title="Yorum">
   <div class="wrap">
     <div class="formcols">
       <div>
-        <p class="kicker">07 / 07 · Yorum</p>
+        <p class="kicker">08 / 08 · Yorum</p>
         <h2>Sizden bir yorum.</h2>
         <p class="lead">Leyonex ile çalışmak nasıldı? Birkaç cümle yeterli.</p>
       </div>
@@ -1131,8 +1240,7 @@ function compare(root,pairs){
   });
 }
 compare($('#cmpFoto'),[
-  {t:'Açı 1',l:IMG+'foto-1.webp',r:IMG+'mevcut-f1.webp',la:'Fuardaki fotoğraf, PastaVilla köşesinden Arbel girişine doğru',ra:'Aynı açıdan 3B model',ar:'3 / 4',tall:true},
-  {t:'Açı 2',l:IMG+'foto-2.webp',r:IMG+'mevcut-f2.webp',la:'Fuardaki fotoğraf, PastaVilla girişi',ra:'Aynı açıdan 3B model',ar:'3 / 4',tall:true}
+  {t:'Açı 1',l:IMG+'foto-1.webp',r:IMG+'mevcut-f1.webp',la:'Fuardaki fotoğraf, PastaVilla köşesinden Arbel girişine doğru',ra:'Aynı açıdan 3B model',ar:'3 / 4',tall:true}
 ]);
 compare($('#cmpOneri'),['03','05','04','06','07','09','08','01','02'].map(function(c){
   return {t:CAM[c],l:IMG+'mevcut-'+c+'.webp',r:IMG+'oneri-'+c+'.webp',la:'Mevcut stant, '+CAM[c],ra:'Önerilen stant, '+CAM[c],ar:'16 / 9'};
