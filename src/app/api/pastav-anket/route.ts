@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 const MAX_BODY = 20_000; // karakter
 const MAX_RATINGS = 30;
-const MAX_SCORE = 10;
+const MAX_SCORE = 5;
 
 const escapeHtml = (v: string) =>
   v

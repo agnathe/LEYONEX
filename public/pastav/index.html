@@ -83,6 +83,10 @@ h3{font-size:clamp(20px,2.1vw,25px);line-height:1.22;font-weight:650;letter-spac
 .sub{margin-top:clamp(52px,7vw,92px)}
 .sub-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:24px;padding-top:18px;border-top:1px solid var(--line)}
 .sub-h p{font-size:14.5px;color:var(--soft)}
+.ours{max-width:64ch;margin-top:36px}
+.ours p{font-size:clamp(18px,1.9vw,22px);line-height:1.6}
+.ours p+p{margin-top:1em}
+.ours .ours-sig{margin-top:30px;color:var(--soft)}
 .note{max-width:72ch;margin-top:28px;padding:14px 18px;border-left:3px solid var(--red);background:var(--tint);font-size:15.5px}
 .fine{max-width:84ch;margin-top:16px;font-size:13.5px;line-height:1.55;color:var(--soft)}
 .pending{display:none;padding:28px 22px;border:1px dashed var(--line);font-size:15px;color:var(--soft)}
@@ -255,7 +259,7 @@ fieldset{margin:0;padding:0;border:0;min-width:0}
 .svc-row h4 em{margin-left:8px;padding:2px 7px;background:var(--tint);font-size:11px;font-style:normal;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);vertical-align:2px}
 .svc-row p{margin-top:3px;font-size:14.5px;line-height:1.5;color:var(--soft);max-width:62ch}
 .rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.rate-n{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;width:380px;max-width:100%}
+.rate-n{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:260px;max-width:100%}
 .rate button{height:40px;padding:0;border:1px solid rgba(74,74,74,.28);background:var(--white);font-size:15px;font-weight:600;line-height:1;color:var(--soft);cursor:pointer;font-variant-numeric:tabular-nums}
 .rate button.on{background:var(--red);border-color:var(--red);color:#fff}
 .rate button:disabled{cursor:default}
@@ -379,10 +383,10 @@ function miss(img){
       <a href="#mevcut"><b>1</b>Mevcut stant</a>
       <a href="#rakipler"><b>2</b>Rakipler</a>
       <a href="#konum"><b>3</b>Değerlendirme</a>
-      <a href="#oneri"><b>4</b>Önerilen stant</a>
-      <a href="#notlar"><b>5</b>Notlar</a>
-      <a href="#ekstra"><b>6</b>Ekstra harcamalar</a>
-      <a href="#hizmetler"><b>7</b>Hizmetler ve anket</a>
+      <a href="#notlar"><b>4</b>Notlar</a>
+      <a href="#ekstra"><b>5</b>Ekstra harcamalar</a>
+      <a href="#hizmetler"><b>6</b>Hizmetler ve anket</a>
+      <a href="#bizden"><b>7</b>Bizden bir yorum</a>
       <a href="#yorum"><b>8</b>Yorum</a>
     </nav>
   </div>
@@ -407,10 +411,10 @@ function miss(img){
         <a href="#mevcut"><b>01</b>Mevcut standınız</a>
         <a href="#rakipler"><b>02</b>Rakipleriniz</a>
         <a href="#konum"><b>03</b>Standınız hakkında yorumumuz</a>
-        <a href="#oneri"><b>04</b>Önümüzdeki yıl için önerdiğimiz stant</a>
-        <a href="#notlar"><b>05</b>Önümüzdeki yıl için notlarımız</a>
-        <a href="#ekstra"><b>06</b>Ekstra harcamalar</a>
-        <a href="#hizmetler"><b>07</b>Verdiğimiz hizmetler ve anket</a>
+        <a href="#notlar"><b>04</b>Önümüzdeki yıl için notlarımız</a>
+        <a href="#ekstra"><b>05</b>Ekstra harcamalar</a>
+        <a href="#hizmetler"><b>06</b>Verdiğimiz hizmetler ve anket</a>
+        <a href="#bizden"><b>07</b>Bizden bir yorum</a>
         <a href="#yorum"><b>08</b>Yorumunuz</a>
       </nav>
       <p class="hint"><span class="kb">Bölümler arasında klavyenin ← → tuşlarıyla gezebilirsiniz. </span>Görsellere dokununca tam ekran açılır.</p>
@@ -483,7 +487,7 @@ function miss(img){
             <div class="cmp-line"></div>
             <input type="range" min="0" max="100" value="50" step="1" aria-label="Fotoğraf ile 3B model arasındaki kaydırıcı">
           </div>
-          <p class="cmp-cap">Standınızı fotoğraflardan ve kısa bir stant videosundan üç boyutlu olarak modelledik. Önerimizi bu modelin üzerinde hazırladık.</p>
+          <p class="cmp-cap">Standınızı fotoğraflardan ve kısa bir stant videosundan üç boyutlu olarak modelledik.</p>
         </div>
         <p class="pending">Karşılaştırma görselleri hazırlanıyor. Kısa süre içinde bu alana eklenecek.</p>
       </div>
@@ -721,11 +725,7 @@ function miss(img){
           </ul>
         </div>
         <div>
-          <h3>Ekranlar</h3>
-          <ul class="obs">
-            <li>Videolu ekranın gücü hem stant içindeki potansiyel müşteriler hem de standın bulunduğu holde farkındalık yaratmak için önemli. Ekran, holde en çok görülen köşeye konumlanabilir.</li>
-            <li>Standın içindeki ekranın iç bükey olması daha mantıklı. İçe doğru kavis, görüşme alanındaki misafiri saran bir görüş açısı verir.</li>
-          </ul>
+          <h3>Geliştirme Alanları</h3>
           <p class="note">Standın tasarımı ve kurulumu Leyonex'e ait olmadığı için standa yönelik eleştirel yorumlar yapmayı etik bulmuyoruz.</p>
         </div>
       </div>
@@ -733,142 +733,10 @@ function miss(img){
   </div>
 </section>
 
-<!-- 4. ÖNERİLEN STANT -->
-<section class="sec dark" id="oneri" data-sec data-title="Önerilen stant">
-  <div class="wrap">
-    <p class="kicker">04 / 08 · Önerilen stant</p>
-    <h2>Yapı aynı. İki köşe ve depo değişiyor.</h2>
-    <p class="lead">Önümüzdeki yıl için önerimiz mevcut standınızın üzerine kurulu. Güçlü yanlarınıza dokunmuyoruz. Dışarıdan görünen etkiyi büyütüyoruz.</p>
-
-    <div class="sub">
-      <div class="sub-h"><h3>Planda ne değişiyor</h3><p>Kırmızı çizgiler yeni ekranlar</p></div>
-      <div class="plans">
-        <div>
-          <h4>Mevcut</h4>
-          <div class="plan" style="background:#F1F0EA;color:#4A4A4A">
-            <svg viewBox="0 0 340 214" role="img" aria-label="Mevcut plan. Depo Arbel tarafındaki arka köşede, köşelerde kapalı kuleler.">
-              <rect x="20" y="32" width="300" height="150" fill="none" stroke="currentColor" stroke-width="2"/>
-              <rect x="20" y="32" width="56" height="50" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5"/>
-              <text x="48" y="61" text-anchor="middle" class="plan-s">Depo</text>
-              <rect x="20" y="168" width="14" height="14" fill="currentColor"/>
-              <rect x="306" y="168" width="14" height="14" fill="currentColor"/>
-              <rect x="306" y="32" width="14" height="14" fill="currentColor"/>
-              <text x="92" y="162" text-anchor="middle" class="plan-t">ARBEL</text>
-              <text x="246" y="162" text-anchor="middle" class="plan-t">PASTAVILLA</text>
-              <text x="250" y="58" text-anchor="middle" class="plan-t">ARBELLA</text>
-              <text x="170" y="202" text-anchor="middle" class="plan-s">A cephesi</text>
-              <text x="170" y="22" text-anchor="middle" class="plan-s">D cephesi</text>
-              <text x="10" y="107" text-anchor="middle" class="plan-s" transform="rotate(-90 10 107)">C cephesi</text>
-              <text x="333" y="107" text-anchor="middle" class="plan-s" transform="rotate(90 333 107)">B cephesi</text>
-            </svg>
-          </div>
-        </div>
-        <div>
-          <h4>Öneri</h4>
-          <div class="plan" style="background:#F1F0EA;color:#4A4A4A">
-            <svg viewBox="0 0 340 214" role="img" aria-label="Önerilen plan. Depo Arbella köşesine taşınmış ve içe bakan köşesinde iç bükey ekran var. Arbel dış köşesinde kavisli ekran. Eski depo yerinde yeni masa.">
-              <path d="M20 160V32H320V182H42" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M270 32H320V76H292A22 22 0 0 0 270 54Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M292 76A22 22 0 0 0 270 54" fill="none" stroke="#CB3234" stroke-width="5"/>
-              <path d="M20 160A22 22 0 0 0 42 182" fill="none" stroke="#CB3234" stroke-width="5"/>
-              <text x="300" y="50" text-anchor="middle" class="plan-s">Depo</text>
-              <rect x="20" y="32" width="14" height="14" fill="currentColor"/>
-              <rect x="306" y="168" width="14" height="14" fill="currentColor"/>
-              <circle cx="58" cy="66" r="9" fill="none" stroke="#CB3234" stroke-width="2"/>
-              <text x="74" y="70" class="plan-new" fill="#CB3234" style="fill:#CB3234">Yeni masa</text>
-              <text x="262" y="92" text-anchor="end" class="plan-new" style="fill:#CB3234">İç bükey ekran</text>
-              <text x="50" y="176" class="plan-new" style="fill:#CB3234">Kavisli ekran</text>
-              <text x="92" y="150" text-anchor="middle" class="plan-t">ARBEL</text>
-              <text x="246" y="162" text-anchor="middle" class="plan-t">PASTAVILLA</text>
-              <text x="216" y="58" text-anchor="middle" class="plan-t">ARBELLA</text>
-              <text x="170" y="202" text-anchor="middle" class="plan-s">A cephesi</text>
-              <text x="170" y="22" text-anchor="middle" class="plan-s">D cephesi</text>
-              <text x="10" y="107" text-anchor="middle" class="plan-s" transform="rotate(-90 10 107)">C cephesi</text>
-              <text x="333" y="107" text-anchor="middle" class="plan-s" transform="rotate(90 333 107)">B cephesi</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-      <p class="fine">Ölçeksiz şema. Koyu kareler köşe kuleleri.</p>
-    </div>
-
-    <div class="sub">
-      <div class="sub-h"><h3>Üç değişiklik ve nedenleri</h3></div>
-      <div class="chg">
-        <article>
-          <p class="no">01</p>
-          <h3>Depo, ekrana dönüşüyor.</h3>
-          <dl>
-            <dt>Ne değişiyor</dt>
-            <dd>Depo, Arbella tarafındaki arka köşeye taşınıyor. Standın içine bakan köşesi içe doğru kavisleniyor ve boydan iç bükey bir ekranla kaplanıyor. Kapısı PastaVilla tarafındaki yüzde. Dış yüzü kırmızı çıtalı.</dd>
-            <dt>Neden</dt>
-            <dd>Depo her stantta kapalı bir kutudur. Burada standın en büyük görsel yüzeyine dönüşüyor. Ekran yüzünü görüşme alanına ve girişlere, sırtını holün az kullanılan tarafına veriyor.</dd>
-          </dl>
-        </article>
-        <article>
-          <p class="no">02</p>
-          <h3>Arbel köşesine kavisli ekran.</h3>
-          <dl>
-            <dt>Ne değişiyor</dt>
-            <dd>Arbel'in dış köşesindeki beyaz kule kalkıyor. Yerine boydan, çeyrek daire biçiminde kavisli bir ekran geliyor.</dd>
-            <dt>Neden</dt>
-            <dd>Köşe, iki koridordan yaklaşan ziyaretçinin ilk gördüğü yer. Sabit bir yüzey yerine hareketli içerik, standı uzaktan fark ettirir. Fuarda büyük ekran kullanan stantlar bunu gösterdi.</dd>
-          </dl>
-        </article>
-        <article>
-          <p class="no">03</p>
-          <h3>Eski depo yeri açılıyor.</h3>
-          <dl>
-            <dt>Ne değişiyor</dt>
-            <dd>Deponun bıraktığı köşeye ince bir beyaz kule geliyor. Arbel alınlığı iki cephede köşeye kadar uzuyor. Açılan alana bir görüşme masası ekleniyor.</dd>
-            <dt>Neden</dt>
-            <dd>Kapalı bir köşe açık cepheye dönüyor. Arbel tarafı iki yönden okunuyor. Bir masa daha kazanıyorsunuz.</dd>
-          </dl>
-        </article>
-      </div>
-      <div class="sub-h" style="margin-top:44px"><h3>Değişmeyenler</h3></div>
-      <ul class="keep">
-        <li>Taban alanı ve yükseklik</li>
-        <li>A cephesinin düzeni</li>
-        <li>Üç markanın renkleri ve girişleri</li>
-        <li>PastaVilla tarafı</li>
-        <li>Mevcut görüşme masaları</li>
-      </ul>
-    </div>
-
-    <div class="sub">
-      <div class="sub-h"><h3>Mevcut ve öneri, aynı açıdan</h3><p>Ortadaki çizgiyi sürükleyin</p></div>
-      <div class="cmp" id="cmpOneri" data-gallery>
-        <div class="when-full">
-          <div class="cmp-tabs" role="tablist" aria-label="Kamera açısı seçimi"></div>
-          <div class="cmp-stage">
-            <img class="cmp-r" alt="">
-            <img class="cmp-l" alt="">
-            <span class="cmp-tag l">Mevcut</span><span class="cmp-tag r">Öneri</span>
-            <div class="cmp-line"></div>
-            <input type="range" min="0" max="100" value="50" step="1" aria-label="Mevcut stant ile öneri arasındaki kaydırıcı">
-          </div>
-          <p class="cmp-cap">Aynı kamera açısı. Solda mevcut standınız, sağda önerimiz.</p>
-        </div>
-        <p class="pending">Karşılaştırma görselleri hazırlanıyor. Kısa süre içinde bu alana eklenecek.</p>
-      </div>
-    </div>
-
-    <div class="sub">
-      <div class="sub-h"><h3>Önerdiğimiz stant</h3><p>Görselleştirme</p></div>
-      <div id="galOneri" data-gallery>
-        <div class="gal when-full"></div>
-        <p class="pending">Önerilen standın 3B görselleri hazırlanıyor. Kısa süre içinde bu alana eklenecek.</p>
-      </div>
-      <p class="fine">Bu görseller 3B model çıktısıdır; ölçüler tahminidir. Kavisli ekranlardaki görseller yer tutucudur. Depo köşesindeki ekran bu görsellerde dış bükey görünüyor; önerimiz iç bükey ekrandır. Gerçek içerik sizin görsel ve videolarınızla hazırlanır. Ürün paketleri ve mobilya düzeni temsilidir.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 5. NOTLAR -->
+<!-- 4. NOTLAR -->
 <section class="sec alt" id="notlar" data-sec data-title="Notlar">
   <div class="wrap">
-    <p class="kicker">05 / 08 · Önümüzdeki yıl için notlarımız</p>
+    <p class="kicker">04 / 08 · Önümüzdeki yıl için notlarımız</p>
     <h2>Bir sonraki fuar için dokuz not.</h2>
     <p class="lead">Notların kaynağı fuar boyunca stantta tuttuğumuz notlar ve bu yılki sözleşmemiz.</p>
 
@@ -899,7 +767,7 @@ function miss(img){
 <!-- 6. EKSTRA HARCAMALAR -->
 <section class="sec" id="ekstra" data-sec data-title="Ekstra harcamalar">
   <div class="wrap">
-    <p class="kicker">06 / 08 · Ekstra harcamalar</p>
+    <p class="kicker">05 / 08 · Ekstra harcamalar</p>
     <h2>Ekstra harcamalar.</h2>
     <p class="lead">Fuar boyunca plana ek olarak oluşan harcamalar aşağıda. Toplam ek tutar 38.450 TL + KDV. Onayınızın ardından faturası kesilecektir.</p>
 
@@ -941,12 +809,12 @@ function miss(img){
   </div>
 </section>
 
-<!-- 7. HİZMETLER VE ANKET -->
+<!-- 6. HİZMETLER VE ANKET -->
 <section class="sec alt" id="hizmetler" data-sec data-title="Hizmetler ve anket">
   <div class="wrap">
-    <p class="kicker">07 / 08 · Hizmetler ve anket</p>
+    <p class="kicker">06 / 08 · Hizmetler ve anket</p>
     <h2>Bu fuarda sizin için üstlendiklerimiz.</h2>
-    <p class="lead">Sözleşmemiz kapsamındaki hizmetler aşağıda. Her birine 1 ile 10 arasında puan verin; isterseniz altına ek not yazın. Değerlendirmek istemediğiniz kalemi boş bırakabilirsiniz.</p>
+    <p class="lead">Sözleşmemiz kapsamındaki hizmetler aşağıda. Her birine 1 ile 5 arasında puan verin; isterseniz altına ek not yazın. Değerlendirmek istemediğiniz kalemi boş bırakabilirsiniz.</p>
 
     <div class="sub">
       <div class="sub-h"><h3>Takvim</h3><p>11–18 Aralık 2026</p></div>
@@ -960,7 +828,7 @@ function miss(img){
     </div>
 
     <form class="sub" id="frmSurvey" novalidate>
-      <div class="sub-h"><h3>Hizmet anketi</h3><p>1 ile 10 arasında bir puana dokunun. Aynı puana yeniden dokunmak siler.</p></div>
+      <div class="sub-h"><h3>Hizmet anketi</h3><p>1 ile 5 arasında bir puana dokunun. Aynı puana yeniden dokunmak siler.</p></div>
       <fieldset id="fsSurvey">
         <legend class="vh">Hizmet anketi</legend>
         <div id="svcList">
@@ -992,6 +860,20 @@ function miss(img){
       </div>
       <p class="msg" id="msgSurvey" role="status"></p>
     </form>
+  </div>
+</section>
+
+<!-- 7. BİZDEN BİR YORUM -->
+<section class="sec dark" id="bizden" data-sec data-title="Bizden bir yorum">
+  <div class="wrap">
+    <p class="kicker">07 / 08 · Bizden bir yorum</p>
+    <h2>Bizden bir yorum.</h2>
+    <div class="ours">
+      <p>Pastavilla ekibiyle çalışmak bizim için çok keyifliydi. Özellikle Sıla Hanım ve Dilara Hanım, pozitif enerjileri ve işi çözmeye dönük profesyonel bakışlarıyla fuarın her gününü kolaylaştırdı. Bir eksik çıktığında hemen çözüm aradılar. Alçak gönüllü ve çalışkan olmaları, birlikte çalışmayı ayrıca güzelleştirdi.</p>
+      <p>Ekibin tamamının enerjisi yüksek ve herkes çok çalışkan. Bu ekibin çok önemli projeleri başaracağına inanıyoruz.</p>
+      <p>Leyonex olarak sizinle çalışmaktan büyük keyif aldık; bundan sonra da her zaman keyif alacağız. Teşekkür ederiz.</p>
+      <p class="ours-sig"><em>Leyonex ekibi</em></p>
+    </div>
   </div>
 </section>
 
@@ -1184,7 +1066,6 @@ function gallery(root,prefix,codes,g,lead){
   });
 }
 gallery($('#galMevcut'),'mevcut',['01','02','03','04','05','06','07','08','09'],'mevcut','Mevcut stant, 3B model. ');
-gallery($('#galOneri'),'oneri',['a3','a1','a2','03','05','04','06','07','08','09','01','02'],'oneri','Önerilen stant, 3B model. ');
 
 /* ---------- Kaydırmalı karşılaştırma ---------- */
 /* Her görselin -s.webp küçük boyu da var; varlık denetimi onun üzerinden yapılır (galeriyle aynı istek). */
@@ -1221,9 +1102,6 @@ function compare(root,pairs){
 compare($('#cmpFoto'),[
   {t:'Açı 1',l:IMG+'foto-1.webp',r:IMG+'mevcut-f1.webp',la:'Fuardaki fotoğraf, PastaVilla köşesinden Arbel girişine doğru',ra:'Aynı açıdan 3B model',ar:'3 / 4',tall:true}
 ]);
-compare($('#cmpOneri'),['03','05','04','06','07','09','08','01','02'].map(function(c){
-  return {t:CAM[c],l:IMG+'mevcut-'+c+'.webp',r:IMG+'oneri-'+c+'.webp',la:'Mevcut stant, '+CAM[c],ra:'Önerilen stant, '+CAM[c],ar:'16 / 9'};
-}));
 
 /* ---------- Konum haritası ---------- */
 var CR=['Uzaktan görünürlük','Açıklık ve giriş','Ekran ve hareketli içerik','Ürün teşhiri','Görüşme ve ağırlama alanı','Marka bütünlüğü'];
@@ -1329,7 +1207,7 @@ function pick(id){
 if($('#map'))pick('pv');
 
 /* ---------- Anket ve yorum ---------- */
-var MAXP=10,noteN=0;
+var MAXP=5,noteN=0;
 $$('.rate').forEach(function(r){
   var label=r.getAttribute('data-label'),btns=[],val=0,out=el('span','rate-val'),box=el('span','rate-n'),i;
   r.setAttribute('role','radiogroup');r.setAttribute('aria-label',label+', puan');
@@ -1339,12 +1217,12 @@ $$('.rate').forEach(function(r){
       b.setAttribute('aria-checked',j+1===val?'true':'false');
       b.tabIndex=(val?j+1===val:j===0)?0:-1;
     });
-    out.textContent=val?val+' / 10':'Puan verilmedi';
+    out.textContent=val?val+' / '+MAXP:'Puan verilmedi';
     r.setAttribute('data-val',String(val));
     refreshBtn();
   }
   function make(v){
-    var b=el('button','',String(v));b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-label',v+' / 10');
+    var b=el('button','',String(v));b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-label',v+' / '+MAXP);
     b.addEventListener('click',function(){val=(val===v?0:v);paint()});
     btns.push(b);box.appendChild(b);
   }
